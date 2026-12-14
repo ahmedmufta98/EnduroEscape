@@ -1007,6 +1007,7 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .way:hover { background: rgba(225, 20, 10, .14); border-color: rgba(225, 20, 10, .55); transform: translateX(6px); }
 .way__icon { width: 46px; height: 46px; display: grid; place-items: center; background: var(--c-red); }
 .way__icon--wa { background: var(--c-wa); color: #062b12; }
+.way__icon--ig { background: linear-gradient(45deg, #f9b234 0%, #ee2a7b 50%, #6228d7 100%); color: #fff; }
 .way__icon svg { width: 22px; height: 22px; }
 .way__label { font: 600 .74rem var(--f-cond); letter-spacing: .2em; text-transform: uppercase; color: var(--c-grey); }
 .way__value { font: 700 1.15rem/1.2 var(--f-cond); letter-spacing: .04em; }
@@ -1057,10 +1058,9 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .footer__links a { color: var(--c-mist); transition: color .3s, padding .4s var(--ease-out); font-size: .98rem; }
 .footer__links a:hover { color: #fff; padding-left: 6px; }
 .socials { display: flex; gap: 10px; flex-wrap: wrap; }
-.socials a { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--c-line); transition: background .3s, border-color .3s; }
+.socials a { min-height: 44px; display: inline-flex; align-items: center; gap: 10px; padding: 0 16px 0 13px; border: 1px solid var(--c-line); font: 600 .95rem var(--f-cond); letter-spacing: .04em; transition: background .3s, border-color .3s; }
 .socials a:hover { background: var(--c-red); border-color: var(--c-red); }
-.socials svg { width: 19px; height: 19px; }
-.socials__soon { font-size: .9rem; color: var(--c-grey); }
+.socials svg { width: 19px; height: 19px; flex-shrink: 0; }
 .footer__bottom { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; padding-block: 26px; font-size: .88rem; color: var(--c-grey); }
 .footer__bottom nav { display: flex; gap: 22px; }
 .footer__bottom a:hover { color: #fff; }
