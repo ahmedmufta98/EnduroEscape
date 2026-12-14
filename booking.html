@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-bike="own">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Plan Your Ride — Book an Enduro Holiday | Enduro Escape Bosnia</title>
+  <meta name="description" content="Send a booking request for your guided enduro holiday in Bugojno, Bosnia and Herzegovina. Choose 3, 4 or 5 riding days, own bike or rental, and see your price instantly.">
+  <meta name="theme-color" content="#0a0a0b">
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/brand/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-booking">
+<script src="assets/js/icons.js"></script>
+<a class="skip-link" href="#booking">Skip to booking form</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="scroll-progress" aria-hidden="true"><span></span></div>
+
+<header class="header" id="header">
+  <div class="container header__inner">
+    <a href="index.html" class="logo" aria-label="Enduro Escape Bosnia — home">
+      <img class="logo__img" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 121px, 160px" width="400" height="205" alt="Enduro Escape Bosnia">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <ul class="nav__list">
+        <li><a class="nav__link" href="index.html">Home</a></li>
+        <li><a class="nav__link" href="index.html#about">About Us</a></li>
+        <li><a class="nav__link" href="index.html#packages">Packages</a></li>
+        <li><a class="nav__link" href="index.html#areas">Riding Areas</a></li>
+        <li><a class="nav__link" href="index.html#stay">Accommodation</a></li>
+        <li><a class="nav__link" href="index.html#faq">FAQ</a></li>
+        <li><a class="nav__link" href="index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="header__actions">
+      <nav class="lang" aria-label="Language">
+        <a class="lang__opt" href="booking.html" hreflang="en" lang="en" aria-current="page">EN</a>
+        <a class="lang__opt" href="de/booking.html" hreflang="de" lang="de" data-lang-switch>DE</a>
+      </nav>
+      <a class="icon-btn" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
+      <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+  <ul class="mobile-menu__list">
+    <li><a class="mobile-menu__link" href="index.html"><small>01</small>Home</a></li>
+    <li><a class="mobile-menu__link" href="index.html#about"><small>02</small>About Us</a></li>
+    <li><a class="mobile-menu__link" href="index.html#packages"><small>03</small>Packages</a></li>
+    <li><a class="mobile-menu__link" href="index.html#areas"><small>04</small>Riding Areas</a></li>
+    <li><a class="mobile-menu__link" href="index.html#stay"><small>05</small>Accommodation</a></li>
+    <li><a class="mobile-menu__link" href="index.html#faq"><small>06</small>FAQ</a></li>
+    <li><a class="mobile-menu__link" href="index.html#contact"><small>07</small>Contact</a></li>
+  </ul>
+  <div class="mobile-menu__foot">
+    <nav class="lang lang--lg" aria-label="Language">
+      <a class="lang__opt" href="booking.html" hreflang="en" lang="en" aria-current="page">English</a>
+      <a class="lang__opt" href="de/booking.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a>
+    </nav>
+    <a class="btn" href="#booking">Plan your ride <svg><use href="#i-arrow"/></svg></a>
+    <a data-tel href="tel:+38761243230" data-phone-display>+387 61 243 230</a>
+    <a data-mail href="mailto:info@enduro-escape.com" data-email-display>info@enduro-escape.com</a>
+  </div>
+</div>
+
+<main id="main">
+  <section class="page-hero">
+    <div class="page-hero__bg"><img src="assets/img/rocky-ridge-bikes.webp" width="1600" height="1065" alt="" fetchpriority="high"></div>
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Plan your ride</span></nav>
+      <h1 class="page-hero__title" data-split>Plan your <span class="text-red">ride</span></h1>
+      <p class="lead page-hero__lead" data-reveal>Five quick steps, an instant price estimate — and a personal reply from our team. No payment now, no deposit required.</p>
+    </div>
+  </section>
+
+  <section class="bk" id="booking">
+    <div class="container">
+      <div class="welcome-back" data-welcome>
+        <span>👋 Welcome back, <b data-welcome-name></b>! We've filled in your details from last time.</span>
+        <button type="button" data-forget>Not you? Clear my details</button>
+      </div>
+
+      <div class="bk-layout">
+        <div>
+          <ol class="bk-steps" data-steps aria-label="Booking steps">
+            <li class="is-active"><span><b>01</b>Package</span></li>
+            <li><span><b>02</b>Dates</span></li>
+            <li><span><b>03</b>Riders</span></li>
+            <li><span><b>04</b>Extras</span></li>
+            <li><span><b>05</b>Send</span></li>
+          </ol>
+          <p class="bk-now" data-step-now aria-live="polite"><b>Step 1 of 5</b> · Package</p>
+
+          <form class="bk-card chamfer" data-booking novalidate>
+            <!-- STEP 1 -->
+            <fieldset class="bk-panel" data-step="1" style="border:0;padding:0;margin:0">
+              <legend class="bk-panel__title">Choose your package</legend>
+              <p class="bk-panel__sub">All packages include accommodation at Hotel ParkINN in Bugojno, daily breakfast and guided enduro riding. Prices are per person.</p>
+              <div class="bk-group">
+                <span class="bk-group__label">Package</span>
+                <div class="choices choices--3" data-pkg-choices></div>
+              </div>
+              <div class="bk-group">
+                <span class="bk-group__label">Motorcycle (you can still mix per rider later)</span>
+                <div class="choices choices--2">
+                  <label class="choice"><input type="radio" name="bike" value="own" checked><span class="choice__box"><span class="choice__title">Own motorcycle</span><span class="choice__meta">Bring your bike &amp; gear</span></span><span class="choice__check"></span></label>
+                  <label class="choice"><input type="radio" name="bike" value="rental"><span class="choice__box"><span class="choice__title">Rental motorcycle</span><span class="choice__meta">KTM · GASGAS · Beta — fuel &amp; gear incl.</span></span><span class="choice__check"></span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- STEP 2 -->
+            <fieldset class="bk-panel" data-step="2" hidden style="border:0;padding:0;margin:0">
+              <legend class="bk-panel__title">Dates &amp; group</legend>
+              <p class="bk-panel__sub">Pick your arrival day — we'll calculate your departure automatically. Not sure yet? Tick "flexible" and we'll find the best dates together.</p>
+              <div class="form-grid form-grid--2">
+                <div class="field"><label for="b-arrival">Arrival date <span class="req">*</span></label><input class="input" type="date" id="b-arrival" name="arrival" required><span class="field__error">Please choose an arrival date in the future.</span></div>
+                <div class="field"><span class="label">Departure</span><p class="input" data-departure style="color:var(--c-mist)">Choose an arrival date</p></div>
+              </div>
+              <label class="toggle"><input type="checkbox" name="flexible"><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text"><b>My dates are flexible</b> — happy to shift by a few days.</span></label>
+
+              <div class="bk-group">
+                <span class="bk-group__label">Number of riders</span>
+                <div class="stepper" data-stepper="count"><button type="button" data-dec aria-label="Fewer riders">−</button><output data-out>1</output><button type="button" data-inc aria-label="More riders">+</button></div>
+                <p class="inline-help" style="margin-top:10px">Travelling alone? Absolutely welcome. Group larger than 12? <a href="#" data-wa style="text-decoration:underline">Message us</a>.</p>
+              </div>
+
+              <div class="bk-group">
+                <span class="bk-group__label">Group riding level</span>
+                <div class="choices choices--2">
+                  <label class="choice choice--sm"><input type="radio" name="level" value="Beginner"><span class="choice__box"><span class="choice__title">Beginner</span><span class="choice__meta">New to enduro / building confidence</span></span><span class="choice__check"></span></label>
+                  <label class="choice choice--sm"><input type="radio" name="level" value="Intermediate" checked><span class="choice__box"><span class="choice__title">Intermediate</span><span class="choice__meta">Off-road experience, technical trails</span></span><span class="choice__check"></span></label>
+                  <label class="choice choice--sm"><input type="radio" name="level" value="Hard Enduro"><span class="choice__box"><span class="choice__title">Hard Enduro</span><span class="choice__meta">Steep climbs, rocky &amp; demanding</span></span><span class="choice__check"></span></label>
+                  <label class="choice choice--sm"><input type="radio" name="level" value="Mixed"><span class="choice__box"><span class="choice__title">Mixed group</span><span class="choice__meta">Different levels — we adapt routes</span></span><span class="choice__check"></span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- STEP 3 -->
+            <fieldset class="bk-panel" data-step="3" hidden style="border:0;padding:0;margin:0">
+              <legend class="bk-panel__title">Who's riding?</legend>
+              <p class="bk-panel__sub">A few details per rider help us plan routes, groups and — for rentals — the right bike and gear sizes.</p>
+              <div data-riders></div>
+              <datalist id="countries">
+                <option>Germany</option><option>Austria</option><option>Switzerland</option><option>Netherlands</option><option>Belgium</option><option>United Kingdom</option><option>Ireland</option><option>France</option><option>Italy</option><option>Spain</option><option>Poland</option><option>Czech Republic</option><option>Slovakia</option><option>Slovenia</option><option>Croatia</option><option>Serbia</option><option>Hungary</option><option>Sweden</option><option>Norway</option><option>Denmark</option><option>Finland</option><option>United States</option><option>Bosnia and Herzegovina</option>
+              </datalist>
+            </fieldset>
+
+            <!-- STEP 4 -->
+            <fieldset class="bk-panel" data-step="4" hidden style="border:0;padding:0;margin:0">
+              <legend class="bk-panel__title">Extras</legend>
+              <p class="bk-panel__sub">Optional — add what you need and we'll include it in your estimate.</p>
+
+              <div class="extra">
+                <div class="extra__row">
+                  <label class="toggle" style="padding:0"><input type="checkbox" name="transfer"><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text"><span class="extra__title">Airport transfer</span><br><span class="extra__sub">Return transfer between the airport and Bugojno</span></span></label>
+                  <span class="extra__price">€70 / person</span>
+                </div>
+                <div class="form-grid form-grid--2" data-transfer-opts hidden>
+                  <div class="field"><label for="b-airport">Airport</label>
+                    <select class="select" id="b-airport" name="airport"><option value="Sarajevo (SJJ)">Sarajevo (SJJ)</option><option value="Banja Luka (BNX)">Banja Luka (BNX)</option><option value="Split (SPU)">Split (SPU)</option><option value="Other / not sure yet">Other / not sure yet</option></select></div>
+                  <div class="field"><span class="label">Persons</span><div class="stepper" data-stepper="transferPersons"><button type="button" data-dec aria-label="Fewer">−</button><output data-out>1</output><button type="button" data-inc aria-label="More">+</button></div></div>
+                </div>
+              </div>
+
+              <div class="extra">
+                <div class="extra__row">
+                  <div><p class="extra__title">Single rooms</p><p class="extra__sub">Single-room supplement, per room and night</p></div>
+                  <div style="display:flex;align-items:center;gap:16px"><span class="extra__price">€15 / night</span><div class="stepper" data-stepper="singleRooms"><button type="button" data-dec aria-label="Fewer">−</button><output data-out>0</output><button type="button" data-inc aria-label="More">+</button></div></div>
+                </div>
+              </div>
+
+              <div class="extra">
+                <div class="extra__row">
+                  <label class="toggle" style="padding:0"><input type="checkbox" name="lunch"><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text"><span class="extra__title">Lunch on riding days</span><br><span class="extra__sub">In a local restaurant or mountain establishment, depending on the route</span></span></label>
+                  <span class="extra__price">€15 / day</span>
+                </div>
+              </div>
+
+              <div class="extra" data-vignette-box>
+                <div class="extra__row">
+                  <label class="toggle" style="padding:0"><input type="checkbox" name="vignette" checked><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text"><span class="extra__title">Forest vignette for own motorcycles</span><br><span class="extra__sub">Required for forest areas covered by Šume SBK rules · valid one month · we'll arrange it for you</span></span></label>
+                  <span class="extra__price">€25 / bike</span>
+                </div>
+              </div>
+
+              <div class="bk-group" style="margin-top:30px">
+                <span class="bk-group__label">Interested in optional activities? (priced separately)</span>
+                <div class="activities__chips" data-activities>
+                  <label class="choice choice--sm"><input type="checkbox" name="activities" value="Quad riding"><span class="choice__box"><span class="choice__title">Quad riding</span></span></label>
+                  <label class="choice choice--sm"><input type="checkbox" name="activities" value="Rafting"><span class="choice__box"><span class="choice__title">Rafting</span></span></label>
+                  <label class="choice choice--sm"><input type="checkbox" name="activities" value="Lake visits"><span class="choice__box"><span class="choice__title">Lake visits</span></span></label>
+                  <label class="choice choice--sm"><input type="checkbox" name="activities" value="Swimming"><span class="choice__box"><span class="choice__title">Swimming</span></span></label>
+                  <label class="choice choice--sm"><input type="checkbox" name="activities" value="Shooting activities"><span class="choice__box"><span class="choice__title">Shooting</span></span></label>
+                  <label class="choice choice--sm"><input type="checkbox" name="activities" value="Hotel relaxation"><span class="choice__box"><span class="choice__title">Hotel relaxation</span></span></label>
+                </div>
+              </div>
+
+              <div class="form-grid form-grid--2" style="margin-top:24px">
+                <div class="field field--full"><label for="b-msg">Message</label><textarea class="textarea" id="b-msg" name="message" placeholder="Special wishes, questions, trailer parking, dietary needs…"></textarea></div>
+                <div class="field"><label for="b-source">How did you hear about us?</label>
+                  <select class="select" id="b-source" name="source"><option value="">Please choose</option><option value="Google">Google</option><option value="Instagram">Instagram</option><option value="Facebook">Facebook</option><option value="TikTok">TikTok</option><option value="YouTube">YouTube</option><option value="Friend / riding buddy">Friend / riding buddy</option><option value="I've ridden with you before">I've ridden with you before</option><option value="Other">Other</option></select></div>
+              </div>
+            </fieldset>
+
+            <!-- STEP 5 -->
+            <fieldset class="bk-panel" data-step="5" hidden style="border:0;padding:0;margin:0">
+              <legend class="bk-panel__title">Check &amp; send</legend>
+              <p class="bk-panel__sub">Please check your request. This is a booking request, not a payment — your booking becomes binding only after our written confirmation.</p>
+              <div class="review" data-review></div>
+              <div style="margin-top:24px">
+                <label class="toggle"><input type="checkbox" name="terms" required><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text">I have read and accept the <a href="terms.html" target="_blank">Terms &amp; Conditions</a>. <span class="req" style="color:var(--c-red-hot)">*</span></span></label>
+                <label class="toggle"><input type="checkbox" name="licence" required><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text">All riders hold a valid motorcycle driving licence and take part at their own risk. <span style="color:var(--c-red-hot)">*</span></span></label>
+                <label class="toggle"><input type="checkbox" name="privacy" required><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text">I agree that the data in this form is stored and used to process my booking request (<a href="terms.html#privacy" target="_blank">privacy notice</a>). <span style="color:var(--c-red-hot)">*</span></span></label>
+                <label class="toggle"><input type="checkbox" name="newsletter"><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text">Keep me posted about new tours and dates (occasional email, unsubscribe anytime).</span></label>
+                <label class="toggle"><input type="checkbox" name="remember" checked><span class="toggle__box"><svg><use href="#i-check"/></svg></span><span class="toggle__text">Remember my details on this device for my next booking.</span></label>
+              </div>
+            </fieldset>
+
+            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+            <div class="bk-error" data-error role="alert"></div>
+
+            <div class="bk-nav" data-nav>
+              <button type="button" class="bk-back" data-prev hidden><svg><use href="#i-arrow-left"/></svg>Back</button>
+              <span></span>
+              <button type="button" class="btn" data-next>Continue <svg><use href="#i-arrow"/></svg></button>
+              <button type="submit" class="btn" data-submit hidden>Send booking request <svg><use href="#i-arrow"/></svg></button>
+            </div>
+          </form>
+
+          <!-- SUCCESS -->
+          <div class="bk-card chamfer bk-success" data-success hidden>
+            <div class="bk-success__icon"><svg><use href="#i-check"/></svg></div>
+            <h2 class="bk-panel__title">Request received!</h2>
+            <p class="lead">Thank you, <span data-success-name></span>. Your enduro escape is one step closer.</p>
+            <p class="bk-ref">Reference: <span data-ref></span></p>
+            <ol class="next-steps">
+              <li><b>We review your request</b> and check availability for your dates.</li>
+              <li><b>We contact you personally</b> by email, phone or WhatsApp to confirm the details.</li>
+              <li><b>Written confirmation</b> — your booking becomes binding once we confirm it in writing.</li>
+              <li><b>Ride!</b> No deposit required — payment is usually made on arrival at the hotel.</li>
+            </ol>
+            <div style="display:flex;flex-wrap:wrap;gap:12px">
+              <a class="btn btn--wa" data-wa-copy target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Also send via WhatsApp</a>
+              <a class="btn btn--ghost" href="index.html">Back to homepage</a>
+            </div>
+            <p class="demo-flag" data-demo hidden>Demo mode: the Google Sheet is not connected yet (see google-apps-script/SETUP.md), so this request was only saved in the browser console. Use the WhatsApp button to send it for real.</p>
+            <div class="checklist checklist--bk" data-bk-checklist>
+              <p class="eyebrow">What to bring · rider checklist</p>
+              <h3 class="checklist__title">Get ready for your adventure</h3>
+              <p class="checklist__lead">Tick off what's packed — your list is saved on this device.</p>
+              <div class="checklist__grid" data-checklist>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="goggles"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Enduro goggles</span><span class="check__text">Your own goggles are recommended for the best fit with your helmet.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="clothes"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Base layers, jersey &amp; pants</span><span class="check__text">Comfortable, breathable riding clothes.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="rain"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Rain jacket</span><span class="check__text">Mountain weather can change quickly.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="hydration"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Hydration backpack</span><span class="check__text">Carry 1.5–2 litres of water, adjusted to the weather and riding conditions.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="firstaid"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Small first-aid kit</span><span class="check__text">Recommended for personal use during rides.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="gear" data-for="own"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Full protective gear</span><span class="check__text">Helmet, boots, gloves, goggles and body protection.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="docs" data-for="own"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Bike documents</span><span class="check__text">Registration, insurance and your motorcycle driving licence.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="vignette" data-for="own"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Forest vignette arranged</span><span class="check__text">€25, valid for one month — message us before you arrive and we'll help you get it.</span></button>
+                <button type="button" class="check" role="checkbox" aria-checked="false" data-key="licence" data-for="rental"><span class="check__box"><svg><use href="#i-check"/></svg></span><span class="check__title">Motorcycle driving licence</span><span class="check__text">A valid licence is required for every rider.</span></button>
+              </div>
+              <p class="checklist__meta">Packed: <b data-check-count>0</b> / <span data-check-total>7</span></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUMMARY -->
+        <aside class="bk-summary" aria-live="polite">
+          <div class="bk-summary__head"><h2>Your escape</h2><p>Live price estimate</p></div>
+          <div class="bk-summary__body" data-summary></div>
+          <div class="bk-summary__note">
+            <p><svg><use href="#i-check"/></svg>No deposit required</p>
+            <p><svg><use href="#i-check"/></svg>Payment usually on arrival</p>
+            <p><svg><use href="#i-check"/></svg>Personal reply from our team</p>
+          </div>
+          <div class="bk-summary__help"><svg width="22" height="22" style="color:var(--c-wa);flex-shrink:0"><use href="#i-whatsapp"/></svg><span>Questions first? <a data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener">Chat with us on WhatsApp</a></span></div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile: live total, always in reach -->
+  <div class="bk-bar" data-bk-bar>
+    <div class="bk-bar__info"><span>Estimated total</span><b data-bar-total>€0</b><small data-bar-meta></small></div>
+    <button type="button" class="bk-bar__btn" data-bar-details>Details <svg><use href="#i-arrow"/></svg></button>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__bottom" style="border-top:1px solid var(--c-line)">
+      <p>© <span data-year>2026</span> Enduro Escape Bosnia · Bugojno, Bosnia and Herzegovina</p>
+      <nav aria-label="Legal"><a href="index.html">Home</a><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#privacy">Privacy</a><a href="de/booking.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a></nav>
+    </div>
+  </div>
+  <p class="footer__wordmark" aria-hidden="true">Enduro Escape</p>
+</footer>
+
+<a class="wa-float" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener" aria-label="Chat with us on WhatsApp">
+  <svg><use href="#i-whatsapp"/></svg><span class="wa-float__tip">Questions? Chat with us</span>
+</a>
+
+<script src="assets/vendor/gsap.min.js" defer></script>
+<script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/vendor/lenis.min.js" defer></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/i18n.js" defer></script>
+<script src="assets/js/main.js" defer></script>
+<script src="assets/js/booking.js" defer></script>
+</body>
+</html>

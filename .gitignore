@@ -1,0 +1,11 @@
+# Originalni materijali od klijenta (veliki fajlovi; sajt koristi optimizovane kopije iz assets/img)
+assets/img/hotel ParkInn/
+assets/img/zaim_i_hari/
+assets/img/Logo_u_prilogu.zip
+*.docx
+
+# OS / editor
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
