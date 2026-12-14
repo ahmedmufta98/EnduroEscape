@@ -305,6 +305,7 @@ html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] .mob
 .menu-open .mobile-menu__list li:nth-child(7) a { transition-delay: .55s; }
 .mobile-menu__foot { margin-top: 40px; margin-bottom: auto; display: grid; gap: 14px; color: var(--c-mist); font: 600 1rem var(--f-cond); letter-spacing: .08em; }
 .mobile-menu__foot a:hover { color: #fff; }
+.mobile-menu__social { display: flex; gap: 24px; }
 
 /* ---------- 8. Hero ---------- */
 .hero {
@@ -1008,7 +1009,9 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .way__icon { width: 46px; height: 46px; display: grid; place-items: center; background: var(--c-red); }
 .way__icon--wa { background: var(--c-wa); color: #062b12; }
 .way__icon--ig { background: linear-gradient(45deg, #f9b234 0%, #ee2a7b 50%, #6228d7 100%); color: #fff; }
+.way__icon--fb { background: #1877f2; color: #fff; }
 .way__icon svg { width: 22px; height: 22px; }
+.way > span + span { line-height: 1.3; }
 .way__label { font: 600 .74rem var(--f-cond); letter-spacing: .2em; text-transform: uppercase; color: var(--c-grey); }
 .way__value { font: 700 1.15rem/1.2 var(--f-cond); letter-spacing: .04em; }
 .way__arrow { width: 20px; height: 20px; color: var(--c-grey); }

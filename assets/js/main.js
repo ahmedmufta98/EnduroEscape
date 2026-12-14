@@ -87,10 +87,9 @@
     var keys = Object.keys(s).filter(function (k) { return s[k]; });
     if (!keys.length) return;
     var names = { instagram: 'Instagram', facebook: 'Facebook', tiktok: 'TikTok', youtube: 'YouTube' };
-    var handle = function (u) { var p = u.replace(/[?#].*$/, '').replace(/\/+$/, '').split('/').pop(); return p.charAt(0) === '@' ? p : '@' + p; };
     $$('[data-socials]').forEach(function (w) {
       w.innerHTML = keys.map(function (k) {
-        return '<a href="' + s[k] + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-' + k + '"/></svg><span class="sr-only">' + (names[k] || k) + ' </span><span>' + handle(s[k]) + '</span></a>';
+        return '<a href="' + s[k] + '" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-' + k + '"/></svg>' + (names[k] || k) + '</a>';
       }).join('');
     });
     $$('[data-social]').forEach(function (a) { var u = s[a.getAttribute('data-social')]; if (u) a.href = u; });

@@ -20,7 +20,7 @@ window.EE_CONFIG = {
   /* Social profiles — icons appear automatically once a URL is filled in. */
   SOCIAL: {
     instagram: 'https://www.instagram.com/enduro_escape_bosnia/',
-    facebook: '',
+    facebook: 'https://www.facebook.com/people/Enduro-Escape-Bosnia/61597438324634/',
     tiktok: '',
     youtube: ''
   },
