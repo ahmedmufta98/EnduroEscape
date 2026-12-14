@@ -2,7 +2,8 @@
 
 Booking forma i kontakt forma na stranici šalju podatke u Google Sheet preko besplatnog
 Google Apps Script-a. Klijent sve rezervacije vidi u tabeli, dobija email za svaku novu,
-kupac dobija automatsku potvrdu, a svaka rezervacija se pojavi i u Google kalendaru.
+kupac dobija automatsku potvrdu (i za rezervaciju i za brzi upit, na jeziku stranice s koje je poslao),
+a svaka rezervacija se pojavi i u Google kalendaru.
 
 Trajanje podešavanja: ~10 minuta. Radi se jednom.
 
@@ -55,7 +56,8 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 1. Otvori `booking.html`, popuni formu i pošalji.
 2. Za par sekundi: novi red u **Bookings** + red po vozaču u **Riders**,
    email na `NOTIFY_EMAIL`, potvrda kupcu i događaj u kalendaru.
-3. Kontakt forma na početnoj → red u **Enquiries** + email.
+3. Kontakt forma na početnoj → red u **Enquiries** + email tebi + kratki email zahvale kupcu
+   („Thank you for your enquiry“ / na njemačkoj verziji „Danke für deine Anfrage“).
 4. Ponovi isto na njemačkoj verziji (`de/booking.html`) → kupac dobija potvrdu **na njemačkom**,
    a u tabeli je kolona **Language** = `DE` (i u naslovu obavijesti piše `[DE]`, da znaš odgovoriti na njemačkom).
 
@@ -73,6 +75,11 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 | **Google Calendar** | Kalendar *Enduro Escape – Bookings* (vidljiv i na mobitelu). Promjena statusa u tabeli mijenja naslov i boju događaja (žuto = novo, zeleno = potvrđeno, sivo = otkazano). |
 
 * Odgovor na email obavijest ide **direktno kupcu** (Reply-To je njegov email).
+* Email zahvale za brzi upit ponavlja samo izbore iz padajućih menija (paket, broj vozača, nivo, motor),
+  nikad slobodan tekst — tako niko ne može preko forme slati svoj tekst na tuđu adresu.
+  Isključuje se sa `SEND_ENQUIRY_AUTO_REPLY: false` u `CONFIG`.
+* Besplatni Google nalog smije poslati oko **100 emailova dnevno** (Workspace 1.500). Svaki upit troši 2
+  (tebi + kupcu), svaka rezervacija također 2.
 * Partner (Hari) može dobiti pristup preko `Share` dugmeta u tabeli.
 
 ## Izmjene skripte kasnije

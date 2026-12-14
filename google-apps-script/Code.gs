@@ -10,13 +10,17 @@
  *   3. sends the customer an automatic "we received your request" email
  *      (in German when the request came from the German site, otherwise English)
  *   4. creates an all-day event in a "Enduro Escape – Bookings" Google Calendar
+ * On every quick enquiry (contact form on the home page) it adds a row to
+ * "Enquiries", emails you, and sends the customer a short thank-you email
+ * in the language of the page they used (German or English).
  * Changing the Status dropdown (New → Confirmed …) updates the calendar event.
  */
 
 var CONFIG = {
   NOTIFY_EMAIL: 'info@enduro-escape.com',   // where new requests are sent
   SEND_NOTIFICATION: true,
-  SEND_AUTO_REPLY: true,
+  SEND_AUTO_REPLY: true,              // "we received your booking request" email to the customer
+  SEND_ENQUIRY_AUTO_REPLY: true,      // "thank you for your enquiry" email to the customer
   CREATE_CALENDAR_EVENTS: true,
   CALENDAR_NAME: 'Enduro Escape – Bookings',
   BRAND: 'Enduro Escape Bosnia',
@@ -162,6 +166,18 @@ function handleEnquiry_(ss, d) {
         ['Travel dates', d.dates], ['Riders', d.riders], ['Level', d.level], ['Motorcycle', d.bike], ['Message', d.message], ['Language', langLabel_(d.lang)]
       ]) + '<p style="margin-top:18px">Just hit <b>Reply</b> to answer ' + esc_(d.name) + ' directly' + (isGerman_(d.lang) ? ' (sent from the German site — reply in German)' : '') + '.</p>')
     });
+  }
+  if (CONFIG.SEND_ENQUIRY_AUTO_REPLY) {
+    var de = isGerman_(d.lang);
+    try {
+      MailApp.sendEmail({
+        to: d.email,
+        replyTo: CONFIG.NOTIFY_EMAIL,
+        name: CONFIG.BRAND,
+        subject: de ? 'Danke für deine Anfrage – ' + CONFIG.BRAND : 'Thank you for your enquiry — ' + CONFIG.BRAND,
+        htmlBody: enquiryReply_(d, de)
+      });
+    } catch (err) { console.warn('Enquiry auto-reply: ' + err); } // the enquiry itself is already saved and forwarded
   }
 }
 
@@ -323,6 +339,46 @@ function customerEmailDe_(d, arrival, departure) {
     '<p>Fragen? Antworte einfach auf diese E-Mail oder schreib uns auf <a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ').</p>' +
     '<p style="margin-top:22px">Wir sehen uns auf den Trails,<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>';
   return wrap_('Anfrage erhalten', html, true);
+}
+
+/* Thank-you email for a quick enquiry. Only the dropdown choices are repeated back:
+   free text (message, dates) is never echoed, so the form can't be used to send
+   someone else's words to a stranger's inbox. */
+var ENQ_DE = {
+  'Not sure yet': 'Noch unsicher', '3 Riding Days': '3 Fahrtage', '4 Riding Days': '4 Fahrtage', '5 Riding Days': '5 Fahrtage',
+  'Beginner': 'Anfänger', 'Intermediate': 'Fortgeschritten', 'Hard Enduro': 'Hard Enduro', 'Mixed group': 'Gemischte Gruppe',
+  'Own motorcycle': 'Eigenes Motorrad', 'Rental motorcycle': 'Mietmotorrad'
+};
+var ENQ_ALLOWED = {
+  package: ['Not sure yet', '3 Riding Days', '4 Riding Days', '5 Riding Days'],
+  riders: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'],
+  level: ['Beginner', 'Intermediate', 'Hard Enduro', 'Mixed group'],
+  bike: ['Own motorcycle', 'Rental motorcycle', 'Mixed group', 'Not sure yet']
+};
+function enquiryReply_(d, de) {
+  var pick = function (k) { var v = String(d[k] == null ? '' : d[k]); return ENQ_ALLOWED[k].indexOf(v) >= 0 ? (de ? (ENQ_DE[v] || v) : v) : ''; };
+  var first = String(d.name || '').trim().split(/\s+/)[0].slice(0, 30);
+  var rows = (de
+    ? [['Paket', pick('package')], ['Fahrer', pick('riders')], ['Fahrniveau', pick('level')], ['Motorrad', pick('bike')]]
+    : [['Package', pick('package')], ['Riders', pick('riders')], ['Riding level', pick('level')], ['Motorcycle', pick('bike')]]
+  ).filter(function (r) { return r[1]; });
+  var wa = '<a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ')';
+  var html = de
+    ? '<p>Hallo ' + esc_(first) + ',</p>' +
+      '<p>vielen Dank für dein Interesse an einem Enduro-Urlaub bei uns in Bosnien – wir freuen uns sehr, dass du dich gemeldet hast!</p>' +
+      '<p>Deine Anfrage ist gut bei uns angekommen. Wir melden uns so schnell wie möglich persönlich bei dir. Jede Nachricht lesen und beantworten wir selbst – du hörst also direkt von einem von uns.</p>' +
+      (rows.length ? '<p style="margin-top:18px">Hier noch einmal kurz deine Angaben:</p>' + table_(rows) : '') +
+      '<p style="margin-top:18px">Möchtest du noch etwas ergänzen? Antworte einfach auf diese E-Mail. Wenn es eilt, erreichst du uns auch jederzeit auf ' + wa + '.</p>' +
+      '<p style="margin-top:22px">Wir freuen uns darauf, mit dir zu fahren!<br><br>Viele Grüße<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>' +
+      '<p style="margin-top:26px;font-size:12px;color:#888">Du erhältst diese E-Mail, weil über unsere Website eine Anfrage mit dieser Adresse gesendet wurde. Falls das nicht du warst, kannst du sie einfach ignorieren.</p>'
+    : '<p>Hi ' + esc_(first) + ',</p>' +
+      '<p>Thank you so much for your interest in an enduro holiday with us in Bosnia — we\'re really glad you got in touch!</p>' +
+      '<p>We have received your enquiry and will get back to you personally as soon as possible. We read and answer every message ourselves, so you\'ll hear directly from one of us.</p>' +
+      (rows.length ? '<p style="margin-top:18px">Here\'s a quick summary of what you sent us:</p>' + table_(rows) : '') +
+      '<p style="margin-top:18px">If there\'s anything you\'d like to add, simply reply to this email. If it\'s urgent, you can also reach us any time on ' + wa + '.</p>' +
+      '<p style="margin-top:22px">We look forward to riding with you!<br><br>Kind regards,<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>' +
+      '<p style="margin-top:26px;font-size:12px;color:#888">You are receiving this email because an enquiry was sent from our website using this address. If this wasn\'t you, you can simply ignore it.</p>';
+  return wrap_(de ? 'Vielen Dank!' : 'Thank you!', html, de);
 }
 
 function wrap_(title, inner, de) {
