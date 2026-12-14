@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ahmedmufta98.github.io/EnduroEscape/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ahmedmufta98.github.io/EnduroEscape/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://ahmedmufta98.github.io/EnduroEscape/booking.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/booking.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedmufta98.github.io/EnduroEscape/de/booking.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/booking.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/booking.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://ahmedmufta98.github.io/EnduroEscape/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/terms.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://ahmedmufta98.github.io/EnduroEscape/de/terms.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/terms.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/terms.html"/>
+    <lastmod>2026-12-14</lastmod>
+    <priority>0.3</priority>
+  </url>
+</urlset>
