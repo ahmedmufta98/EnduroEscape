@@ -585,35 +585,7 @@
     return $$('.w', el);
   }
 
-  /* Pinned horizontal section is created FIRST so every later ScrollTrigger accounts for its pin spacing */
-  function setupAreas() {
-    var areas = $('[data-areas]');
-    if (areas) {
-      var mm = gsap.matchMedia();
-      mm.add('(min-width: 960px)', function () {
-        areas.classList.add('is-horizontal');
-        var pin = $('.areas__pin', areas), rail = $('[data-areas-rail]', areas), prog = $('[data-areas-progress]', areas);
-        var dist = function () { return rail.scrollWidth - window.innerWidth; };
-        var tween = gsap.to(rail, {
-          x: function () { return -dist(); }, ease: 'none',
-          scrollTrigger: {
-            trigger: pin, pin: true, start: 'top top', end: function () { return '+=' + dist(); },
-            scrub: 1, invalidateOnRefresh: true, anticipatePin: 1,
-            onUpdate: function (self) { if (prog) prog.style.transform = 'scaleX(' + self.progress + ')'; }
-          }
-        });
-        $$('.area-card', areas).forEach(function (card) {
-          var img = $('img', card);
-          gsap.set(img, { scale: 1.18 });
-          gsap.fromTo(img, { xPercent: -7 }, { xPercent: 7, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } });
-        });
-        return function () { areas.classList.remove('is-horizontal'); };
-      });
-    }
-  }
-
   function setupAnimations() {
-    setupAreas();
     // Split headings: words rise from a mask
     $$('[data-split]').forEach(function (el) {
       var words = splitWords(el, true).map(function (w) { return w.firstChild; });

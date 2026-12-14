@@ -540,25 +540,19 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .levels__foot { margin-top: 36px; display: grid; gap: 18px; }
 @media (min-width: 900px) { .levels__foot { grid-template-columns: 1fr auto; align-items: center; } }
 
-/* ---------- 14. Riding areas (horizontal) ---------- */
-.areas { position: relative; background: var(--c-black); overflow: hidden; }
-.areas__pin { position: relative; }
-.areas__rail { display: block; padding-block: var(--section-y); }
-.areas__head { padding-inline: var(--gutter); max-width: 640px; margin-bottom: 40px; }
-.areas__head .lead { margin-top: 1.4rem; }
-.areas__cards {
-  display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory;
-  padding: 10px var(--gutter) 24px; scrollbar-width: none;
-}
-.areas__cards::-webkit-scrollbar { display: none; }
+/* ---------- 14. Riding areas (masonry) ---------- */
+.areas { background: var(--c-ink); }
+.areas__grid { columns: 1; column-gap: 14px; }
+@media (min-width: 640px) { .areas__grid { columns: 2; } }
+@media (min-width: 1000px) { .areas__grid { columns: 3; } }
 .area-card {
-  position: relative; flex: 0 0 auto; width: min(78vw, 360px); aspect-ratio: 3 / 4;
-  overflow: hidden; scroll-snap-align: start; isolation: isolate;
+  position: relative; display: block; width: 100%; margin-bottom: 14px;
+  overflow: hidden; break-inside: avoid; isolation: isolate;
   clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
 }
-.area-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; transform: scale(1.08); transition: transform 1.2s var(--ease-out), filter .8s; filter: brightness(.82) saturate(.9); }
+.area-card img { position: relative; z-index: -2; display: block; width: 100%; height: auto; min-height: 320px; object-fit: cover; transform: scale(1.06); transition: transform 1.2s var(--ease-out), filter .8s; filter: brightness(.82) saturate(.9); }
 .area-card:hover img { transform: scale(1); filter: brightness(.95) saturate(1.05); }
-.area-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .45) 0%, transparent 30%, transparent 50%, rgba(0, 0, 0, .9) 100%); }
+.area-card::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0, 0, 0, .45) 0%, transparent 30%, transparent 45%, rgba(0, 0, 0, .9) 100%); }
 .area-card__idx { position: absolute; top: 22px; left: 24px; font: 600 .8rem var(--f-cond); letter-spacing: .22em; }
 .area-card__idx b { color: var(--c-red); font-weight: 700; }
 .area-card__body { position: absolute; left: 24px; right: 24px; bottom: 26px; display: grid; gap: 10px; }
@@ -567,20 +561,12 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .area-card__name { font: 400 clamp(2rem, 2.8vw, 2.7rem)/.95 var(--f-display); text-transform: uppercase; }
 .area-card__text { font-size: .95rem; color: rgba(255, 255, 255, .8); }
 .area-card--home { outline: 2px solid var(--c-red); outline-offset: -2px; }
-.areas__outro { padding: 40px var(--gutter) 0; display: grid; gap: 22px; max-width: 760px; }
+.areas__outro { margin-top: clamp(40px, 6vw, 72px); max-width: 860px; }
 .areas__outro p.big { font: 400 clamp(2rem, 3.6vw, 3.3rem)/1 var(--f-display); text-transform: uppercase; }
-.areas__progress { display: none; }
-@media (min-width: 960px) {
-  .areas.is-horizontal .areas__pin { height: 100vh; overflow: hidden; }
-  .areas.is-horizontal .areas__rail { display: flex; align-items: center; height: 100%; width: max-content; padding-block: 0; will-change: transform; }
-  .areas.is-horizontal .areas__head { flex: 0 0 auto; width: min(560px, 40vw); margin: 0; padding-right: 60px; padding-left: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); }
-  .areas.is-horizontal .areas__cards { overflow: visible; padding: 0; gap: 26px; align-items: center; }
-  .areas.is-horizontal .area-card { width: clamp(300px, 25vw, 400px); height: min(66vh, 580px); aspect-ratio: auto; }
-  .areas.is-horizontal .area-card:nth-child(even) { transform: translateY(50px); }
-  .areas.is-horizontal .areas__outro { flex: 0 0 auto; width: min(620px, 46vw); padding: 0 8vw 0 90px; }
-  .areas.is-horizontal .areas__progress { display: block; position: absolute; left: var(--gutter); right: var(--gutter); bottom: 36px; height: 2px; background: var(--c-line); }
-  .areas.is-horizontal .areas__progress span { display: block; height: 100%; background: var(--c-red); transform-origin: 0 50%; transform: scaleX(0); }
-}
+
+/* Two sections of the same tone in a row get one gap, not two */
+.section--light + .section--light,
+.intro + .section:not(.section--light):not(.section--ink) { padding-top: 0; }
 
 /* ---------- 15. Daily schedule (timeline) ---------- */
 .schedule { display: grid; gap: 56px; }
