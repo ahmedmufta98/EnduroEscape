@@ -627,27 +627,13 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 }
 .mega span { color: var(--c-red); -webkit-text-stroke: 0; }
 
-/* Crew photo — full-bleed frame that opens while scrolling, with name tags */
-.duo { margin-top: clamp(80px, 10vw, 150px); }
-.duo__frame { position: relative; margin: 0; aspect-ratio: 2 / 1; overflow: hidden; background: var(--c-graphite); }
-.duo__media { position: absolute; inset: 0; transform-origin: 50% 45%; will-change: transform; }
-.duo__media picture, .duo__media img { width: 100%; height: 100%; }
-.duo__media img { object-fit: cover; filter: contrast(1.06) saturate(1.06); }
-.duo__shade {
-  position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background:
-    linear-gradient(0deg, rgba(10, 10, 11, .92) 0%, rgba(10, 10, 11, .5) 22%, transparent 50%),
-    linear-gradient(180deg, rgba(10, 10, 11, .35) 0%, transparent 22%);
-}
-.duo__head { position: absolute; z-index: 3; left: var(--gutter); right: var(--gutter); bottom: clamp(26px, 4.4vw, 70px); }
-.duo__head .eyebrow { color: #fff; font-weight: 700; }
-.duo__head .eyebrow::before { background: var(--c-red); }
-.duo__title { margin-top: 14px; font: 400 clamp(2.5rem, 5.6vw, 6rem)/.9 var(--f-display); text-transform: uppercase; color: #fff; max-width: 13ch; }
+/* Name tags on the About hero photo: a dot on each rider, a line and a name plate (Hari to the left, Zaim to the right).
+   Positions are percentages of the photo: --x/--y on the landscape crop, --mx/--my on the portrait one. */
 .duo__tag { --len: clamp(26px, 4.2vw, 76px); position: absolute; z-index: 2; left: var(--x); top: var(--y); width: 0; height: 0; }
 .duo__dot { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%; background: var(--c-red); border: 3px solid #fff; box-shadow: 0 0 0 4px rgba(10, 10, 11, .35); }
 .duo__dot::after { content: ''; position: absolute; inset: -9px; border-radius: 50%; border: 2px solid var(--c-red); animation: duoPulse 2s var(--ease-out) infinite; }
+.is-off .duo__dot::after { animation-play-state: paused; } /* set by main.js once the hero is scrolled away */
 @keyframes duoPulse { 0% { transform: scale(.5); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
-/* line + name plate run sideways: Hari to the left, Zaim to the right */
 .duo__arm { position: absolute; top: 0; display: flex; align-items: center; width: max-content; transform: translateY(-50%); }
 .duo__tag--left .duo__arm { right: 9px; flex-direction: row-reverse; }
 .duo__tag--right .duo__arm { left: 9px; }
@@ -656,16 +642,16 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .duo__tag--right .duo__line { transform-origin: 0 50%; }
 .duo__label {
   display: block; max-width: min(270px, 26vw); padding: clamp(12px, 1.1vw, 18px) clamp(16px, 1.5vw, 24px);
-  background: rgba(10, 10, 11, .86); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  background: rgba(10, 10, 11, .9); /* no backdrop blur: the plates move with the hero parallax */
   box-shadow: 0 18px 40px rgba(0, 0, 0, .4);
   font: 700 clamp(.72rem, .62rem + .2vw, .84rem)/1.35 var(--f-cond); letter-spacing: .18em; text-transform: uppercase; color: var(--c-mist);
 }
 .duo__label b { display: block; margin-bottom: 7px; font: 400 clamp(1.8rem, 3vw, 3.5rem)/.88 var(--f-display); letter-spacing: .01em; color: #fff; }
 .duo__tag--left .duo__label { text-align: right; border-right: 4px solid var(--c-red); }
 .duo__tag--right .duo__label { border-left: 4px solid var(--c-red); }
+@media (orientation: portrait) { .duo__tag { left: var(--mx); top: var(--my); } }
 @media (max-width: 699px) {
-  .duo__frame { aspect-ratio: 4 / 5; }
-  .duo__tag { --len: 10px; left: var(--mx); top: var(--my); }
+  .duo__tag { --len: 10px; }
   .duo__dot { left: -7px; top: -7px; width: 14px; height: 14px; border-width: 2px; }
   .duo__tag--left .duo__arm { right: 7px; }
   .duo__tag--right .duo__arm { left: 7px; }
@@ -1294,6 +1280,32 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .hero--page .hero__lead { max-width: 50ch; }
 .hero--page .hero__shade::before { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10, 10, 11, .66) 0%, rgba(10, 10, 11, .3) 48%, rgba(10, 10, 11, 0) 72%); }
 @media (max-width: 699px) { .hero--page .hero__shade::before { background: linear-gradient(180deg, rgba(10, 10, 11, .1) 0%, rgba(10, 10, 11, .5) 35%, rgba(10, 10, 11, .62) 100%); } }
+/* About hero: photo and name tags share one frame sized like object-fit: cover (same box and 50% 45% anchor as the
+   other hero images), so the tags stay on the riders at every screen size. Portrait screens get the portrait photo at
+   full width on top, fading into black, and the text starts below the tags. */
+.hero__media--tags { container-type: size; }
+.hero__fit { position: absolute; left: 50%; top: 44.4cqh; width: max(100cqw, 112cqh * 1.7771); aspect-ratio: 2200 / 1238; translate: -50% -45%; animation: kenburns 22s ease-out both; }
+.hero__fit picture { display: block; width: 100%; height: 100%; }
+.hero__media .hero__fit img { position: static; width: 100%; height: 100%; animation: none; }
+@media (orientation: landscape) and (max-width: 1279px) { /* narrow landscape: show more of the right side and use smaller plates so Zaim's fits */
+  .hero__fit { left: 60%; translate: -60% -45%; }
+  .hero--tags .duo__tag { --len: 16px; }
+  .hero--tags .duo__label { max-width: 150px; padding: 9px 12px 10px; font-size: .64rem; letter-spacing: .12em; }
+  .hero--tags .duo__label b { font-size: 1.7rem; margin-bottom: 5px; }
+}
+@media (orientation: landscape) and (max-height: 500px) { /* phones held sideways */
+  .hero__fit { left: 70%; translate: -70% -45%; }
+  .hero--tags .duo__tag { --len: 10px; }
+  .hero--tags .duo__label { max-width: 124px; padding: 7px 10px 8px; font-size: .56rem; letter-spacing: .1em; }
+  .hero--tags .duo__label b { font-size: 1.35rem; margin-bottom: 4px; }
+}
+@media (orientation: portrait) {
+  .hero__fit { top: 0; width: 100cqw; aspect-ratio: 1080 / 1350; translate: -50% 0; transform-origin: 50% 40%; }
+  .hero__fit::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 32%; background: linear-gradient(rgba(10, 10, 11, 0), var(--c-black)); }
+  .hero--tags .hero__inner { padding-top: calc(var(--header-h) + 58vw); }
+  .hero--tags .hero__shade { background: linear-gradient(180deg, rgba(10, 10, 11, .55) 0%, rgba(10, 10, 11, 0) 18%); }
+  .hero--tags .hero__shade::before { background: linear-gradient(180deg, rgba(10, 10, 11, 0) 40vw, rgba(10, 10, 11, .55) 80vw, rgba(10, 10, 11, .7) 100%); }
+}
 .hero .crumbs { color: rgba(255, 255, 255, .62); margin-bottom: 18px; }
 .hero .crumbs a { color: rgba(255, 255, 255, .85); }
 .hero .crumbs a:hover { color: var(--c-red-hot); }

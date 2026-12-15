@@ -771,21 +771,6 @@
       gsap.fromTo(img, { yPercent: -7 }, { yPercent: 7, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
-    // Crew photo: frame opens to full width while scrolling, then the name tags draw in
-    var duo = $('[data-duo]');
-    if (duo) {
-      var frame = $('[data-duo-frame]', duo);
-      gsap.timeline({ scrollTrigger: { trigger: frame, start: 'top 94%', end: 'center 54%', scrub: 1, invalidateOnRefresh: true } })
-        .fromTo(frame,
-          { clipPath: function () { return window.innerWidth < 700 ? 'inset(7% 9% 7% 9%)' : 'inset(13% 21% 13% 21%)'; } },
-          { clipPath: 'inset(0% 0% 0% 0%)', ease: 'none' }, 0)
-        .fromTo($('[data-duo-media]', duo), { scale: 1.34 }, { scale: 1, ease: 'none' }, 0);
-      gsap.timeline({ scrollTrigger: { trigger: frame, start: 'center 64%', toggleActions: 'play none none reverse' } })
-        .from($$('.duo__dot', duo), { scale: 0, duration: 0.5, ease: 'back.out(3)', stagger: 0.18 })
-        .from($$('.duo__line', duo), { scaleX: 0, duration: 0.6, ease: 'expo.out', stagger: 0.18 }, '-=0.3')
-        .from($$('.duo__label', duo), { opacity: 0, x: function (i, el) { return el.closest('.duo__tag--left') ? 34 : -34; }, duration: 0.8, ease: 'expo.out', stagger: 0.18 }, '-=0.45');
-    }
-
     // Team: photos come alive (B&W → colour), ghost names drift, red frames counter-move
     $$('[data-member]').forEach(function (m) {
       var flip = m.classList.contains('member--flip');
@@ -905,7 +890,11 @@
       .from(lines, { yPercent: 112, duration: 1.4, stagger: 0.13 }, 0.1)
       .from('[data-hero-fade]', { y: 34, opacity: 0, duration: 1.2, stagger: 0.12 }, 0.5)
       .from('.hero__badge', { scale: 0.3, rotate: -120, opacity: 0, duration: 1.4 }, 0.6)
-      .from('.hero__scroll', { opacity: 0, duration: 1 }, 1);
+      .from('.hero__scroll', { opacity: 0, duration: 1 }, 1)
+      // About: the name tags on the photo draw in after the title
+      .from('.hero .duo__dot', { scale: 0, duration: 0.5, ease: 'back.out(3)', stagger: 0.18 }, 1.1)
+      .from('.hero .duo__line', { scaleX: 0, duration: 0.6, stagger: 0.18 }, 1.35)
+      .from('.hero .duo__label', { opacity: 0, x: function (i, el) { return el.closest('.duo__tag--left') ? 34 : -34; }, duration: 0.8, stagger: 0.18 }, 1.5);
   }
 
   function preloader(done) {
@@ -940,6 +929,11 @@
   } else {
     $$('.tl__item').forEach(function (i) { i.classList.add('is-passed'); });
     $$('[data-route]').forEach(function (p) { p.classList.add('is-flow'); });
+  }
+
+  var fit = $('[data-hero-fit]');
+  if (fit && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { fit.classList.toggle('is-off', !es[es.length - 1].isIntersecting); }).observe($('.hero'));
   }
 
   preloader(function () {

@@ -29,7 +29,8 @@
   <link rel="manifest" href="../site.webmanifest">
   <link rel="preload" href="../assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../assets/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="../assets/img/about-hero.webp">
+  <link rel="preload" as="image" href="../assets/img/about-hero.webp" media="(orientation: landscape)">
+  <link rel="preload" as="image" href="../assets/img/about-hero-mobile.webp" media="(orientation: portrait)">
   <link rel="stylesheet" href="../assets/fonts/fonts.css">
   <link rel="stylesheet" href="../assets/css/style.css">
   <script>try{if(sessionStorage.getItem('ee_seen'))document.documentElement.classList.add('no-preloader');var b=sessionStorage.getItem('ee_bike');if(b==='rental')document.documentElement.setAttribute('data-bike','rental');}catch(e){}</script>
@@ -107,9 +108,22 @@
 <main id="main">
 
   <!-- ============ PAGE HERO ============ -->
-  <section class="hero hero--page" id="top">
-    <div class="hero__media" data-hero-media>
-      <img src="../assets/img/about-hero.webp" width="2200" height="1238" alt="Die Enduro-Escape-Crew mit ihren KTMs auf einem Bergplateau" fetchpriority="high">
+  <section class="hero hero--page hero--tags" id="top">
+    <div class="hero__media hero__media--tags" data-hero-media>
+      <div class="hero__fit" data-hero-fit>
+        <picture>
+          <source media="(orientation: portrait)" srcset="../assets/img/about-hero-mobile.webp" width="1080" height="1350">
+          <img src="../assets/img/about-hero.webp" width="2200" height="1238" alt="Hari und Zaim nebeneinander auf einem Bergplateau, hinter ihnen ihre Enduro-Motorräder" fetchpriority="high">
+        </picture>
+        <span class="duo__tag duo__tag--left" style="--x:60%;--y:41.5%;--mx:39.5%;--my:32.5%">
+          <i class="duo__dot"></i>
+          <span class="duo__arm"><i class="duo__line"></i><span class="duo__label"><b>Hari</b>Guide &amp; Mechaniker</span></span>
+        </span>
+        <span class="duo__tag duo__tag--right" style="--x:73%;--y:40%;--mx:62%;--my:31.8%">
+          <i class="duo__dot"></i>
+          <span class="duo__arm"><i class="duo__line"></i><span class="duo__label"><b>Zaim</b>Gastgeber &amp; Guide</span></span>
+        </span>
+      </div>
     </div>
     <div class="hero__shade"></div>
 
@@ -150,30 +164,6 @@
       </div>
     </div>
 
-    <!-- Crew photo: the frame opens up to full width while scrolling, then name tags slide out beside each of them -->
-    <div class="duo" data-duo>
-      <figure class="duo__frame" data-duo-frame>
-        <div class="duo__media" data-duo-media>
-          <picture>
-            <source media="(max-width: 699px)" srcset="../assets/img/team-duo-portrait.webp" width="1000" height="1250">
-            <img src="../assets/img/team-duo.webp" width="2000" height="1000" loading="lazy" alt="Hari und Zaim, die beiden Gründer von Enduro Escape Bosnia, Arm in Arm vor ihren Enduros auf einem Bergplateau">
-          </picture>
-          <span class="duo__tag duo__tag--left" style="--x:52.4%;--y:41%;--mx:43.6%;--my:45%" data-duo-tag>
-            <i class="duo__dot"></i>
-            <span class="duo__arm"><i class="duo__line"></i><span class="duo__label"><b>Hari</b>Guide &amp; Mechaniker</span></span>
-          </span>
-          <span class="duo__tag duo__tag--right" style="--x:71.2%;--y:37.5%;--mx:65.4%;--my:42.6%" data-duo-tag>
-            <i class="duo__dot"></i>
-            <span class="duo__arm"><i class="duo__line"></i><span class="duo__label"><b>Zaim</b>Gastgeber &amp; Guide</span></span>
-          </span>
-        </div>
-        <div class="duo__shade" aria-hidden="true"></div>
-        <figcaption class="duo__head">
-          <p class="eyebrow">Die Crew</p>
-          <p class="duo__title" data-split>Die Gesichter hinter <span class="text-red">deiner Auszeit.</span></p>
-        </figcaption>
-      </figure>
-    </div>
 
     <p class="mega" data-mega aria-hidden="true">Das ist <span>Enduro Escape</span> Bosnia –</p>
 

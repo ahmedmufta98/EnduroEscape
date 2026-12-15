@@ -20,8 +20,7 @@ Originali su u `zaim_i_hari/` i `hotel ParkInn/` — **te dvije mape NE postavlj
 
 | Fajl | Gdje se koristi | Original |
 |---|---|---|
-| `team-duo.webp` (2000×1000) | About: zajednička slika preko cijele širine (desktop) | `20261205_112511.jpg` |
-| `team-duo-portrait.webp` (1000×1250) | Ista slika na mobitelu | `20261205_112451.jpg` |
+| `team-duo-portrait.webp` (1000×1250) | Početna: kartica „O nama“ | `20261205_112451.jpg` |
 | `team-zaim.webp` | Kartica: Zaim (na grebenu iznad doline) | `Image (3).jpg` (poslano 15. 12. 2026, isječak 4:5) |
 | `team-hari.webp` (1200×1500) | Kartica: Hari (stjenoviti greben) | `Re__Slike_Zaim_i_Hari.zip` → `1000157202.jpg` |
 | `gallery-zaim-valley.webp` | Galerija | `20250306_150036.jpg` |
@@ -63,7 +62,7 @@ Izvor: `assets/wetransfer_gx010914_….zip` i `assets/wetransfer_img-20261215-wa
 | `level-beginner/intermediate/hard.webp` | Vožnja: nivoi |
 | `area-bugojno`, `area-vranica`, `area-nadkrstac` | Vožnja: destinacije |
 | `schedule-lineup.webp`, `own-bike-ridge.webp` | Vožnja: dan na stazi, vlastiti motor |
-| `about-hero.webp` | O nama: hero |
+| `about-hero.webp` + `about-hero-mobile.webp` | O nama: hero s oznakama „Hari“ i „Zaim“ (`20261205_112511.jpg` / `…112451.jpg`); mjesto oznake je u njenom `style` (`--x`/`--y` laptop, `--mx`/`--my` uspravni ekran), u postocima slike |
 | `posters/*.webp` | Prvi kadar svakog videa (prikazuje se dok se video učitava) |
 | `../video/hero.mp4` (+ `-mobile`) | Početna: montaža 15 s (oblaci, jesen, dolina) |
 | `../video/riding-hero.mp4`, `gallery-hero.mp4` (+ `-mobile`) | Hero na „Vožnja“ i „Galerija“ |
