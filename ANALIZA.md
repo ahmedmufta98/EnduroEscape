@@ -148,7 +148,11 @@ vožnje (≈ €156) — to je istaknuto oznakom *Best value*.
 ### Struktura stranice
 
 ```
-index.html     ← glavna „one-page“ stranica (sve sekcije iz dokumenta, redoslijedom iz briefa)
+index.html     ← početna: video hero, uvod, „Explore“ (4 vrata ka podstranicama), paketi, FAQ, kontakt
+about.html     ← O nama (priča, Hari i Zaim, fotke ekipe)
+riding.html    ← nivoi vožnje, destinacije, dan na stazi, vlastiti motor / rent
+hotel.html     ← Hotel ParkINN (albumi hotel/hrana), usluge za vozače, dolazak
+gallery.html   ← filmovi, Crash corner (3 klipa + 5 fotki), 51 fotografija s filterima
 booking.html   ← booking u 5 koraka + živi kalkulator cijene → Google Sheet
 terms.html     ← Terms & Conditions (ispravljeni) + Privacy notice (GDPR)
 de/            ← kompletna NJEMAČKA verzija (index, booking, terms) — ista struktura, isti assets
@@ -160,7 +164,13 @@ google-apps-script/Code.gs   ← „baza podataka“ u Google Sheetu (+ email + 
 google-apps-script/SETUP.md  ← uputstvo za povezivanje (10 min)
 ```
 
-Navigacija prati brief: **Home · About Us · Packages · Riding Areas · Accommodation · FAQ · Contact** + crveno dugme **Plan your ride**.
+Navigacija: **Home · About us · Packages · Riding · Hotel · Gallery · FAQ · Contact** + crveno dugme **Plan your ride** (DE: Start · Über uns · Pakete · Touren · Hotel · Galerie · FAQ · Kontakt).
+
+**Podjela na podstranice (dec. 2026, na zahtjev vlasnika):** početna je kratka, a svaka tema ima svoju stranicu.
+Svaka podstranica počinje filmskim hero dijelom (video ili slika) s linkovima „na ovoj stranici“ (skok na sekciju),
+a završava trakom **„Next up“** ka sljedećoj (O nama → Vožnja → Hotel → Galerija → Paketi). Sekcije ispod su iste kao
+ranije, samo raspoređene: 1–5, 14, 15 na početnoj · 6–8 i 11 na `riding.html` · 9 na `about.html` · 10 i 12 na `hotel.html` · 13 → `gallery.html`.
+Video se učitava tek kad je blizu ekrana i pauzira se van ekrana; uz „smanjeni pokret“ / štednju podataka ostaju posteri.
 
 ### Sekcije (index.html)
 
@@ -179,7 +189,7 @@ Navigacija prati brief: **Home · About Us · Packages · Riding Areas · Accomm
 12. **Getting to Bugojno** — animirani radar s rutama do 3 aerodroma, transfer (€70) u uvodnom tekstu, tabela aerodroma. Velika mapa je izbačena odavde (premještena kao mala pločica u smještaj).
 13. **Galerija** — masonry + lightbox (tastatura, swipe).
 14. **FAQ** — **15 pitanja** (bilo 23): spojena pitanja koja su se ponavljala (doručak + parking + pranje → jedno; aerodrom + transfer; depozit + plaćanje; kvar + rezervni dijelovi; iskustvo + nivoi), izbačeno „Koje pakete nudite?“ (odgovor je odmah iznad). **Pretraga** i kategorije ostaju.
-15. **Kontakt** — selfie Zaima i Harija („javljamo vam se lično“) + WhatsApp / poziv / email + brza upit-forma (→ Google Sheet). Izbačena lista „Tell us“ (ista polja su u formi).
+15. **Kontakt** — selfie Zaima i Harija („javljamo vam se lično“) + dugme „Plan your ride“ + WhatsApp / poziv / email / Instagram / Facebook. Brza upit-forma izbačena (dec. 2026): slanje (Google Sheet) nije povezano, pa bi poruke propadale; vraća se kad se poveže `SHEETS_ENDPOINT`.
 16. Footer. (Crvena sekcija „You don't just book a tour. You join our crew.“ je izbačena.)
 
 Uvijek dostupno: plutajuće **WhatsApp** dugme (desktop), donja traka **Plan your ride + WhatsApp** (mobitel), traka napretka skrolanja, preloader (samo prva posjeta u sesiji).
@@ -216,6 +226,7 @@ Uvijek dostupno: plutajuće **WhatsApp** dugme (desktop), donja traka **Plan you
 * Fontovi (Anton, Barlow, Barlow Condensed) **hostani lokalno** — GDPR (Google Fonts preko CDN-a je u Njemačkoj sudski problem)
 * Slike u **WebP**, lazy loading, `width/height` (bez skakanja layouta)
 * Poštuje „reduced motion“, tastatura, fokus stilovi, aria atributi
+* Glatko skrolanje (dec. 2026): fiksne trake (header, donja traka na mobitelu) su pune boje, bez `backdrop-filter` blura, koji je pri svakom frejmu ponovo mutio stranicu ispod; animirane trake s natpisima i radar na Hotel stranici rade samo dok su na ekranu. Nove efekte s blurom ili beskonačnom animacijom raditi po istom pravilu.
 * Testirano u headless Chromeu: desktop 1440 px, mobitel 390 px i 360 px (EN i DE, sve 3 stranice, kompletan booking tok), 0 grešaka u konzoli, nema horizontalnog overflowa
 
 ---
@@ -227,14 +238,19 @@ Zamjena: nova slika **istog imena** u `assets/img/` (WebP ili promijeniti eksten
 
 | Fajl | Gdje je | Zamijeniti sa |
 |---|---|---|
-| `hero-river-splash.webp` / `hero-splash-portrait.webp` | Hero (desktop/mobitel) | Najjača akciona fotka s ture — **ili video** |
-| `crew-golden-hour.webp` | Welcome | Grupa na stazi |
-| `hill-group`, `mud-splash`, `rocky-climb` | Riding levels | Beginner / Intermediate / Hard fotke |
-| `forest-mountain`, `alpine-meadow`, `mountain-lake-rocky`, `snowy-peaks`, `turquoise-lake`, `mountain-lake-clear`, `golden-meadow`, `misty-lake` | Riding areas (Bugojno, Vranica, Prokoško, Nadkrstac, Ramsko, Kukavičko, Stožer, Radovan) | **Stvarne fotke tih lokacija** |
+| ~~Hero~~ | ✔ Video montaža iz klijentovih snimaka (`assets/video/hero.mp4`) | — |
+| ~~`crew-golden-hour.webp`~~ | ✔ Welcome → `intro-plateau-riders.webp` | — |
+| ~~`hill-group`, `mud-splash`, `rocky-climb`~~ | ✔ Riding levels → `level-beginner/intermediate/hard.webp` | — |
+| `turquoise-lake`, `mountain-lake-clear`, `golden-meadow`, `misty-lake` | Riding areas (Ramsko, Kukavičko, Stožer, Radovan) — **još Unsplash** | **Stvarne fotke tih lokacija** (Bugojno, Vranica, Prokoško i Nadkrstac ✔ zamijenjeni) |
 | ~~Tim~~ | ✔ Urađeno — prave slike Zaima i Harija + zajednička | Originalne (ne screenshot) Harijeve slike u punoj rezoluciji |
 | ~~Hotel i hrana~~ | ✔ Urađeno — 19 pravih slika hotela/soba + 10 slika hrane | Fali još: **parking/garaža za motore** i prostor za pranje (to riderima najviše znači) |
-| `ktm-forest-parked`, `ktm-muddy-detail`, `pine-forest-ktm` | Raspored / rent / vlastiti motor | Fotke vaših rent motora |
-| galerija (9 slika) | Galerija | 9–15 najboljih fotki s tura |
+| `ktm-muddy-detail` | Rent motor — **još Unsplash** | Fotka vaših rent motora (raspored i vlastiti motor ✔ zamijenjeni) |
+| ~~galerija~~ | ✔ 51 prava fotografija + 5 filmova + 3 crash klipa | — |
+| `dark-forest-bike`, `rocky-ridge-bikes`, `green-mountain-range` | Kontakt pozadina, booking i terms hero — **još Unsplash** | Bilo koja tamnija fotka s ture |
+
+**Potvrditi s klijentom:** da li je `area-bugojno.webp` zaista dolina oko Bugojna i `area-prokosko.webp` / `prokosko-from-above` Prokoško jezero;
+veća fotografija hotela spolja (sadašnja je 1022 px, na hotel stranici je preko cijelog ekrana).
+U `assets/img/` je ostalo ~6,6 MB Unsplash slika koje se više nigdje ne koriste (`hero-river-splash`, `crew-golden-hour`, `hill-group`, …) — mogu se obrisati.
 
 Plus: ~~logo~~ ✔ ubačen (vidi pitanje 16 — originalni fajl za štampu).
 
@@ -249,7 +265,7 @@ Plus: ~~logo~~ ✔ ubačen (vidi pitanje 16 — originalni fajl za štampu).
 4. Povezati Google Sheet (SETUP.md) i testirati pravu rezervaciju
 
 **SEO faza (poslije dizajna):**
-* Razdvojiti ključne sekcije u podstranice (npr. `/enduro-tours-bosnia/`, `/motorcycle-rental/`, `/riding-areas/`) radi rangiranja na više ključnih riječi
+* ✔ Podstranice urađene (`about`, `riding`, `hotel`, `gallery` — svaka s vlastitim naslovom i opisom); u SEO fazi razmisliti o ljepšim URL-ovima (`/enduro-tours-bosnia/`, `/motorcycle-rental/`)
 * Meta naslovi/opisi, Open Graph slike, `sitemap.xml`, `robots.txt`, canonical
 * Strukturirani podaci (schema.org): `LocalBusiness` / `TravelAgency`, `TouristTrip` s cijenama, `FAQPage`, `Person` za vodiče
 * ✔ Njemačka verzija (`/de/`) je urađena → u SEO fazi dodati `hreflang` + `canonical` parove i njemačke ključne riječi („Enduro Reise Bosnien“, „Enduro Tour Bosnien“, „Endurourlaub“)

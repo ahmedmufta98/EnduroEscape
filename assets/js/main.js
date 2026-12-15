@@ -219,7 +219,7 @@
     a.addEventListener('click', function () {
       try { localStorage.setItem('ee_lang', a.getAttribute('hreflang')); } catch (e) { /* ignore */ }
       var base = a.getAttribute('href').split('#')[0];
-      var keep = location.search && /booking\.html/.test(base) ? location.search : '';
+      var keep = location.search && /(booking|gallery)\.html/.test(base) ? location.search : '';
       var id = currentSectionId();
       a.setAttribute('href', base + keep + (id ? '#' + id : ''));
     });
@@ -251,7 +251,7 @@
     $('a', box).addEventListener('click', function () {
       try { localStorage.setItem('ee_lang', target); } catch (e) { /* ignore */ }
       var id = currentSectionId();
-      this.setAttribute('href', this.getAttribute('href').split('#')[0] + (location.search && /booking/.test(location.pathname) ? location.search : '') + (id ? '#' + id : ''));
+      this.setAttribute('href', this.getAttribute('href').split('#')[0] + (location.search && /booking|gallery/.test(location.pathname) ? location.search : '') + (id ? '#' + id : ''));
     });
     function hide() {
       box.classList.remove('is-visible');
@@ -432,24 +432,51 @@
   $$('[data-gallery] .gallery__item').forEach(function (a) { if (!a.hasAttribute('data-lb')) a.setAttribute('data-lb', 'gallery'); });
   $$('a[data-lb]').forEach(function (a) { var g = a.getAttribute('data-lb'); (groups[g] = groups[g] || []).push(a); });
   var gItems = [], lbIdx = 0, lbOpener = null;
+  var lbVid = lb ? $('.lightbox__video', lb) : null;
+  function lbStopVideo() {
+    if (!lbVid) return;
+    lbVid.pause();
+    lbVid.removeAttribute('src');
+    lbVid.load();
+    lbVid.hidden = true;
+  }
+  // Filtered-out photos (gallery filter) are skipped while browsing
+  function groupItems(g) { return (groups[g] || []).filter(function (a) { return !a.classList.contains('is-out'); }); }
   function lbShow() {
     var a = gItems[lbIdx];
     var img = $('.lightbox__img', lb);
     var thumb = $('img', a);
-    img.src = a.getAttribute('href');
-    img.alt = thumb ? thumb.alt : '';
+    var isVideo = a.hasAttribute('data-video') && lbVid;
+    var media = img;
+    lbStopVideo();
+    if (isVideo) {
+      img.hidden = true;
+      img.removeAttribute('src');
+      lbVid.hidden = false;
+      lbVid.poster = a.getAttribute('data-poster') || (thumb ? thumb.getAttribute('src') : '');
+      lbVid.src = a.getAttribute('href');
+      var pr = lbVid.play();
+      if (pr && pr.catch) pr.catch(function () { /* the visitor can press play */ });
+      media = lbVid;
+    } else {
+      img.hidden = false;
+      img.src = a.getAttribute('href');
+      img.alt = thumb ? thumb.alt : '';
+    }
     $('[data-lb-count]', lb).textContent = (lbIdx + 1) + ' / ' + gItems.length;
     var cap = $('[data-lb-cap]', lb);
-    if (cap) cap.textContent = img.alt;
+    if (cap) cap.textContent = thumb ? thumb.alt : '';
     var next = gItems[(lbIdx + 1) % gItems.length];
-    if (next) { var pre = new Image(); pre.src = next.getAttribute('href'); }
-    if (animate) gsap.fromTo(img, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' });
+    if (next && !next.hasAttribute('data-video')) { var pre = new Image(); pre.src = next.getAttribute('href'); }
+    if (animate) gsap.fromTo(media, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.6, ease: 'expo.out' });
   }
   function openLightbox(group, i, opener) {
-    if (!groups[group]) return;
-    gItems = groups[group]; lbIdx = i || 0; lbOpener = opener || null;
+    gItems = groupItems(group);
+    if (!gItems.length) return;
+    lbIdx = Math.max(0, Math.min(i || 0, gItems.length - 1)); lbOpener = opener || null;
     lbShow();
     lb.classList.add('is-open');
+    lb.classList.toggle('is-single', gItems.length < 2);
     if (lenis) lenis.stop();
     document.body.style.overflow = 'hidden';
     $('[data-lb-close]', lb).focus();
@@ -457,6 +484,7 @@
   function closeLightbox() {
     if (!lb || !lb.classList.contains('is-open')) return;
     lb.classList.remove('is-open');
+    lbStopVideo();
     if (lenis) lenis.start();
     document.body.style.overflow = '';
     if (lbOpener) lbOpener.focus();
@@ -464,7 +492,12 @@
   function lbStep(d) { lbIdx = (lbIdx + d + gItems.length) % gItems.length; lbShow(); }
   if (lb) {
     Object.keys(groups).forEach(function (g) {
-      groups[g].forEach(function (a, i) { a.addEventListener('click', function (e) { e.preventDefault(); openLightbox(g, a.classList.contains('hb--last') ? 0 : i, a); }); });  // "View all" starts at photo 1
+      groups[g].forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          e.preventDefault();
+          openLightbox(g, a.classList.contains('hb--last') ? 0 : groupItems(g).indexOf(a), a);  // "View all" starts at photo 1
+        });
+      });
     });
     $$('[data-lb-open]').forEach(function (b) { b.addEventListener('click', function () { openLightbox(b.getAttribute('data-lb-open'), 0, b); }); });
     $('[data-lb-close]', lb).addEventListener('click', closeLightbox);
@@ -472,7 +505,7 @@
     $('[data-lb-next]', lb).addEventListener('click', function () { lbStep(1); });
     lb.addEventListener('click', function (e) { if (e.target === lb) closeLightbox(); });
     var sx = null;
-    lb.addEventListener('pointerdown', function (e) { sx = e.clientX; });
+    lb.addEventListener('pointerdown', function (e) { sx = e.target.closest('video') ? null : e.clientX; });
     lb.addEventListener('pointerup', function (e) { if (sx !== null && Math.abs(e.clientX - sx) > 50) lbStep(e.clientX < sx ? 1 : -1); sx = null; });
     document.addEventListener('keydown', function (e) {
       if (!lb.classList.contains('is-open')) return;
@@ -481,6 +514,95 @@
     });
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { closeMenu(); closeLightbox(); } });
+
+  /* ------------------------------------------------------------------
+     Videos: hero backgrounds + muted preview loops
+     Load only when near the screen, play only while visible.
+     Reduced motion / data saver: the poster images stay.
+     ------------------------------------------------------------------ */
+  (function videos() {
+    var vids = $$('video[data-video-bg], video[data-preview]');
+    if (!vids.length || !('IntersectionObserver' in window)) return;
+    var conn = navigator.connection || {};
+    if (reduced || conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '')) return;
+    var small = window.matchMedia('(max-width: 700px)');
+    function start(v) {
+      if (!v.getAttribute('src')) {
+        v.muted = true;
+        v.addEventListener('playing', function () { v.classList.add('is-playing'); });
+        v.src = (small.matches && v.getAttribute('data-src-mobile')) || v.getAttribute('data-src');
+      }
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { /* autoplay refused: the poster stays */ });
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) start(en.target);
+        else if (en.target.getAttribute('src')) en.target.pause();
+      });
+    }, { rootMargin: '150px 0px' });
+    vids.forEach(function (v) { io.observe(v); });
+  })();
+
+  /* ------------------------------------------------------------------
+     Photo grids: reveal on scroll, filter chips, "show all", ?f=crew
+     ------------------------------------------------------------------ */
+  var revealIO = ('IntersectionObserver' in window) ? new IntersectionObserver(function (entries) {
+    var k = 0;
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.style.transitionDelay = (k++ % 6) * 70 + 'ms';
+      en.target.classList.add('is-in');
+      revealIO.unobserve(en.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' }) : null;
+  function revealItems(items) {
+    items.forEach(function (it) {
+      if (!revealIO || !animate) { it.classList.add('is-in'); return; }
+      it.classList.remove('is-in');
+      revealIO.observe(it);
+    });
+  }
+  revealItems($$('.pg__item'));
+
+  (function photoFilter() {
+    var grid = $('[data-photos]');
+    if (!grid) return;
+    var items = $$('.pg__item', grid);
+    var chips = $$('[data-filter]');
+    var more = $('[data-photos-more]');
+    var limit = +grid.getAttribute('data-limit') || 20;
+    var cur = 'all', expanded = false;
+    function apply(changed) {
+      var n = 0, shown = [];
+      items.forEach(function (it) {
+        var match = cur === 'all' || it.getAttribute('data-cat') === cur;
+        var visible = match && (cur !== 'all' || expanded || n < limit);
+        if (match) n++;
+        it.classList.toggle('is-out', !match);
+        if (visible && it.hidden) shown.push(it);
+        it.hidden = !visible;
+      });
+      if (more) more.hidden = cur !== 'all' || expanded || n <= limit;
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-filter') === cur)); });
+      if (changed) revealItems(shown);
+      refresh();
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        var f = c.getAttribute('data-filter');
+        if (f === cur) return;
+        cur = f;
+        items.forEach(function (it) { it.hidden = true; });   // so every visible photo animates in again
+        apply(true);
+        if (history.replaceState) history.replaceState(null, '', (cur === 'all' ? location.pathname : '?f=' + cur) + '#photos');
+      });
+    });
+    if (more) more.addEventListener('click', function () { expanded = true; apply(true); });
+    var m = /[?&]f=([a-z]+)/.exec(location.search);
+    if (m && chips.some(function (c) { return c.getAttribute('data-filter') === m[1]; })) cur = m[1];
+    apply(false);
+  })();
 
   /* ------------------------------------------------------------------
      FAQ: accordion + search + categories
@@ -688,13 +810,19 @@
       gsap.to(o, { v: end, duration: 1.8, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%' }, onUpdate: function () { el.textContent = Math.round(o.v); } });
     });
 
-    // Marquees (react to scroll speed & direction)
+    // Marquees (react to scroll speed & direction). They run only while on screen:
+    // a moving marquee makes the browser redo style + layer work for the whole page every frame.
     var tweens = [];
     $$('[data-marquee]').forEach(function (track) {
       var dir = +track.getAttribute('data-marquee');
       track.innerHTML = track.innerHTML + track.innerHTML + track.innerHTML + track.innerHTML;
       var tw = gsap.fromTo(track, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 30, ease: 'none', repeat: -1 });
       tweens.push(tw);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          if (es[es.length - 1].isIntersecting) tw.resume(); else tw.pause();
+        }, { rootMargin: '-1px 0px' }).observe(track.parentNode);
+      }
     });
     if (tweens.length) {
       ScrollTrigger.create({
@@ -703,6 +831,7 @@
           var boost = gsap.utils.clamp(0, 5, Math.abs(self.getVelocity()) / 400);
           var sign = self.direction;
           tweens.forEach(function (t) {
+            if (t.paused()) return;
             gsap.to(t, { timeScale: sign * (1 + boost), duration: 0.25, overwrite: true });
             gsap.to(t, { timeScale: sign, duration: 1.2, delay: 0.3 });
           });
@@ -727,6 +856,10 @@
     // Radar: rings grow, routes draw, then flow
     var radar = $('[data-radar]');
     if (radar) {
+      // Its SVG animations repaint on the CPU every frame, so they pause while the radar is off screen
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { radar.classList.toggle('is-off', !es[es.length - 1].isIntersecting); }).observe(radar);
+      }
       var routes = $$('[data-route]', radar);
       routes.forEach(function (p) { var len = p.getTotalLength(); p.style.strokeDasharray = len; p.style.strokeDashoffset = len; });
       gsap.timeline({ scrollTrigger: { trigger: radar, start: 'top 75%' } })
@@ -799,6 +932,7 @@
 
   if (animate) {
     root.classList.add('is-anim');
+    gsap.config({ nullTargetWarn: false });
     if ($('.hero')) {
       gsap.set($$('[data-hero-title] .line > span'), { yPercent: 112 });
     }

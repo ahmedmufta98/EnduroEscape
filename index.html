@@ -18,8 +18,8 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/hero-river-splash.webp" media="(min-width: 701px)">
-  <link rel="preload" as="image" href="assets/img/hero-splash-portrait.webp" media="(max-width: 700px)">
+  <link rel="preload" as="image" href="assets/img/posters/hero.webp" media="(min-width: 701px)">
+  <link rel="preload" as="image" href="assets/img/posters/hero-mobile.webp" media="(max-width: 700px)">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>try{if(sessionStorage.getItem('ee_seen'))document.documentElement.classList.add('no-preloader');var b=sessionStorage.getItem('ee_bike');if(b==='rental')document.documentElement.setAttribute('data-bike','rental');}catch(e){}</script>
@@ -50,10 +50,11 @@
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
         <li><a class="nav__link" href="#top">Home</a></li>
-        <li><a class="nav__link" href="#about">About Us</a></li>
+        <li><a class="nav__link" href="about.html">About us</a></li>
         <li><a class="nav__link" href="#packages">Packages</a></li>
-        <li><a class="nav__link" href="#areas">Riding Areas</a></li>
-        <li><a class="nav__link" href="#stay">Accommodation</a></li>
+        <li><a class="nav__link" href="riding.html">Riding</a></li>
+        <li><a class="nav__link" href="hotel.html">Hotel</a></li>
+        <li><a class="nav__link" href="gallery.html">Gallery</a></li>
         <li><a class="nav__link" href="#faq">FAQ</a></li>
         <li><a class="nav__link" href="#contact">Contact</a></li>
       </ul>
@@ -73,12 +74,13 @@
 <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
   <ul class="mobile-menu__list">
     <li><a class="mobile-menu__link" href="#top"><small>01</small>Home</a></li>
-    <li><a class="mobile-menu__link" href="#about"><small>02</small>About Us</a></li>
+    <li><a class="mobile-menu__link" href="about.html"><small>02</small>About us</a></li>
     <li><a class="mobile-menu__link" href="#packages"><small>03</small>Packages</a></li>
-    <li><a class="mobile-menu__link" href="#areas"><small>04</small>Riding Areas</a></li>
-    <li><a class="mobile-menu__link" href="#stay"><small>05</small>Accommodation</a></li>
-    <li><a class="mobile-menu__link" href="#faq"><small>06</small>FAQ</a></li>
-    <li><a class="mobile-menu__link" href="#contact"><small>07</small>Contact</a></li>
+    <li><a class="mobile-menu__link" href="riding.html"><small>04</small>Riding</a></li>
+    <li><a class="mobile-menu__link" href="hotel.html"><small>05</small>Hotel</a></li>
+    <li><a class="mobile-menu__link" href="gallery.html"><small>06</small>Gallery</a></li>
+    <li><a class="mobile-menu__link" href="#faq"><small>07</small>FAQ</a></li>
+    <li><a class="mobile-menu__link" href="#contact"><small>08</small>Contact</a></li>
   </ul>
   <div class="mobile-menu__foot">
     <nav class="lang lang--lg" aria-label="Language">
@@ -97,12 +99,11 @@
   <!-- ============ HERO ============ -->
   <section class="hero" id="top">
     <div class="hero__media" data-hero-media>
-      <!-- When the client delivers a riding video, add it here:
-      <video autoplay muted loop playsinline poster="assets/img/hero-river-splash.webp"><source src="assets/video/hero.mp4" type="video/mp4"></video> -->
       <picture>
-        <source media="(max-width: 700px)" srcset="assets/img/hero-splash-portrait.webp">
-        <img src="assets/img/hero-river-splash.webp" width="2000" height="1333" alt="Enduro rider splashing through a mountain river" fetchpriority="high">
+        <source media="(max-width: 700px)" srcset="assets/img/posters/hero-mobile.webp">
+        <img src="assets/img/posters/hero.webp" width="1600" height="900" alt="Frost-covered mountains above a sea of clouds in central Bosnia" fetchpriority="high">
       </picture>
+      <video data-video-bg muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/hero.mp4" data-src-mobile="assets/video/hero-mobile.mp4"></video>
     </div>
     <div class="hero__shade"></div>
 
@@ -164,7 +165,7 @@
         </div>
         <div class="intro__media">
           <div class="intro__img" data-clip-reveal data-parallax>
-            <img src="assets/img/crew-golden-hour.webp" width="1600" height="1065" loading="lazy" alt="Three enduro riders on a forest trail at golden hour">
+            <img src="assets/img/intro-plateau-riders.webp" width="1200" height="1600" loading="lazy" alt="Riders taking a break with their bikes on a high grassy plateau">
           </div>
           <p class="intro__card" data-reveal>Two partners. One enduro team. One unforgettable adventure.</p>
         </div>
@@ -218,6 +219,61 @@
           <h3 class="feature__title">Every level welcome</h3>
           <p class="feature__text">Beginner, Intermediate or Hard Enduro — routes and pace are adapted to your group.</p>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPLORE HUB ============ -->
+  <section class="section" id="explore">
+    <div class="container">
+      <header class="section-head section-head--split">
+        <div>
+          <p class="eyebrow" data-reveal>Explore</p>
+          <h2 class="h-xl" data-split>Choose your <span class="text-red">next stop.</span></h2>
+        </div>
+        <p class="lead" data-reveal>Meet the crew, see where we ride and where you’ll stay — or jump straight into the films and photos.</p>
+      </header>
+      <div class="hub" data-reveal-group>
+        <a class="hub__card" href="about.html">
+          <span class="hub__media"><img src="assets/img/team-duo-portrait.webp" width="1000" height="1250" loading="lazy" alt=""></span>
+          <span class="hub__num">01</span>
+          <span class="hub__body">
+            <span class="hub__tag">About us</span>
+            <h3 class="hub__title">Meet the crew</h3>
+            <span class="hub__text">Hari &amp; Zaim — your hosts, guides and mechanics on the mountain.</span>
+            <span class="hub__go">Meet them<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="hub__card" href="riding.html">
+          <span class="hub__media"><img src="assets/img/posters/autumn.webp" width="1280" height="720" loading="lazy" alt=""><video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/autumn-preview.mp4"></video></span>
+          <span class="hub__num">02</span>
+          <span class="hub__body">
+            <span class="hub__tag">Riding</span>
+            <h3 class="hub__title">Levels &amp; trails</h3>
+            <span class="hub__text">Three riding levels, eight destinations, a day on the trails — own bike or rental.</span>
+            <span class="hub__go">Explore<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="hub__card" href="hotel.html">
+          <span class="hub__media"><img src="assets/img/hotel/exterior-night.webp" width="1022" height="768" loading="lazy" alt=""></span>
+          <span class="hub__num">03</span>
+          <span class="hub__body">
+            <span class="hub__tag">Hotel</span>
+            <h3 class="hub__title">Your base camp</h3>
+            <span class="hub__text">Hotel ParkINN, breakfast, rider facilities and getting to Bugojno.</span>
+            <span class="hub__go">Take a look<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
+        <a class="hub__card" href="gallery.html">
+          <span class="hub__media"><img src="assets/img/posters/valley.webp" width="1280" height="720" loading="lazy" alt=""><video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/valley-preview.mp4"></video></span>
+          <span class="hub__num">04</span>
+          <span class="hub__body">
+            <span class="hub__tag">Gallery</span>
+            <h3 class="hub__title">Films &amp; photos</h3>
+            <span class="hub__text">Cinematic rides, the crash corner and 50+ photos from the trails.</span>
+            <span class="hub__go">Press play<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+          </span>
+        </a>
       </div>
     </div>
   </section>
@@ -337,584 +393,6 @@
     </div>
   </section>
 
-  <!-- ============ RIDING LEVELS ============ -->
-  <section class="section" id="levels">
-    <div class="container">
-      <header class="section-head section-head--split">
-        <div>
-          <p class="eyebrow" data-reveal>Riding levels</p>
-          <h2 class="h-xl" data-split>Find your ride. <span class="text-red">Choose your challenge.</span></h2>
-        </div>
-        <p class="lead" data-reveal>Every rider is different. That's why we adapt our routes, terrain and riding pace to the experience and abilities of the group.</p>
-      </header>
-
-      <div class="levels" data-levels data-reveal-group>
-        <button type="button" class="level" aria-expanded="false">
-          <span class="level__img"><img src="assets/img/hill-group.webp" width="1400" height="933" loading="lazy" alt="Group of enduro riders on an open hillside"></span>
-          <span class="level__num">01</span>
-          <span class="level__body">
-            <span class="level__meter"><i class="on"></i><i></i><i></i><span>Relaxed</span></span>
-            <span class="level__name">Beginner<br>Enduro</span>
-            <span class="level__text">New to enduro or looking to improve your off-road skills? Enjoy a more relaxed riding experience with suitable terrain, manageable trails and opportunities to build confidence.</span>
-          </span>
-        </button>
-        <button type="button" class="level is-active" aria-expanded="true">
-          <span class="level__img"><img src="assets/img/mud-splash.webp" width="1400" height="933" loading="lazy" alt="Enduro rider splashing through muddy puddles on a forest track"></span>
-          <span class="level__num">02</span>
-          <span class="level__body">
-            <span class="level__meter"><i class="on"></i><i class="on"></i><i></i><span>Technical</span></span>
-            <span class="level__name">Intermediate<br>Enduro</span>
-            <span class="level__text">For riders with off-road experience who enjoy technical trails, challenging climbs, forest tracks and varied terrain. A balanced combination of technical riding and mountain exploration.</span>
-          </span>
-        </button>
-        <button type="button" class="level" aria-expanded="false">
-          <span class="level__img"><img src="assets/img/rocky-climb.webp" width="1400" height="933" loading="lazy" alt="Enduro rider climbing a steep rocky section"></span>
-          <span class="level__num">03</span>
-          <span class="level__body">
-            <span class="level__meter"><i class="on"></i><i class="on"></i><i class="on"></i><span>Demanding</span></span>
-            <span class="level__name">Hard<br>Enduro</span>
-            <span class="level__text">For experienced riders looking for demanding terrain, steep climbs, rocky sections and technical challenges. Our local terrain offers plenty of opportunities for riders who want to push their limits.</span>
-          </span>
-        </button>
-      </div>
-
-      <div class="levels__foot" data-reveal>
-        <p class="muted">Routes and riding pace are selected according to the group's experience and preferences. Different riding levels can also explore the same destinations using suitable routes.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ RIDING AREAS (horizontal) ============ -->
-  <section class="areas" id="areas" data-areas>
-    <div class="areas__pin">
-      <div class="areas__rail" data-areas-rail>
-        <div class="areas__head">
-          <p class="eyebrow">Riding areas</p>
-          <h2 class="h-lg">Discover the trails of <span class="text-red">Central Bosnia</span></h2>
-          <p class="lead">Based in Bugojno, in the heart of Bosnia and Herzegovina, we offer access to a diverse network of mountain trails, forests and spectacular landscapes.</p>
-        </div>
-
-        <div class="areas__cards">
-          <article class="area-card area-card--home">
-            <img src="assets/img/forest-mountain.webp" width="900" height="1200" loading="lazy" alt="Forested mountains around Bugojno">
-            <span class="area-card__idx"><b>01</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Home terrain</span>
-              <h3 class="area-card__name">Bugojno</h3>
-              <p class="area-card__text">Technical climbs, challenging sections and demanding trails right on our doorstep.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/alpine-meadow.webp" width="900" height="1199" loading="lazy" alt="Alpine meadows and mountain ridges">
-            <span class="area-card__idx"><b>02</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Mountain</span>
-              <h3 class="area-card__name">Vranica Mountain</h3>
-              <p class="area-card__text">High mountain tracks, open ridges and panoramic views.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/mountain-lake-rocky.webp" width="1400" height="849" loading="lazy" alt="Mountain lake surrounded by rocky peaks">
-            <span class="area-card__idx"><b>03</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Mountain lake</span>
-              <h3 class="area-card__name">Prokoško Lake</h3>
-              <p class="area-card__text">A glacial lake hidden beneath the peaks of Vranica.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/snowy-peaks.webp" width="1400" height="933" loading="lazy" alt="Rocky mountain summit above the forest">
-            <span class="area-card__idx"><b>04</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Summit</span>
-              <h3 class="area-card__name">Nadkrstac</h3>
-              <p class="area-card__text">The highest peak of Vranica — the roof of central Bosnia.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/turquoise-lake.webp" width="1400" height="933" loading="lazy" alt="Turquoise lake between forested hills">
-            <span class="area-card__idx"><b>05</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Lake</span>
-              <h3 class="area-card__name">Ramsko Lake</h3>
-              <p class="area-card__text">Turquoise water, wooded shores and long scenic tracks.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/mountain-lake-clear.webp" width="1400" height="933" loading="lazy" alt="Clear mountain lake under a blue sky">
-            <span class="area-card__idx"><b>06</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Lake</span>
-              <h3 class="area-card__name">Kukavičko Lake</h3>
-              <p class="area-card__text">A quiet lake reached by forest tracks and mountain roads.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/golden-meadow.webp" width="1400" height="1050" loading="lazy" alt="Golden mountain meadow with forest">
-            <span class="area-card__idx"><b>07</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Mountain</span>
-              <h3 class="area-card__name">Stožer</h3>
-              <p class="area-card__text">Open high ground with wide views over the surrounding valleys.</p>
-            </div>
-          </article>
-          <article class="area-card">
-            <img src="assets/img/misty-lake.webp" width="1400" height="933" loading="lazy" alt="Misty lake in a green forest">
-            <span class="area-card__idx"><b>08</b> / 08</span>
-            <div class="area-card__body">
-              <span class="area-card__tag">Lake</span>
-              <h3 class="area-card__name">Radovan Lake</h3>
-              <p class="area-card__text">A remote mountain lake — worth every metre of the climb.</p>
-            </div>
-          </article>
-        </div>
-
-        <div class="areas__outro">
-          <p class="big">We don't just follow the trails. <span class="text-red">We know them, maintain them</span> and keep exploring new possibilities.</p>
-        </div>
-      </div>
-      <div class="areas__progress" aria-hidden="true"><span data-areas-progress></span></div>
-    </div>
-  </section>
-
-  <!-- ============ DAILY SCHEDULE ============ -->
-  <section class="section section--light" id="schedule">
-    <div class="container schedule">
-      <div class="schedule__aside">
-        <p class="eyebrow" data-reveal>Daily riding schedule</p>
-        <h2 class="h-xl" data-split>A day on the trails</h2>
-        <div class="schedule__img" data-clip-reveal>
-          <img src="assets/img/ktm-forest-parked.webp" width="1400" height="933" loading="lazy" alt="Enduro motorcycle parked in the forest">
-        </div>
-      </div>
-      <div>
-        <div class="tl" data-timeline>
-          <span class="tl__line" aria-hidden="true"></span><span class="tl__fill" aria-hidden="true"></span>
-          <ol>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-coffee"/></svg></span><p class="tl__time">07:00–08:30</p><p class="tl__text">Breakfast at the hotel.</p></li>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-wrench"/></svg></span><p class="tl__time">09:00–10:00</p><p class="tl__text">Prepare your motorcycle and riding equipment.</p></li>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-flag"/></svg></span><p class="tl__time">10:00</p><p class="tl__text">The ride starts with your local guides.</p></li>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-food"/></svg></span><p class="tl__time">13:00–14:00</p><p class="tl__text">Lunch break — location depends on the route.</p></li>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-mountain"/></svg></span><p class="tl__time">After lunch</p><p class="tl__text">Continue exploring the mountains.</p></li>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-drop"/></svg></span><p class="tl__time">17:00–17:30</p><p class="tl__text">Return to the hotel and wash the motorcycles.</p></li>
-          <li class="tl__item"><span class="tl__dot"><svg><use href="#i-moon"/></svg></span><p class="tl__time">Evening</p><p class="tl__text">Rest, get your riding gear washed and dried, and arrange dinner according to your preferences.</p></li>
-          </ol>
-        </div>
-        <p class="schedule__note" data-reveal>The daily schedule may be adjusted according to the route and group preferences.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT + TEAM ============ -->
-  <section class="section about" id="about">
-    <div class="container">
-      <div class="about__grid">
-        <div>
-          <p class="eyebrow" data-reveal>About us</p>
-          <h2 class="h-xl" data-split>Two friends. One passion. <span class="text-red">Your escape.</span></h2>
-          <blockquote class="about__quote" data-reveal>For us, enduro has always been more than riding a motorcycle. It's about freedom, adventure, friendship and escaping the everyday routine.</blockquote>
-        </div>
-        <div class="about__copy" data-reveal-group>
-          <p><strong style="color:#fff">Welcome to Enduro Escape Bosnia — where adventure meets freedom and strangers become friends.</strong></p>
-          <p>We are two friends who have shared a passion for enduro riding for more than seven years. What started as a hobby and countless rides with friends has grown into something we want to share with riders from all over the world.</p>
-          <p>As your local guides and hosts, we want you to feel like part of our riding crew — not just another tourist group.</p>
-        </div>
-      </div>
-    </div>
-
-    <!-- Crew photo: the frame opens up to full width while scrolling, then name tags slide out beside each of them -->
-    <div class="duo" data-duo>
-      <figure class="duo__frame" data-duo-frame>
-        <div class="duo__media" data-duo-media>
-          <picture>
-            <source media="(max-width: 699px)" srcset="assets/img/team-duo-portrait.webp" width="1000" height="1250">
-            <img src="assets/img/team-duo.webp" width="2000" height="1000" loading="lazy" alt="Hari and Zaim, the two founders of Enduro Escape Bosnia, arm in arm in front of their enduro bikes on a mountain plateau">
-          </picture>
-          <span class="duo__tag duo__tag--left" style="--x:52.4%;--y:41%;--mx:43.6%;--my:45%" data-duo-tag>
-            <i class="duo__dot"></i>
-            <span class="duo__arm"><i class="duo__line"></i><span class="duo__label"><b>Hari</b>Riding guide &amp; mechanic</span></span>
-          </span>
-          <span class="duo__tag duo__tag--right" style="--x:71.2%;--y:37.5%;--mx:65.4%;--my:42.6%" data-duo-tag>
-            <i class="duo__dot"></i>
-            <span class="duo__arm"><i class="duo__line"></i><span class="duo__label"><b>Zaim</b>Host &amp; riding guide</span></span>
-          </span>
-        </div>
-        <div class="duo__shade" aria-hidden="true"></div>
-        <figcaption class="duo__head">
-          <p class="eyebrow">The crew</p>
-          <p class="duo__title" data-split>The faces behind <span class="text-red">your escape.</span></p>
-        </figcaption>
-      </figure>
-    </div>
-
-    <p class="mega" data-mega aria-hidden="true">This is <span>Enduro Escape</span> Bosnia —</p>
-
-    <div class="container">
-      <div class="team">
-        <article class="member" data-member>
-          <div class="member__media">
-            <div class="member__frame" data-clip-reveal data-parallax>
-              <img src="assets/img/team-zaim.webp" width="1200" height="1500" loading="lazy" alt="Zaim on his enduro bike at the summit of Nadkrstac (2,112 m) on Vranica mountain, next to the Bosnian flag">
-            </div>
-            <span class="member__index" aria-hidden="true">01</span>
-            <p class="member__caption"><svg width="16" height="16"><use href="#i-pin"/></svg>Nadkrstac summit · 2,112 m</p>
-          </div>
-          <div class="member__body">
-            <span class="member__ghost" data-ghost aria-hidden="true">Zaim</span>
-            <p class="member__role"><svg width="18" height="18"><use href="#i-flag"/></svg>Host &amp; Riding Guide</p>
-            <h3 class="member__name" data-split>Zaim</h3>
-            <p class="member__lead">Zaim is your main point of contact before you arrive and the person who helps organise your enduro holiday.</p>
-            <div class="member__text">
-              <p>From answering your questions and arranging accommodation to welcoming you in Bugojno and guiding you through the mountains, he makes sure everything is ready for your adventure.</p>
-            </div>
-            <div class="member__more" id="more-zaim">
-              <p>As your host and guide, he will be by your side from your very first enquiry until the very end of your adventure. He will help organise your stay, share local insights, lead you along the trails and make sure you feel right at home while you explore Bosnia and Herzegovina.</p>
-              <p>We don't want you to feel like just another client — we want you to feel as though you are visiting friends.</p>
-              <p>At the end of the day, our greatest reward isn't just a successfully completed tour. It's the happy faces, the stories of the adventure you've experienced and the knowledge that you've created memories that will make you want to come back.</p>
-            </div>
-            <button class="member__toggle" type="button" aria-expanded="false" aria-controls="more-zaim"><span>Read more</span><svg><use href="#i-plus"/></svg></button>
-            <p class="member__motto">Arrive as guests. Ride as friends. Leave with memories.</p>
-          </div>
-        </article>
-
-        <article class="member member--flip" data-member>
-          <div class="member__media">
-            <div class="member__frame" data-clip-reveal data-parallax>
-              <img src="assets/img/team-hari.webp" width="1200" height="1500" loading="lazy" alt="Hari standing on a rocky ridge high above a green mountain valley">
-            </div>
-            <span class="member__index" aria-hidden="true">02</span>
-            <p class="member__caption"><svg width="16" height="16"><use href="#i-mountain"/></svg>Above the valley</p>
-          </div>
-          <div class="member__body">
-            <span class="member__ghost" data-ghost aria-hidden="true">Hari</span>
-            <p class="member__role"><svg width="18" height="18"><use href="#i-wrench"/></svg>Riding Guide &amp; Mechanic</p>
-            <h3 class="member__name" data-split>Hari</h3>
-            <p class="member__lead">Hari is an enduro enthusiast through and through. Enduro is much more than a hobby to him — it is a passion and a way of life.</p>
-            <div class="member__text">
-              <p>He loves everything about this sport, from exploring challenging mountain trails and tackling technical climbs to discovering new routes and sharing the excitement of every ride. For Hari, there is always another trail to explore and another adventure waiting around the corner.</p>
-            </div>
-            <div class="member__more" id="more-hari">
-              <p>Beyond his passion for riding, Hari is always ready to lend a helping hand. Whether it's supporting another rider through a difficult section, offering advice or helping with a motorcycle problem, he believes that looking after each other is an essential part of the enduro spirit.</p>
-              <p>Hari combines riding experience, technical knowledge and a genuine passion for the sport. He enjoys sharing his experience with others, helping riders overcome challenges and making sure nobody is left behind.</p>
-              <p>He is also responsible for the maintenance and technical condition of our motorcycles, making sure they are properly prepared and ready for every ride. During the tours, he takes care of routine maintenance and helps with minor repairs whenever needed.</p>
-              <p>For Hari, a great enduro adventure is not measured only in kilometres or difficult trails. It is about teamwork, friendship, helping each other and enjoying every moment on the mountain.</p>
-            </div>
-            <button class="member__toggle" type="button" aria-expanded="false" aria-controls="more-hari"><span>Read more</span><svg><use href="#i-plus"/></svg></button>
-            <p class="member__motto">Ride hard. Help each other. Enjoy every moment.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ ACCOMMODATION ============ -->
-  <section class="section section--light" id="stay">
-    <div class="container">
-      <header class="section-head section-head--split">
-        <div>
-          <p class="eyebrow" data-reveal>Accommodation &amp; rider facilities</p>
-          <h2 class="h-lg" data-split>Relax. Recover. <span class="text-red">Get ready for another ride.</span></h2>
-        </div>
-        <p class="lead" data-reveal>During your stay, you will be accommodated at Hotel ParkINN in Bugojno. Daily breakfast is included in your package.</p>
-      </header>
-
-      <div class="album-bar" data-reveal>
-        <div class="bike-switch album-tabs" role="tablist" aria-label="Photo albums" data-album-tabs>
-          <span class="album-tabs__thumb" aria-hidden="true"></span>
-          <button type="button" role="tab" id="tab-hotel" aria-selected="true" aria-controls="album-hotel"><svg><use href="#i-bed"/></svg>Hotel &amp; rooms<small>19</small></button>
-          <button type="button" role="tab" id="tab-food" aria-selected="false" aria-controls="album-food" tabindex="-1"><svg><use href="#i-food"/></svg>Food<small>10</small></button>
-        </div>
-        <p class="album-bar__hint"><svg><use href="#i-search"/></svg>Tap a photo to open the album</p>
-      </div>
-
-      <!-- Album 1: hotel & rooms · Album 2: food (tabs above) — every tile opens its lightbox -->
-      <div class="album" id="album-hotel" role="tabpanel" aria-labelledby="tab-hotel" data-album-panel>
-        <div class="hotel-bento" data-reveal-group>
-          <a class="hb hb--main" href="assets/img/hotel/exterior-night.webp" data-lb="hotel">
-            <img src="assets/img/hotel/exterior-night.webp" width="1022" height="768" loading="lazy" alt="Hotel ParkINN in Bugojno, lit up in the evening">
-            <span class="hb__tag"><svg><use href="#i-pin"/></svg>Hotel ParkINN · Bugojno</span>
-          </a>
-          <a class="hb" href="assets/img/hotel/room-leaf-twin.webp" data-lb="hotel">
-            <img src="assets/img/hotel/room-leaf-twin.webp" width="1024" height="681" loading="lazy" alt="Twin room with a leaf mural and illuminated headboard">
-            <span class="hb__tag"><svg><use href="#i-bed"/></svg>Rooms</span>
-          </a>
-          <a class="hb" href="assets/img/hotel/lounge-1.webp" data-lb="hotel">
-            <img src="assets/img/hotel/lounge-1.webp" width="1024" height="682" loading="lazy" alt="Hotel lounge and bar with a flower wall">
-            <span class="hb__tag"><svg><use href="#i-coffee"/></svg>Lounge &amp; bar</span>
-          </a>
-          <a class="hb" href="assets/img/hotel/terrace-lights.webp" data-lb="hotel">
-            <img src="assets/img/hotel/terrace-lights.webp" width="1000" height="1333" loading="lazy" alt="Garden terrace with string lights next to the park">
-            <span class="hb__tag"><svg><use href="#i-moon"/></svg>Garden terrace</span>
-          </a>
-          <a class="hb hb--last" href="assets/img/hotel/room-red-double.webp" data-lb="hotel">
-            <img src="assets/img/hotel/room-red-double.webp" width="1024" height="681" loading="lazy" alt="Double room with red velvet headboard">
-            <span class="hb__more"><svg><use href="#i-search"/></svg><b>19</b> photos<small>View all</small></span>
-          </a>
-          <div class="hotel-bento__rest" hidden>
-            <a class="hb" href="assets/img/hotel/room-green.webp" data-lb="hotel"><img src="assets/img/hotel/room-green.webp" width="1024" height="683" loading="lazy" alt="Double room with green accents and a large bed"></a>
-            <a class="hb" href="assets/img/hotel/room-green-sofa.webp" data-lb="hotel"><img src="assets/img/hotel/room-green-sofa.webp" width="1024" height="683" loading="lazy" alt="Spacious room with a sofa and green curtains"></a>
-            <a class="hb" href="assets/img/hotel/room-dark-leaf.webp" data-lb="hotel"><img src="assets/img/hotel/room-dark-leaf.webp" width="1024" height="681" loading="lazy" alt="Double room with a leaf mural and ambient lighting"></a>
-            <a class="hb" href="assets/img/hotel/room-red-twin.webp" data-lb="hotel"><img src="assets/img/hotel/room-red-twin.webp" width="1024" height="683" loading="lazy" alt="Room with two beds and red details"></a>
-            <a class="hb" href="assets/img/hotel/room-red-sofa.webp" data-lb="hotel"><img src="assets/img/hotel/room-red-sofa.webp" width="1024" height="681" loading="lazy" alt="Room with a sitting area and red curtains"></a>
-            <a class="hb" href="assets/img/hotel/bathroom.webp" data-lb="hotel"><img src="assets/img/hotel/bathroom.webp" width="512" height="768" loading="lazy" alt="Modern bathroom with an illuminated mirror"></a>
-            <a class="hb" href="assets/img/hotel/suite.webp" data-lb="hotel"><img src="assets/img/hotel/suite.webp" width="511" height="768" loading="lazy" alt="Suite with a whirlpool bath and starry-sky ceiling"></a>
-            <a class="hb" href="assets/img/hotel/lounge-2.webp" data-lb="hotel"><img src="assets/img/hotel/lounge-2.webp" width="1024" height="682" loading="lazy" alt="Hotel lounge and restaurant in the evening"></a>
-            <a class="hb" href="assets/img/hotel/lounge-3.webp" data-lb="hotel"><img src="assets/img/hotel/lounge-3.webp" width="1024" height="682" loading="lazy" alt="Lounge with velvet armchairs and a flower wall"></a>
-            <a class="hb" href="assets/img/hotel/reception.webp" data-lb="hotel"><img src="assets/img/hotel/reception.webp" width="1000" height="1503" loading="lazy" alt="Hotel reception"></a>
-            <a class="hb" href="assets/img/hotel/terrace-day.webp" data-lb="hotel"><img src="assets/img/hotel/terrace-day.webp" width="1600" height="1067" loading="lazy" alt="Terrace overlooking the park"></a>
-            <a class="hb" href="assets/img/hotel/terrace-park.webp" data-lb="hotel"><img src="assets/img/hotel/terrace-park.webp" width="1600" height="1067" loading="lazy" alt="Garden terrace in the shade of the trees"></a>
-            <a class="hb" href="assets/img/hotel/terrace-evening.webp" data-lb="hotel"><img src="assets/img/hotel/terrace-evening.webp" width="1000" height="1333" loading="lazy" alt="Garden terrace with string lights in the evening"></a>
-            <a class="hb" href="assets/img/hotel/detail-chairs.webp" data-lb="hotel"><img src="assets/img/hotel/detail-chairs.webp" width="1000" height="1500" loading="lazy" alt="Green velvet chairs in the hotel lounge"></a>
-          </div>
-        </div>
-      </div>
-
-      <div class="album" id="album-food" role="tabpanel" aria-labelledby="tab-food" data-album-panel hidden>
-        <div class="hotel-bento">
-          <a class="hb hb--main" href="assets/img/food/breakfast-plate.webp" data-lb="food"><img src="assets/img/food/breakfast-plate.webp" width="1000" height="1000" loading="lazy" alt="Breakfast plate with fried eggs, ham, salami, cheese spread and pastries"><span class="hb__tag"><svg><use href="#i-coffee"/></svg>Breakfast · included</span></a>
-          <a class="hb" href="assets/img/food/pastry-prosciutto.webp" data-lb="food"><img src="assets/img/food/pastry-prosciutto.webp" width="1000" height="750" loading="lazy" alt="Traditional fried pastries with dried meat and creamy kajmak"><span class="hb__tag"><svg><use href="#i-spark"/></svg>Bosnian specialities</span></a>
-          <a class="hb" href="assets/img/food/flatbread.webp" data-lb="food"><img src="assets/img/food/flatbread.webp" width="1000" height="750" loading="lazy" alt="Flatbread sandwich with dried meat and fresh vegetables"><span class="hb__tag"><svg><use href="#i-food"/></svg>Fresh from the kitchen</span></a>
-          <a class="hb" href="assets/img/food/burger.webp" data-lb="food"><img src="assets/img/food/burger.webp" width="750" height="1000" loading="lazy" alt="Burger with fries"><span class="hb__tag"><svg><use href="#i-moon"/></svg>Restaurant</span></a>
-          <a class="hb hb--last" href="assets/img/food/salad.webp" data-lb="food"><img src="assets/img/food/salad.webp" width="800" height="1000" loading="lazy" alt="Fresh salad with chicken and vegetables"><span class="hb__more"><svg><use href="#i-search"/></svg><b>10</b> photos<small>View all</small></span></a>
-          <div class="hotel-bento__rest" hidden>
-            <a class="hb" href="assets/img/food/breakfast-platter.webp" data-lb="food"><img src="assets/img/food/breakfast-platter.webp" width="750" height="1000" loading="lazy" alt="Breakfast platter with eggs, cheese, ham, salami, fresh vegetables and pastries"></a>
-            <a class="hb" href="assets/img/food/pastry-cheese.webp" data-lb="food"><img src="assets/img/food/pastry-cheese.webp" width="1000" height="786" loading="lazy" alt="Fried pastries with white cheese and a yoghurt dip"></a>
-            <a class="hb" href="assets/img/food/pastry-rolls.webp" data-lb="food"><img src="assets/img/food/pastry-rolls.webp" width="1000" height="750" loading="lazy" alt="Crispy pastry rolls with dips"></a>
-            <a class="hb" href="assets/img/food/dessert.webp" data-lb="food"><img src="assets/img/food/dessert.webp" width="908" height="1000" loading="lazy" alt="Crispy dessert with chocolate sauce"></a>
-            <a class="hb" href="assets/img/food/fries.webp" data-lb="food"><img src="assets/img/food/fries.webp" width="1000" height="750" loading="lazy" alt="Fries with ketchup and mayonnaise"></a>
-          </div>
-        </div>
-        <ul class="meals">
-          <li><svg><use href="#i-coffee"/></svg><b>Breakfast</b><span>Included every day</span></li>
-          <li><svg><use href="#i-mountain"/></svg><b>Lunch</b><span>On the trail · €15 per day</span></li>
-          <li><svg><use href="#i-moon"/></svg><b>Dinner</b><span>In town, as you like</span></li>
-        </ul>
-      </div>
-
-      <div class="stay-info">
-        <div class="stay-card chamfer" data-reveal>
-          <p class="stay-card__name">Hotel ParkINN</p>
-          <p class="stay-card__place"><svg><use href="#i-pin"/></svg>Bugojno · your base camp</p>
-          <ul class="stay-card__facts">
-            <li><svg><use href="#i-bed"/></svg><span>Shared double or twin rooms</span></li>
-            <li><svg><use href="#i-users"/></svg><span>Single room on request · <b>+€15 per night</b></span></li>
-            <li><svg><use href="#i-coffee"/></svg><span>Breakfast included every day</span></li>
-          </ul>
-          <div class="stay-card__actions">
-            <button class="btn btn--sm" type="button" data-lb-open="hotel">See the hotel <svg><use href="#i-arrow"/></svg></button>
-          </div>
-        </div>
-        <div>
-          <h3 class="stay-sub" data-reveal>Rider facilities</h3>
-          <ul class="facilities" data-reveal-group>
-            <li class="facility"><svg><use href="#i-shield"/></svg>Secure parking for motorcycles, vans and trailers</li>
-            <li class="facility"><svg><use href="#i-drop"/></svg>Motorcycle washing after each riding day</li>
-            <li class="facility"><svg><use href="#i-wind"/></svg>Washing and drying of riding equipment</li>
-            <li class="facility"><svg><use href="#i-wrench"/></svg>Tools, spare parts and basic mechanical support from our team</li>
-          </ul>
-          <div class="map chamfer" id="hotel-map" data-map data-src="https://maps.google.com/maps?q=Hotel%20Park%20Inn%20Bugojno&amp;z=14&amp;output=embed" data-reveal>
-            <div class="map__consent">
-              <span class="map__pin" aria-hidden="true"><svg><use href="#i-pin"/></svg></span>
-              <div class="map__txt">
-                <h3>Hotel ParkINN · Bugojno</h3>
-                <p>Loading the map connects to Google and may set cookies. <a href="https://www.google.com/maps/search/?api=1&amp;query=Hotel+Park+Inn+Bugojno" target="_blank" rel="noopener">Open in Google Maps</a> instead.</p>
-              </div>
-              <button class="btn btn--sm" type="button" data-map-load>Load map <svg><use href="#i-arrow"/></svg></button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ BIKE: OWN vs RENTAL ============ -->
-  <section class="section bikes" id="rental">
-    <div class="container">
-      <header class="section-head section-head--split">
-        <div>
-          <p class="eyebrow" data-reveal>Motorcycle rental &amp; gear</p>
-          <h2 class="h-xl" data-split>Bring your own bike — <span class="text-red">or rent one from us.</span></h2>
-        </div>
-        <p class="lead" data-reveal>Our main focus is welcoming riders who travel with their own motorcycles. We also offer motorcycle rental options.</p>
-      </header>
-
-      <div class="bikes__switch" data-reveal>
-        <div class="bike-switch bike-switch--dark" role="radiogroup" aria-label="Motorcycle option" data-bike-switch>
-          <span class="bike-switch__thumb" aria-hidden="true"></span>
-          <button type="button" role="radio" aria-checked="true" data-bike="own"><svg><use href="#i-helmet"/></svg>I bring my own</button>
-          <button type="button" role="radio" aria-checked="false" data-bike="rental"><svg><use href="#i-bike"/></svg>I want to rent</button>
-        </div>
-      </div>
-
-      <!-- OWN -->
-      <div class="bike-pane" data-when="own">
-        <div class="bike-pane__img chamfer"><img src="assets/img/pine-forest-ktm.webp" width="1800" height="900" loading="lazy" alt="Rider with his own enduro motorcycle in a pine forest"><span class="stamp">Own motorcycle</span></div>
-        <div>
-          <h3 class="bike-pane__title">Ride your own machine</h3>
-          <p class="bike-pane__intro">You know your bike best. Bring it along and we'll take care of the rest — secure parking for motorcycles, vans and trailers, washing after every ride and basic mechanical support.</p>
-          <div class="blocks">
-            <div class="block">
-              <p class="block__title"><svg><use href="#i-doc"/></svg>Documents</p>
-              <ul class="ticks">
-                <li>Valid vehicle registration document</li>
-                <li>Valid vehicle insurance (Green Card)</li>
-                <li>Valid driving licence for the appropriate motorcycle category</li>
-              </ul>
-            </div>
-            <div class="block">
-              <p class="block__title"><svg><use href="#i-helmet"/></svg>Protective gear</p>
-              <p class="muted">Bring your complete protective riding equipment, including helmet, boots, gloves, goggles and body protection.</p>
-            </div>
-            <div class="block">
-              <p class="block__title"><svg><use href="#i-fuel"/></svg>Your running costs</p>
-              <ul class="ticks ticks--x">
-                <li>Fuel, engine oil and chain lubricant</li>
-                <li>Additional spare parts and repair costs</li>
-              </ul>
-            </div>
-            <div class="block block--red">
-              <p class="block__title"><svg><use href="#i-ticket"/></svg>Forest vignette · €25</p>
-              <p>Valid for one month and required for forest areas covered by the rules of Šume SBK. We'll help you get it — please contact us before your arrival.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- RENTAL -->
-      <div class="bike-pane" data-when="rental">
-        <div class="bike-pane__img chamfer"><img src="assets/img/ktm-muddy-detail.webp" width="900" height="1350" loading="lazy" alt="Close-up of a muddy rental enduro motorcycle"><span class="stamp">Rental motorcycle</span></div>
-        <div>
-          <h3 class="bike-pane__title">Ride one of ours</h3>
-          <div class="brands"><span class="brand brand--ktm">KTM</span><span class="brand brand--gg">GASGAS</span><span class="brand brand--beta">Beta</span></div>
-          <p class="bike-pane__intro">Our rental selection includes KTM, GASGAS and Beta motorcycles. Depending on availability, you can discuss 2-stroke and 4-stroke options with our team. Every bike is maintained and prepared before each ride.</p>
-          <div class="blocks">
-            <div class="block">
-              <p class="block__title"><svg><use href="#i-fuel"/></svg>Included in the rental price</p>
-              <ul class="ticks">
-                <li>Fuel</li>
-                <li>Engine oil</li>
-                <li>Chain lubricant spray</li>
-                <li>Forest vignette</li>
-                <li>Essential protective gear</li>
-              </ul>
-            </div>
-            <div class="block">
-              <p class="block__title"><svg><use href="#i-helmet"/></svg>Protective gear provided</p>
-              <ul class="ticks">
-                <li><b>Off-road helmet</b> — sizes XS–XXL</li>
-                <li><b>Enduro boots</b> — EU sizes 39–47</li>
-                <li><b>Riding gloves</b></li>
-                <li><b>Chest protector</b> — chest &amp; back</li>
-                <li><b>Knee and elbow guards</b></li>
-              </ul>
-            </div>
-            <div class="block block--red block--wide">
-              <p class="block__title"><svg><use href="#i-check"/></svg>Send us your sizes</p>
-              <p>Please provide your helmet and boot sizes when arranging your rental — your equipment will be ready before your first riding day. You are also welcome to bring your own favourite gear.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ LOCATION ============ -->
-  <section class="section location" id="location">
-    <div class="container">
-      <div class="loc-grid">
-        <div class="radar" data-radar aria-label="Map diagram: Bugojno and distances to Sarajevo, Banja Luka and Split airports" role="img">
-          <svg viewBox="0 0 600 600">
-            <defs>
-              <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0" stop-color="#e1140a" stop-opacity="0"/>
-                <stop offset="1" stop-color="#e1140a" stop-opacity=".35"/>
-              </linearGradient>
-            </defs>
-            <circle class="radar__ring" cx="300" cy="300" r="110"/>
-            <circle class="radar__ring" cx="300" cy="300" r="220"/>
-            <circle class="radar__ring radar__ring--dash" cx="300" cy="300" r="286"/>
-            <path class="radar__ring" d="M300 8v584M8 300h584" style="stroke-dasharray:2 10"/>
-            <text class="radar__ringlabel" x="306" y="186">50 KM</text>
-            <text class="radar__ringlabel" x="306" y="76">100 KM</text>
-            <text class="radar__ringlabel" x="560" y="40" text-anchor="middle">N ↑</text>
-            <g class="radar__sweep" style="transform-box:view-box">
-              <path d="M300 300 L586 300 A286 286 0 0 0 502 98 Z" fill="url(#sweep)"/>
-            </g>
-
-            <path class="radar__route" data-route d="M96 427 Q 175 330 300 300"/>
-            <path class="radar__route" data-route d="M273 84 Q 335 190 300 300"/>
-            <path class="radar__route" data-route d="M455 357 Q 390 285 300 300"/>
-
-            <g class="radar__pin" data-pin>
-              <circle class="pulse" cx="96" cy="427" r="7" fill="#e1140a"/><circle cx="96" cy="427" r="6" fill="#fff"/>
-              <text class="radar__code" x="96" y="462" text-anchor="middle">SPU</text>
-              <text class="radar__city" x="96" y="488" text-anchor="middle">Split</text>
-              <text class="radar__km" x="96" y="508" text-anchor="middle">≈170 KM · 2H45</text>
-            </g>
-            <g class="radar__pin" data-pin>
-              <circle class="pulse" cx="273" cy="84" r="7" fill="#e1140a"/><circle cx="273" cy="84" r="6" fill="#fff"/>
-              <text class="radar__code" x="200" y="40" text-anchor="middle">BNX</text>
-              <text class="radar__city" x="200" y="66" text-anchor="middle">Banja Luka</text>
-              <text class="radar__km" x="200" y="86" text-anchor="middle">≈140 KM · 2H30</text>
-            </g>
-            <g class="radar__pin" data-pin>
-              <circle class="pulse" cx="455" cy="357" r="7" fill="#e1140a"/><circle cx="455" cy="357" r="6" fill="#fff"/>
-              <text class="radar__code" x="470" y="392" text-anchor="middle">SJJ</text>
-              <text class="radar__city" x="470" y="418" text-anchor="middle">Sarajevo</text>
-              <text class="radar__km" x="470" y="438" text-anchor="middle">≈120 KM · 2H</text>
-            </g>
-            <g data-pin>
-              <circle class="pulse" cx="300" cy="300" r="12" fill="#e1140a" style="transform-box:fill-box;transform-origin:center;animation:pulse 2s ease-out infinite"/>
-              <circle cx="300" cy="300" r="11" fill="#e1140a" stroke="#fff" stroke-width="3"/>
-              <text class="radar__home" x="300" y="350" text-anchor="middle">BUGOJNO</text>
-              <text class="radar__code" x="300" y="370" text-anchor="middle">YOUR BASE</text>
-            </g>
-          </svg>
-        </div>
-
-        <div>
-          <p class="eyebrow" data-reveal>Getting to Bugojno</p>
-          <h2 class="h-lg" data-split>Central Bosnia. <span class="text-red">Easy to reach.</span></h2>
-          <p class="lead" data-reveal style="margin-top:1.4rem">Bugojno lies in the heart of Bosnia and Herzegovina, within reach of three international airports. We can organise return transfers between the airport and Bugojno — €70 per person, arranged in advance.</p>
-          <div class="airports" data-reveal-group>
-            <div class="airport"><span class="airport__code">SJJ</span><span class="airport__name">Sarajevo</span><span class="airport__dist"><b>≈ 120 km</b>≈ 2 h drive</span></div>
-            <div class="airport"><span class="airport__code">BNX</span><span class="airport__name">Banja Luka</span><span class="airport__dist"><b>≈ 140 km</b>≈ 2 h 30 min</span></div>
-            <div class="airport"><span class="airport__code">SPU</span><span class="airport__name">Split · Croatia</span><span class="airport__dist"><b>≈ 170 km</b>≈ 2 h 45 min</span></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ GALLERY ============ -->
-  <section class="section" id="gallery">
-    <div class="container">
-      <header class="section-head section-head--split">
-        <div>
-          <p class="eyebrow" data-reveal>Gallery</p>
-          <h2 class="h-xl" data-split>Mud. Mountains. <span class="text-red">Memories.</span></h2>
-        </div>
-        <p class="lead" data-reveal>A taste of what's waiting for you on the trails of central Bosnia.</p>
-      </header>
-      <div class="gallery" data-gallery>
-        <a class="gallery__item" href="assets/img/gallery-zaim-valley.webp" data-reveal><img src="assets/img/gallery-zaim-valley.webp" width="1600" height="1200" loading="lazy" alt="Zaim on his enduro bike on a ridge high above a mountain valley"></a>
-        <a class="gallery__item" href="assets/img/gallery-hari-forest.webp" data-reveal><img src="assets/img/gallery-hari-forest.webp" width="738" height="1312" loading="lazy" alt="Hari on his enduro bike with the headlight on, on a forest trail in autumn"></a>
-        <a class="gallery__item" href="assets/img/river-crossing.webp" data-reveal><img src="assets/img/river-crossing.webp" width="1400" height="933" loading="lazy" alt="Enduro rider crossing a river weir"></a>
-        <a class="gallery__item" href="assets/img/forest-jump-red.webp" data-reveal><img src="assets/img/forest-jump-red.webp" width="900" height="1355" loading="lazy" alt="Rider jumping a forest mound"></a>
-        <a class="gallery__item" href="assets/img/rocky-ridge-bikes.webp" data-reveal><img src="assets/img/rocky-ridge-bikes.webp" width="1600" height="1065" loading="lazy" alt="Two muddy enduro bikes on a rocky ridge"></a>
-        <a class="gallery__item" href="assets/img/forest-wheelie.webp" data-reveal><img src="assets/img/forest-wheelie.webp" width="1800" height="900" loading="lazy" alt="Rider doing a wheelie in a forest clearing"></a>
-        <a class="gallery__item" href="assets/img/gallery-fog-ride.webp" data-reveal><img src="assets/img/gallery-fog-ride.webp" width="900" height="1199" loading="lazy" alt="Rider giving a thumbs-up next to his enduro bike on a foggy mountain plateau"></a>
-        <a class="gallery__item" href="assets/img/gallery-hari-dusk.webp" data-reveal><img src="assets/img/gallery-hari-dusk.webp" width="738" height="1068" loading="lazy" alt="Hari on his enduro bike at dusk, above the lights of the town in the valley"></a>
-        <a class="gallery__item" href="assets/img/trail-orange.webp" data-reveal><img src="assets/img/trail-orange.webp" width="1200" height="800" loading="lazy" alt="Rider on a forest trail"></a>
-      </div>
-      <div class="gallery__cta" data-reveal>
-        <p class="tagline">Want to be in the <span>next photo?</span></p>
-        <a class="btn" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a>
-      </div>
-    </div>
-  </section>
-
   <!-- ============ FAQ ============ -->
   <section class="section section--light" id="faq">
     <div class="container faq-layout">
@@ -971,69 +449,40 @@
         <p class="eyebrow" data-reveal>Contact &amp; booking</p>
         <h2 class="h-xl" data-split>Ready for your <span class="text-red">enduro escape?</span></h2>
         <p class="lead" data-reveal style="margin-top:1.4rem">Your next adventure starts with a simple message. Whether you're planning to ride your own motorcycle or rent one from us, get in touch and let's organise your enduro holiday in Bosnia.</p>
+        <div class="contact__cta" data-reveal><a class="btn magnetic" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a></div>
 
         <div class="hosts" data-reveal>
           <img class="hosts__img" src="assets/img/crew-selfie.webp" width="900" height="1158" loading="lazy" alt="Hari and Zaim taking a selfie on a forest trail">
           <p class="hosts__text"><b>Zaim &amp; Hari</b>No call centre, no middlemen — we answer every message personally.</p>
         </div>
-
-        <div class="contact__ways" data-reveal-group>
-          <a class="way" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener">
-            <span class="way__icon way__icon--wa"><svg><use href="#i-whatsapp"/></svg></span>
-            <span><span class="way__label">WhatsApp · fastest reply</span><br><span class="way__value" data-phone-display>+387 61 243 230</span></span>
-            <svg class="way__arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="way" data-tel href="tel:+38761243230">
-            <span class="way__icon"><svg><use href="#i-phone"/></svg></span>
-            <span><span class="way__label">Call us</span><br><span class="way__value" data-phone-display>+387 61 243 230</span></span>
-            <svg class="way__arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="way" data-mail href="mailto:info@enduro-escape.com">
-            <span class="way__icon"><svg><use href="#i-mail"/></svg></span>
-            <span><span class="way__label">Email</span><br><span class="way__value" data-email-display>info@enduro-escape.com</span></span>
-            <svg class="way__arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="way" data-social="instagram" href="https://www.instagram.com/enduro_escape_bosnia/" target="_blank" rel="noopener">
-            <span class="way__icon way__icon--ig"><svg><use href="#i-instagram"/></svg></span>
-            <span><span class="way__label">Instagram · follow our rides</span><br><span class="way__value">@enduro_escape_bosnia</span></span>
-            <svg class="way__arrow"><use href="#i-arrow"/></svg>
-          </a>
-          <a class="way" data-social="facebook" href="https://www.facebook.com/people/Enduro-Escape-Bosnia/61597438324634/" target="_blank" rel="noopener">
-            <span class="way__icon way__icon--fb"><svg><use href="#i-facebook"/></svg></span>
-            <span><span class="way__label">Facebook · news &amp; photos</span><br><span class="way__value">Enduro Escape Bosnia</span></span>
-            <svg class="way__arrow"><use href="#i-arrow"/></svg>
-          </a>
-        </div>
       </div>
 
-      <div class="form-card chamfer" data-reveal>
-        <h3 class="form-card__title">Send a quick enquiry</h3>
-        <p class="form-card__sub">Prefer the full booking request with price calculator? <a href="booking.html" style="color:#fff;text-decoration:underline">Plan your ride →</a></p>
-        <form data-enquiry novalidate>
-          <div class="form-grid form-grid--2">
-            <div class="field"><label for="q-name">Name <span class="req">*</span></label><input class="input" id="q-name" name="name" autocomplete="name" required><span class="field__error">Please enter your name.</span></div>
-            <div class="field"><label for="q-email">Email <span class="req">*</span></label><input class="input" id="q-email" name="email" type="email" autocomplete="email" required><span class="field__error">Please enter a valid email.</span></div>
-            <div class="field"><label for="q-phone">Phone / WhatsApp</label><input class="input" id="q-phone" name="phone" type="tel" autocomplete="tel"></div>
-            <div class="field"><label for="q-pkg">Package</label>
-              <select class="select" id="q-pkg" name="package"><option value="Not sure yet">Not sure yet</option><option value="3 Riding Days">3 Riding Days</option><option value="4 Riding Days">4 Riding Days</option><option value="5 Riding Days">5 Riding Days</option></select></div>
-            <div class="field"><label for="q-dates">Travel dates</label><input class="input" id="q-dates" name="dates" placeholder="e.g. mid-June 2027"></div>
-            <div class="field"><label for="q-riders">Riders</label>
-              <select class="select" id="q-riders" name="riders"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10+">10+</option></select></div>
-            <div class="field"><label for="q-level">Riding level</label>
-              <select class="select" id="q-level" name="level"><option value="Beginner">Beginner</option><option value="Intermediate" selected>Intermediate</option><option value="Hard Enduro">Hard Enduro</option><option value="Mixed group">Mixed group</option></select></div>
-            <div class="field"><label for="q-bike">Motorcycle</label>
-              <select class="select" id="q-bike" name="bike"><option value="Own motorcycle">Own motorcycle</option><option value="Rental motorcycle">Rental motorcycle</option><option value="Mixed group">Mixed group</option><option value="Not sure yet">Not sure yet</option></select></div>
-            <div class="field field--full"><label for="q-msg">Message</label><textarea class="textarea" id="q-msg" name="message" placeholder="Anything we should know?"></textarea></div>
-            <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
-            <label class="toggle field--full" data-consent>
-              <input type="checkbox" name="consent" required>
-              <span class="toggle__box"><svg><use href="#i-check"/></svg></span>
-              <span class="toggle__text">I agree that my details are stored to answer my enquiry. See our <a href="terms.html#privacy" target="_blank">privacy notice</a>.</span>
-            </label>
-          </div>
-          <button class="btn btn--block" type="submit" style="margin-top:18px">Send enquiry <svg><use href="#i-arrow"/></svg></button>
-          <div class="form-status" data-status role="status" aria-live="polite"></div>
-        </form>
+      <div class="contact__ways" data-reveal-group>
+        <a class="way" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener">
+          <span class="way__icon way__icon--wa"><svg><use href="#i-whatsapp"/></svg></span>
+          <span><span class="way__label">WhatsApp · fastest reply</span><br><span class="way__value" data-phone-display>+387 61 243 230</span></span>
+          <svg class="way__arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="way" data-tel href="tel:+38761243230">
+          <span class="way__icon"><svg><use href="#i-phone"/></svg></span>
+          <span><span class="way__label">Call us</span><br><span class="way__value" data-phone-display>+387 61 243 230</span></span>
+          <svg class="way__arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="way" data-mail href="mailto:info@enduro-escape.com">
+          <span class="way__icon"><svg><use href="#i-mail"/></svg></span>
+          <span><span class="way__label">Email</span><br><span class="way__value" data-email-display>info@enduro-escape.com</span></span>
+          <svg class="way__arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="way" data-social="instagram" href="https://www.instagram.com/enduro_escape_bosnia/" target="_blank" rel="noopener">
+          <span class="way__icon way__icon--ig"><svg><use href="#i-instagram"/></svg></span>
+          <span><span class="way__label">Instagram · follow our rides</span><br><span class="way__value">@enduro_escape_bosnia</span></span>
+          <svg class="way__arrow"><use href="#i-arrow"/></svg>
+        </a>
+        <a class="way" data-social="facebook" href="https://www.facebook.com/people/Enduro-Escape-Bosnia/61597438324634/" target="_blank" rel="noopener">
+          <span class="way__icon way__icon--fb"><svg><use href="#i-facebook"/></svg></span>
+          <span><span class="way__label">Facebook · news &amp; photos</span><br><span class="way__value">Enduro Escape Bosnia</span></span>
+          <svg class="way__arrow"><use href="#i-arrow"/></svg>
+        </a>
       </div>
     </div>
   </section>
@@ -1054,11 +503,12 @@
       <div>
         <p class="footer__h">Explore</p>
         <ul class="footer__links">
-          <li><a href="#about">About us</a></li>
+          <li><a href="about.html">About us</a></li>
           <li><a href="#packages">Packages &amp; prices</a></li>
-          <li><a href="#areas">Riding areas</a></li>
-          <li><a href="#stay">Accommodation</a></li>
-          <li><a href="#rental">Motorcycle rental</a></li>
+          <li><a href="riding.html#areas">Riding areas</a></li>
+          <li><a href="riding.html#rental">Motorcycle rental</a></li>
+          <li><a href="hotel.html">Accommodation</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -1068,7 +518,7 @@
           <li><a data-tel href="tel:+38761243230" data-phone-display>+387 61 243 230</a></li>
           <li><a data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener">WhatsApp</a></li>
           <li><a data-mail href="mailto:info@enduro-escape.com" data-email-display>info@enduro-escape.com</a></li>
-          <li><a href="#location">Bugojno, Bosnia and Herzegovina</a></li>
+          <li><a href="hotel.html#location">Bugojno, Bosnia and Herzegovina</a></li>
         </ul>
       </div>
       <div>
@@ -1097,6 +547,7 @@
 <!-- Lightbox -->
 <div class="lightbox" data-lightbox role="dialog" aria-modal="true" aria-label="Photo viewer">
   <img class="lightbox__img" alt="">
+  <video class="lightbox__video" controls playsinline preload="none" hidden></video>
   <button class="lightbox__btn lightbox__close" type="button" aria-label="Close" data-lb-close><svg><use href="#i-close"/></svg></button>
   <button class="lightbox__btn lightbox__prev" type="button" aria-label="Previous photo" data-lb-prev><svg><use href="#i-chev-left"/></svg></button>
   <button class="lightbox__btn lightbox__next" type="button" aria-label="Next photo" data-lb-next><svg><use href="#i-chev-right"/></svg></button>

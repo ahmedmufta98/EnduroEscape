@@ -22,7 +22,7 @@ Originali su u `zaim_i_hari/` i `hotel ParkInn/` — **te dvije mape NE postavlj
 |---|---|---|
 | `team-duo.webp` (2000×1000) | About: zajednička slika preko cijele širine (desktop) | `20261205_112511.jpg` |
 | `team-duo-portrait.webp` (1000×1250) | Ista slika na mobitelu | `20261205_112451.jpg` |
-| `team-zaim.webp` | Kartica: Zaim (Nadkrstac) | `IMG_20230904_112704_731.jpg` (HEIC) |
+| `team-zaim.webp` | Kartica: Zaim (na grebenu iznad doline) | `Image (3).jpg` (poslano 15. 12. 2026, isječak 4:5) |
 | `team-hari.webp` (1200×1500) | Kartica: Hari (stjenoviti greben) | `Re__Slike_Zaim_i_Hari.zip` → `1000157202.jpg` |
 | `gallery-zaim-valley.webp` | Galerija | `20250306_150036.jpg` |
 | `gallery-hari-forest.webp` | Galerija (Hari, kaciga u šumi) | `IMG-20261203-WA0003.jpg` (screenshot, niska rezolucija) |
@@ -51,7 +51,37 @@ Koriste se u sekciji **Smještaj** — dva albuma s tabovima: „Hotel & rooms�
 > Slike hotela su od hotela (vjerovatno sa Booking.com / od vlasnika) — prije objave potvrditi s
 > hotelom da ih smijete koristiti na svojoj stranici.
 
+## Fotografije i video s tura (klijent, decembar 2026)
+
+Izvor: `assets/wetransfer_gx010914_….zip` i `assets/wetransfer_img-20261215-wa0005-jpg_….zip`
+(**zip-ove ne postavljati na server** — u `.gitignore`).
+
+| Fajl | Gdje se koristi |
+|---|---|
+| `gallery/<ime>.webp` (1800 px) + `gallery/thumb/` (720 px) | Galerija (51 fotka, filteri) i Crash corner (5 fotki); 9 fotki i na „O nama“ |
+| `intro-plateau-riders.webp` | Početna: Welcome |
+| `level-beginner/intermediate/hard.webp` | Vožnja: nivoi |
+| `area-bugojno`, `area-vranica`, `area-nadkrstac` | Vožnja: destinacije |
+| `schedule-lineup.webp`, `own-bike-ridge.webp` | Vožnja: dan na stazi, vlastiti motor |
+| `about-hero.webp` | O nama: hero |
+| `posters/*.webp` | Prvi kadar svakog videa (prikazuje se dok se video učitava) |
+| `../video/hero.mp4` (+ `-mobile`) | Početna: montaža 15 s (oblaci, jesen, dolina) |
+| `../video/riding-hero.mp4`, `gallery-hero.mp4` (+ `-mobile`) | Hero na „Vožnja“ i „Galerija“ |
+| `../video/<film>.mp4` + `<film>-preview.mp4` | Galerija: clouds, autumn, forest, valley, waterfall, crash-hill, crash-flip, crash-push |
+
+## Jezera na „Vožnja“ (poslao korisnik 15. 12. 2026, autor nepoznat)
+
+> **Prava korištenja potvrditi prije objave.** Slike nisu sa tura; ako su s interneta, treba dozvola autora ili licenca (npr. Wikimedia traži navođenje autora).
+
+| Fajl | Gdje se koristi | Original |
+|---|---|---|
+| `area-prokosko.webp` (1120×1400, isječak) | Vožnja: Prokoško jezero | `Prokosko_jezero.jpg` 3527×2361 (Pentax K10D, 2008) |
+| `area-kukavicko.webp` (1000×666) | Vožnja: Kukavičko jezero | `KukavickoJezero.png` |
+| `area-ramsko.webp` (399×501) | Vožnja: Ramsko jezero | `ramsko_jezero.jpg` — premala, treba veća verzija |
+
 ## Privremene fotografije (Unsplash)
+
+> Dec. 2026: većina ovih slika je zamijenjena pravim fotkama i više se ne koristi (vidi ANALIZA.md, pogl. 6).
 
 Sve fotografije su sa **Unsplash-a** (<https://unsplash.com/license>): besplatne i za komercijalnu
 upotrebu, navođenje autora nije obavezno. Sve su **privremene** i mijenjaju se pravim fotografijama
@@ -70,10 +100,10 @@ klijenta.
 | `rocky-climb.webp` | Levels: Hard | Václav Pechar | [615DigJa9EA](https://unsplash.com/photos/615DigJa9EA) |
 | `forest-mountain.webp` | Areas: Bugojno | Mujo Hasanović | [c0qPcBksajU](https://unsplash.com/photos/c0qPcBksajU) |
 | `alpine-meadow.webp` | Areas: Vranica | Mujo Hasanović | [HaCBvAeOf-w](https://unsplash.com/photos/HaCBvAeOf-w) |
-| `mountain-lake-rocky.webp` | Areas: Prokoško jezero | Sporisevic Photography | [kvH8cI9TG58](https://unsplash.com/photos/kvH8cI9TG58) |
+| `mountain-lake-rocky.webp` | ~~Areas: Prokoško jezero~~ više se ne koristi (zamijenjeno 15. 12. 2026) | Sporisevic Photography | [kvH8cI9TG58](https://unsplash.com/photos/kvH8cI9TG58) |
 | `snowy-peaks.webp` | Areas: Nadkrstac | Filip | [KpGfQXbq_mk](https://unsplash.com/photos/KpGfQXbq_mk) |
-| `turquoise-lake.webp` | Areas: Ramsko jezero | Sporisevic Photography | [jqQOAmzrLzk](https://unsplash.com/photos/jqQOAmzrLzk) |
-| `mountain-lake-clear.webp` | Areas: Kukavičko jezero | Sporisevic Photography | [Fd4UvZB5dcI](https://unsplash.com/photos/Fd4UvZB5dcI) |
+| `turquoise-lake.webp` | ~~Areas: Ramsko jezero~~ više se ne koristi (zamijenjeno 15. 12. 2026) | Sporisevic Photography | [jqQOAmzrLzk](https://unsplash.com/photos/jqQOAmzrLzk) |
+| `mountain-lake-clear.webp` | ~~Areas: Kukavičko jezero~~ više se ne koristi (zamijenjeno 15. 12. 2026) | Sporisevic Photography | [Fd4UvZB5dcI](https://unsplash.com/photos/Fd4UvZB5dcI) |
 | `golden-meadow.webp` | Areas: Stožer | Mujo Hasanović | [CYgy1QUGqbk](https://unsplash.com/photos/CYgy1QUGqbk) |
 | `misty-lake.webp` | Areas: Radovan | Sporisevic Photography | [4p269_NCXlk](https://unsplash.com/photos/4p269_NCXlk) |
 | `ktm-forest-parked.webp` | Dnevni raspored | Václav Pechar | [3l3IAx2T7_E](https://unsplash.com/photos/3l3IAx2T7_E) |
