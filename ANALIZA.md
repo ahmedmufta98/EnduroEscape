@@ -189,7 +189,7 @@ Video se učitava tek kad je blizu ekrana i pauzira se van ekrana; uz „smanjen
 12. **Getting to Bugojno** — animirani radar s rutama do 3 aerodroma, transfer (€70) u uvodnom tekstu, tabela aerodroma. Velika mapa je izbačena odavde (premještena kao mala pločica u smještaj).
 13. **Galerija** — masonry + lightbox (tastatura, swipe).
 14. **FAQ** — **15 pitanja** (bilo 23): spojena pitanja koja su se ponavljala (doručak + parking + pranje → jedno; aerodrom + transfer; depozit + plaćanje; kvar + rezervni dijelovi; iskustvo + nivoi), izbačeno „Koje pakete nudite?“ (odgovor je odmah iznad). **Pretraga** i kategorije ostaju.
-15. **Kontakt** — selfie Zaima i Harija („javljamo vam se lično“) + dugme „Plan your ride“ + WhatsApp / poziv / email / Instagram / Facebook. Brza upit-forma izbačena (dec. 2026): slanje (Google Sheet) nije povezano, pa bi poruke propadale; vraća se kad se poveže `SHEETS_ENDPOINT`.
+15. **Kontakt** — selfie Zaima i Harija („javljamo vam se lično“) + dugme „Plan your ride“ + WhatsApp / poziv / email / Instagram / Facebook. Desno je brza upit-forma (vraćena dec. 2026, kad je povezan `SHEETS_ENDPOINT`): red u tabu **Upiti** + email nama + zahvala kupcu.
 16. Footer. (Crvena sekcija „You don't just book a tour. You join our crew.“ je izbačena.)
 
 Uvijek dostupno: plutajuće **WhatsApp** dugme (desktop), donja traka **Plan your ride + WhatsApp** (mobitel), traka napretka skrolanja, preloader (samo prva posjeta u sesiji).
@@ -213,7 +213,7 @@ Uvijek dostupno: plutajuće **WhatsApp** dugme (desktop), donja traka **Plan you
 
 ### Google Sheet umjesto baze (`google-apps-script/`)
 
-* Tabovi **Overview** (brojke + nadolazeći dolasci + vozači po mjesecima), **Bookings**, **Riders** (baza gostiju), **Enquiries**
+* Tabovi **Pregled** (brojke + nadolazeći dolasci + vozači po mjesecima), **Rezervacije**, **Vozači** (baza gostiju), **Upiti**
 * Status kao padajući meni s bojama: New → Contacted → Confirmed / Cancelled → Completed
 * Email obavijest klijentu (Reply ide direktno gostu) + automatska potvrda gostu
 * Svaka rezervacija → događaj u **Google kalendaru**; promjena statusa mijenja boju/naslov događaja
@@ -239,7 +239,7 @@ Zamjena: nova slika **istog imena** u `assets/img/` (WebP ili promijeniti eksten
 | Fajl | Gdje je | Zamijeniti sa |
 |---|---|---|
 | ~~Hero~~ | ✔ Video montaža iz klijentovih snimaka (`assets/video/hero.mp4`) | — |
-| ~~`crew-golden-hour.webp`~~ | ✔ Welcome → `intro-plateau-riders.webp` | — |
+| ~~`crew-golden-hour.webp`~~ | ✔ Welcome → `gallery/orange-ktm-group.webp` | — |
 | ~~`hill-group`, `mud-splash`, `rocky-climb`~~ | ✔ Riding levels → `level-beginner/intermediate/hard.webp` | — |
 | `turquoise-lake`, `mountain-lake-clear`, `golden-meadow`, `misty-lake` | Riding areas (Ramsko, Kukavičko, Stožer, Radovan) — **još Unsplash** | **Stvarne fotke tih lokacija** (Bugojno, Vranica, Prokoško i Nadkrstac ✔ zamijenjeni) |
 | ~~Tim~~ | ✔ Urađeno — prave slike Zaima i Harija + zajednička | Originalne (ne screenshot) Harijeve slike u punoj rezoluciji |

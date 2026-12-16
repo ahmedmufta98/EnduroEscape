@@ -58,7 +58,7 @@ Izvor: `assets/wetransfer_gx010914_….zip` i `assets/wetransfer_img-20261215-wa
 | Fajl | Gdje se koristi |
 |---|---|
 | `gallery/<ime>.webp` (1800 px) + `gallery/thumb/` (720 px) | Galerija (51 fotka, filteri) i Crash corner (5 fotki); 9 fotki i na „O nama“ |
-| `intro-plateau-riders.webp` | Početna: Welcome |
+| `gallery/orange-ktm-group.webp` | Početna: Welcome (ista fotka je i u galeriji) |
 | `level-beginner/intermediate/hard.webp` | Vožnja: nivoi |
 | `area-bugojno`, `area-vranica`, `area-nadkrstac` | Vožnja: destinacije |
 | `schedule-lineup.webp`, `own-bike-ridge.webp` | Vožnja: dan na stazi, vlastiti motor |
