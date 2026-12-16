@@ -28,8 +28,8 @@ Trajanje podešavanja: ~10 minuta. Radi se jednom.
 2. Google traži dozvole → `Review permissions` → izaberi nalog →
    „Google hasn't verified this app" → `Advanced` → `Go to … (unsafe)` → `Allow`.
    (To je normalno — to je vaša vlastita skripta.)
-3. U tabeli se pojave tabovi: **Overview**, **Bookings**, **Riders**, **Enquiries**
-   i kreira se kalendar **Enduro Escape – Bookings**.
+3. U tabeli se pojave tabovi: **Pregled**, **Rezervacije**, **Vozači**, **Upiti**
+   i kreira se kalendar **Enduro Escape – Rezervacije**.
 
 ## 4. Objavi kao Web App
 
@@ -53,11 +53,11 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 ## 6. Testiraj
 
 1. Otvori `booking.html`, popuni formu i pošalji.
-2. Za par sekundi: novi red u **Bookings** + red po vozaču u **Riders**,
+2. Za par sekundi: novi red u **Rezervacije** + red po vozaču u **Vozači**,
    email na `NOTIFY_EMAIL`, potvrda kupcu i događaj u kalendaru.
-3. Kontakt forma na početnoj → red u **Enquiries** + email.
+3. Kontakt forma na početnoj → red u **Upiti** + email nama i zahvala kupcu.
 4. Ponovi isto na njemačkoj verziji (`de/booking.html`) → kupac dobija potvrdu **na njemačkom**,
-   a u tabeli je kolona **Language** = `DE` (i u naslovu obavijesti piše `[DE]`, da znaš odgovoriti na njemačkom).
+   a u tabeli je kolona **Jezik** = `Njemački` (i u naslovu obavijesti piše `[DE]`, da znaš odgovoriti na njemačkom).
 
 ---
 
@@ -65,12 +65,12 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 
 | Gdje | Šta |
 |---|---|
-| **Overview** | Brojke (novi upiti, potvrđene rezervacije, broj vozača, vrijednost) + lista **nadolazećih dolazaka** sortirana po datumu i broj vozača po mjesecima. |
-| **Bookings** | Jedan red = jedan zahtjev. Kolona **Status**: `New → Contacted → Confirmed / Cancelled → Completed` (boje se mijenjaju same). Kolona *Internal notes* za vlastite bilješke. |
-| **Riders** | Svaki vozač posebno: veličine kacige/čizama, nivo, motor — i baza gostiju za buduće ture (newsletter, povratni gosti). |
-| **Enquiries** | Brzi upiti s kontakt forme. |
-| **Language** (zadnja kolona u Bookings i Enquiries) | `EN` ili `DE` — sa koje verzije stranice je stigao upit. Na `DE` upite odgovaraj na njemačkom. |
-| **Google Calendar** | Kalendar *Enduro Escape – Bookings* (vidljiv i na mobitelu). Promjena statusa u tabeli mijenja naslov i boju događaja (žuto = novo, zeleno = potvrđeno, sivo = otkazano). |
+| **Pregled** | Brojke (novi upiti, potvrđene rezervacije, broj vozača, vrijednost) + lista **nadolazećih dolazaka** sortirana po datumu i broj vozača po mjesecima. |
+| **Rezervacije** | Jedan red = jedan zahtjev. Kolona **Status**: `Novo → Kontaktirano → Potvrđeno / Otkazano → Završeno` (boje se mijenjaju same). Kolona *Interne bilješke* za vlastite bilješke. |
+| **Vozači** | Svaki vozač posebno: veličine kacige/čizama, nivo, motor — i baza gostiju za buduće ture (newsletter, povratni gosti). |
+| **Upiti** | Brzi upiti s kontakt forme. |
+| **Jezik** (zadnja kolona u Rezervacije i Upiti) | `Engleski` ili `Njemački` — sa koje verzije stranice je stigao upit. Na njemačke upite odgovaraj na njemačkom. |
+| **Google Calendar** | Kalendar *Enduro Escape – Rezervacije* (vidljiv i na mobitelu). Promjena statusa u tabeli mijenja naslov i boju događaja (žuto = novo, zeleno = potvrđeno, sivo = otkazano). |
 
 * Odgovor na email obavijest ide **direktno kupcu** (Reply-To je njegov email).
 * Partner (Hari) može dobiti pristup preko `Share` dugmeta u tabeli.
@@ -89,11 +89,11 @@ URL ostaje isti — ne treba ništa mijenjati na stranici.
 * Zaštita od spama: skriveno „honeypot" polje + minimalno vrijeme popunjavanja + provjera
   emaila na serveru. Unosi koji počinju sa `= + - @` se automatski neutrališu (zaštita od
   „formula injection" u tabeli).
-* Vrijednosti u tabeli (paket, nivo, aktivnosti…) su uvijek na engleskom, i kad upit dođe
-  s njemačke stranice — tako filteri i Overview rade jednako za oba jezika.
-* Ako je tabela napravljena starijom verzijom skripte, nova kolona **Language** se doda
-  sama pri prvom sljedećem upitu (ili ponovo pokreni `setup`).
+* Cijela tabela je na bosanskom: naslovi kolona, statusi i ponuđeni odgovori (paket, nivo, aktivnosti,
+  država…), bez obzira na jezik stranice. Obavijesti koje stižu nama i kalendar su također na bosanskom; kupac dobija email na engleskom ili njemačkom.
+* **Poruka** je tačno ono što je kupac napisao; **Poruka (prijevod)** je automatski Google prijevod na bosanski.
+* Nazive tabova, kolona i statusa ne mijenjati ručno — skripta i **Pregled** ih traže po tim nazivima.
 * **Logo u emailovima** se učitava sa `CONFIG.LOGO_URL` (stranica mora biti online na toj adresi).
-  Dok nije, email prikaže tekst „ENDURO ESCAPE BOSNIA“ umjesto slike. Ako domena bude druga,
-  promijeni `WEBSITE` i `LOGO_URL` na vrhu skripte.
+  Dok nije, email prikaže tekst „ENDURO ESCAPE BOSNIA“ umjesto slike. Trenutno je to GitHub Pages adresa; kad stranica pređe na
+  `www.enduro-escape.com`, promijeni `WEBSITE` i `LOGO_URL` na vrhu skripte.
 * Podaci ostaju isključivo na Google nalogu klijenta.

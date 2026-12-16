@@ -7,7 +7,7 @@
 window.EE_CONFIG = {
   /* Google Apps Script Web App URL (see google-apps-script/SETUP.md).
      Leave empty to run the booking form in DEMO mode (nothing is sent). */
-  SHEETS_ENDPOINT: '',
+  SHEETS_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwhxo45jgEOqJxLqoueuKO84AktxobrlO5lsDKkPn2ZQEQqKhPf7ybcmfaPI5e5wC95/exec',
 
   CONTACT: {
     phone: '+38761243230',
