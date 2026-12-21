@@ -58,6 +58,8 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 3. Kontakt forma na početnoj → red u **Upiti** + email nama i zahvala kupcu.
 4. Ponovi isto na njemačkoj verziji (`de/booking.html`) → kupac dobija potvrdu **na njemačkom**,
    a u tabeli je kolona **Jezik** = `Njemački` (i u naslovu obavijesti piše `[DE]`, da znaš odgovoriti na njemačkom).
+5. Pošalji i upit s bosanske stranice (`bs/index.html`) → zahvala stiže **na bosanskom**, u tabeli piše `Bosanski`,
+   a u naslovu obavijesti `[BS]`.
 
 ---
 
@@ -69,7 +71,7 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 | **Rezervacije** | Jedan red = jedan zahtjev. Kolona **Status**: `Novo → Kontaktirano → Potvrđeno / Otkazano → Završeno` (boje se mijenjaju same). Kolona *Interne bilješke* za vlastite bilješke. |
 | **Vozači** | Svaki vozač posebno: veličine kacige/čizama, nivo, motor — i baza gostiju za buduće ture (newsletter, povratni gosti). |
 | **Upiti** | Brzi upiti s kontakt forme. |
-| **Jezik** (zadnja kolona u Rezervacije i Upiti) | `Engleski` ili `Njemački` — sa koje verzije stranice je stigao upit. Na njemačke upite odgovaraj na njemačkom. |
+| **Jezik** (zadnja kolona u Rezervacije i Upiti) | `Engleski`, `Njemački` ili `Bosanski` — sa koje verzije stranice je stigao upit. Odgovaraj na istom jeziku. |
 | **Google Calendar** | Kalendar *Enduro Escape – Rezervacije* (vidljiv i na mobitelu). Promjena statusa u tabeli mijenja naslov i boju događaja (žuto = novo, zeleno = potvrđeno, sivo = otkazano). |
 
 * Odgovor na email obavijest ide **direktno kupcu** (Reply-To je njegov email).
@@ -90,8 +92,8 @@ URL ostaje isti — ne treba ništa mijenjati na stranici.
   emaila na serveru. Unosi koji počinju sa `= + - @` se automatski neutrališu (zaštita od
   „formula injection" u tabeli).
 * Cijela tabela je na bosanskom: naslovi kolona, statusi i ponuđeni odgovori (paket, nivo, aktivnosti,
-  država…), bez obzira na jezik stranice. Obavijesti koje stižu nama i kalendar su također na bosanskom; kupac dobija email na engleskom ili njemačkom.
-* **Poruka** je tačno ono što je kupac napisao; **Poruka (prijevod)** je automatski Google prijevod na bosanski.
+  država…), bez obzira na jezik stranice. Obavijesti koje stižu nama i kalendar su također na bosanskom; kupac dobija email na jeziku stranice s koje piše (engleski, njemački ili bosanski).
+* **Poruka** je tačno ono što je kupac napisao; **Poruka (prijevod)** je automatski Google prijevod na bosanski (prazno kod upita koji su već na bosanskom).
 * Nazive tabova, kolona i statusa ne mijenjati ručno — skripta i **Pregled** ih traže po tim nazivima.
 * **Logo u emailovima** se učitava sa `CONFIG.LOGO_URL` (stranica mora biti online na toj adresi).
   Dok nije, email prikaže tekst „ENDURO ESCAPE BOSNIA“ umjesto slike. Trenutno je to GitHub Pages adresa; kad stranica pređe na

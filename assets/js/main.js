@@ -205,7 +205,7 @@
   })();
 
   /* ------------------------------------------------------------------
-     Language switch (EN /  · DE /de/)
+     Language switch (EN /  · DE /de/  · BS /bs/, one page)
      ------------------------------------------------------------------ */
   function currentSectionId() {
     var mid = window.innerHeight * 0.4, id = '';
@@ -225,20 +225,20 @@
     });
   });
   (function langHint() {
-    var sw = $('[data-lang-switch]');
-    if (!sw) return;
-    var target = sw.getAttribute('hreflang');
     var stored = null;
     var shown = null;
     try { stored = localStorage.getItem('ee_lang'); shown = sessionStorage.getItem('ee_lang_hint'); } catch (e) { /* ignore */ }
     if (stored || shown) return;
-    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { return String(l).slice(0, 2).toLowerCase(); });
-    var preferred = langs.filter(function (l) { return l === 'de' || l === 'en'; })[0];
-    if (preferred !== target) return;
+    var same = { hr: 'bs', sr: 'bs', sh: 'bs' };                          // Croatian and Serbian browsers: the Bosnian page
+    var langs = (navigator.languages || [navigator.language || '']).map(function (l) { l = String(l).slice(0, 2).toLowerCase(); return same[l] || l; });
+    var target = langs.filter(function (l) { return I.dict && I.dict[l]; })[0];
+    var sw = target && target !== I.lang && $('[data-lang-switch][hreflang="' + target + '"]');
+    if (!sw) return;
     var d = (I.dict && I.dict[target]) || {};
     var box = document.createElement('div');
     box.className = 'lang-hint';
-    box.setAttribute('role', 'dialog');
+    box.setAttribute('role', 'region');
+    box.setAttribute('aria-label', d['lang.hint']);
     box.setAttribute('lang', target);
     box.innerHTML = '<p>' + d['lang.hint'] + '</p><a class="btn btn--sm" href="' + sw.getAttribute('href') + '" hreflang="' + target + '" data-lang-switch>' + d['lang.hint.btn'] + '</a>' +
       '<button type="button" class="lang-hint__x" aria-label="' + (d['close'] || 'Close') + '"><svg><use href="#i-close"/></svg></button>';
@@ -290,6 +290,10 @@
       var price = +$('[data-price]', el.closest('[data-pkg]')).getAttribute('data-' + mode);
       el.textContent = I.money(Math.round(price / +el.getAttribute('data-days')));
     });
+    $$('[data-km]').forEach(function (el) {                               // Bosnian page: the same price in marks (fixed rate)
+      var eur = +$('[data-price]', el.closest('[data-pkg]')).getAttribute('data-' + mode);
+      el.textContent = '≈ ' + I.num(Math.round(eur * 1.95583)) + ' KM';
+    });
     $$('[data-book-link]').forEach(function (a) {
       var pkg = a.closest('[data-pkg]').getAttribute('data-pkg');
       a.setAttribute('href', 'booking.html?package=' + pkg + '&bike=' + mode);
@@ -304,6 +308,42 @@
   $$('[data-bike-switch] [data-bike]').forEach(function (b) {
     b.addEventListener('click', function () { setBike(b.getAttribute('data-bike'), true); });
   });
+
+  /* Bosnian page: "ask for this tour" fills in the enquiry form below */
+  $$('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var pkg = $('#q-pkg'), bike = $('#q-bike');
+      if (pkg) pkg.value = a.getAttribute('data-pick');
+      if (bike) bike.value = root.getAttribute('data-bike') === 'rental' ? 'Rental motorcycle' : 'Own motorcycle';
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Guide: bars grow when they come into view, a month tells its numbers
+     ------------------------------------------------------------------ */
+  (function guide() {
+    var grow = $$('[data-grow]'), box = $('[data-climate]');
+    if (!('IntersectionObserver' in window)) grow.forEach(function (el) { el.classList.add('is-in'); });
+    else {
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+      }, { rootMargin: '0px 0px -18% 0px' });
+      grow.forEach(function (el) { io.observe(el); });
+    }
+    if (!box) return;
+    var read = $('[data-climate-read]', box), months = $$('[data-m]', box);
+    function pick(e) {
+      var m = e.target.closest('[data-m]');
+      if (!m) return;
+      var id = m.getAttribute('data-m'), src = $('[data-m="' + id + '"][data-say]', box);
+      months.forEach(function (x) { x.classList.toggle('is-pick', x.getAttribute('data-m') === id); });
+      read.innerHTML = '<b></b><span></span>';
+      read.firstChild.textContent = src.getAttribute('data-name');
+      read.lastChild.textContent = src.getAttribute('data-say');
+    }
+    box.addEventListener('pointerover', pick);
+    box.addEventListener('click', pick);
+  })();
 
   /* ------------------------------------------------------------------
      Riding levels (expanding panels)
@@ -535,10 +575,23 @@
       var p = v.play();
       if (p && p.catch) p.catch(function () { /* autoplay refused: the poster stays */ });
     }
+    /* Starting a video decoder can freeze the page for a moment, so: never while scrolling, and one at a time */
+    var queue = [], timer = 0, scrolled = 0;
+    window.addEventListener('scroll', function () { scrolled = performance.now(); }, { passive: true });
+    function pump() {
+      timer = 0;
+      if (performance.now() - scrolled < 180) { timer = setTimeout(pump, 90); return; }
+      var v = queue.shift();
+      while (v && !v._near) v = queue.shift();
+      if (v) start(v);
+      if (queue.length) timer = setTimeout(pump, 220);
+    }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
-        if (en.isIntersecting) start(en.target);
-        else if (en.target.getAttribute('src')) en.target.pause();
+        var v = en.target;
+        v._near = en.isIntersecting;
+        if (v._near) { if (queue.indexOf(v) < 0) queue.push(v); if (!timer) timer = setTimeout(pump, 60); }
+        else if (v.getAttribute('src')) v.pause();
       });
     }, { rootMargin: '150px 0px' });
     vids.forEach(function (v) { io.observe(v); });

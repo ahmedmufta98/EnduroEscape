@@ -1,6 +1,6 @@
 /* ==========================================================================
-   ENDURO ESCAPE BOSNIA — UI strings used by JavaScript (EN / DE)
-   Page text lives in the HTML of each language (/ and /de/). This file only
+   ENDURO ESCAPE BOSNIA — UI strings used by JavaScript (EN / DE / BS)
+   Page text lives in the HTML of each language (/, /de/ and /bs/). This file only
    holds the text that scripts write (messages, booking summary, labels).
    Values sent to the Google Sheet stay in English; EE_V() translates them
    for display only.
@@ -154,13 +154,29 @@
         'Rafting': 'Rafting', 'Shooting activities': 'Schießsport', 'Swimming': 'Schwimmen',
         'Other / not sure yet': 'Anderer / noch unklar'
       }
+    },
+
+    /* Bosnian: one page (bs/index.html), so only the strings that page needs; the rest falls back to English */
+    bs: {
+      'read.more': 'Pročitaj više',
+      'read.less': 'Prikaži manje',
+      'enq.thanks': 'Hvala!',
+      'enq.demo': 'Demo način: Google Sheet još nije povezan, pa ništa nije poslano. Javi nam se na WhatsApp ili emailom.',
+      'enq.ok': 'Hvala! Tvoj upit je stigao, javljamo ti se lično vrlo brzo.',
+      'enq.err': 'Nešto je pošlo po zlu pri slanju. Javi nam se na WhatsApp ili emailom.',
+      'lang.hint': 'Enduro Escape možeš čitati i na bosanskom.',
+      'lang.hint.btn': 'Čitaj na bosanskom',
+      'close': 'Zatvori',
+      'map.title': 'Mapa: Hotel ParkINN, Bugojno',
+      'perday': '{v} po danu vožnje',
+      'err.fields': 'Popuni označena polja.'
     }
   };
 
   var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
   if (!D[lang]) lang = 'en';
   var dict = D[lang];
-  var locale = lang === 'de' ? 'de-DE' : 'en-GB';
+  var locale = { de: 'de-DE', bs: 'bs-BA' }[lang] || 'en-GB';
 
   function T(key, vars) {
     var s = dict[key] != null ? dict[key] : (D.en[key] != null ? D.en[key] : key);
@@ -168,8 +184,8 @@
     return s;
   }
   function V(value) { return (dict._values && dict._values[value]) || value; }
-  function num(n) { return Number(n).toLocaleString(lang === 'de' ? 'de-DE' : 'en-US'); }
-  function money(n) { return lang === 'de' ? num(n) + ' €' : '€' + num(n); }   // no line break between amount and €
+  function num(n) { return Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'de-DE'); }   // 1,050 or 1.050
+  function money(n) { return lang === 'en' ? '€' + num(n) : num(n) + ' €'; }   // no line break between amount and €
 
   window.EE_I18N = { lang: lang, locale: locale, T: T, V: V, num: num, money: money, dict: D };
 })();

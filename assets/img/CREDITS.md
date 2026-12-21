@@ -7,10 +7,11 @@ Pozadina je uklonjena maskom oblika loga (ne „brisanjem crne“ — silueta vo
 
 | Fajl | Gdje se koristi |
 |---|---|
-| `logo-400.webp`, `logo-800.webp`, `logo-1400.webp` | Header, footer, preloader (prozirna pozadina) |
+| `logo-400.webp`, `logo-560.webp`, `logo-800.webp`, `logo-1400.webp` | Header, footer, preloader (prozirna pozadina); 400, 560 i 800 su lakše verzije iz `logo-1400.webp` |
 | `mark-256.webp` | Krug s lancem — rotirajući bedž u heru |
 | `../../favicon.ico`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` | Ikona u tabu, na početnom ekranu telefona (`site.webmanifest`) |
 | `og-image.jpg` (1200×630) | Slika kad se link podijeli (WhatsApp, Facebook, Viber…) |
+| `og-guide.jpg` (1200×630) | Isto, za vodič `enduro-bosnia.html` / `de/enduro-bosnien.html` (Vranica, iz `hero/vranica.webp`) |
 | `logo-email.jpg` | Vrh emailova iz Google Apps Scripta (`CONFIG.LOGO_URL`) |
 
 ## Prave fotografije (klijent)
@@ -20,13 +21,16 @@ Originali su u `zaim_i_hari/` i `hotel ParkInn/` — **te dvije mape NE postavlj
 
 | Fajl | Gdje se koristi | Original |
 |---|---|---|
-| `team-duo-portrait.webp` (1000×1250) | Početna: kartica „O nama“ | `20261205_112451.jpg` |
+| `welcome-duo.webp` (1100×1622) | Početna: Welcome (Hari i Zaim na platou) | `20261205_112451.jpg` |
+| `hub-duo.webp` (1000×1095) | Početna: kartica „O nama“ (selfie u šumi) | `Re__Slike_Zaim_i_Hari.zip` → `1000157232.jpg` |
+| `own-bike-zaim.webp` (1440×1800) | Vožnja: vlastiti motor (Zaim na Nadkrstacu) | `IMG_20230904_112704_731.jpg` (HEIC) |
+| `team-duo-portrait.webp` (1000×1250) | više se ne koristi (od 21. 12. 2026) | `20261205_112451.jpg` |
 | `team-zaim.webp` | Kartica: Zaim (na grebenu iznad doline) | `Image (3).jpg` (poslano 15. 12. 2026, isječak 4:5) |
 | `team-hari.webp` (1200×1500) | Kartica: Hari (stjenoviti greben) | `Re__Slike_Zaim_i_Hari.zip` → `1000157202.jpg` |
 | `gallery-zaim-valley.webp` | Galerija | `20250306_150036.jpg` |
 | `gallery-hari-forest.webp` | Galerija (Hari, kaciga u šumi) | `IMG-20261203-WA0003.jpg` (screenshot, niska rezolucija) |
 | `gallery-hari-dusk.webp` | Galerija | `IMG-20261203-WA0002.jpg` (screenshot, niska rezolucija) |
-| `gallery-fog-ride.webp` | Galerija (vožnja kroz maglu) | `Re__Slike_Zaim_i_Hari.zip` → `1000157211.jpg` |
+| `gallery-fog-ride.webp` | Galerija (Hari u magli) | `Re__Slike_Zaim_i_Hari.zip` → `1000157211.jpg` |
 | `crew-selfie.webp` | Kontakt: „Javljaju vam se Zaim i Hari“ | `Re__Slike_Zaim_i_Hari.zip` → `1000157232.jpg` |
 
 ### Hotel ParkINN (`hotel/`, 19 slika) i hrana (`food/`, 10 slika)
@@ -58,14 +62,20 @@ Izvor: `assets/wetransfer_gx010914_….zip` i `assets/wetransfer_img-20261215-wa
 | Fajl | Gdje se koristi |
 |---|---|
 | `gallery/<ime>.webp` (1800 px) + `gallery/thumb/` (720 px) | Galerija (51 fotka, filteri) i Crash corner (5 fotki); 9 fotki i na „O nama“ |
-| `gallery/orange-ktm-group.webp` | Početna: Welcome (ista fotka je i u galeriji) |
+| `gallery/hari-zaim-plateau.webp` | Galerija (Hari i Zaim s ekipom, `20261205_112511.jpg`); zamijenila je `forest-road-lineup`, koja je obrisana jer su se na njoj vidjela tuđa Instagram imena |
 | `level-beginner/intermediate/hard.webp` | Vožnja: nivoi |
 | `area-bugojno`, `area-vranica`, `area-nadkrstac` | Vožnja: destinacije |
-| `schedule-lineup.webp`, `own-bike-ridge.webp` | Vožnja: dan na stazi, vlastiti motor |
+| `schedule-crew.webp` (1600×1100) | Vožnja: dan na stazi i traka na dnu galerije (tri vozača na livadi, `IMG-20230904-WA0002.jpg`). `own-bike-ridge.webp` se više ne koristi |
 | `about-hero.webp` + `about-hero-mobile.webp` | O nama: hero s oznakama „Hari“ i „Zaim“ (`20261205_112511.jpg` / `…112451.jpg`); mjesto oznake je u njenom `style` (`--x`/`--y` laptop, `--mx`/`--my` uspravni ekran), u postocima slike |
 | `posters/*.webp` | Prvi kadar svakog videa (prikazuje se dok se video učitava) |
-| `../video/hero.mp4` (+ `-mobile`) | Početna: montaža 15 s (oblaci, jesen, dolina) |
-| `../video/riding-hero.mp4`, `gallery-hero.mp4` (+ `-mobile`) | Hero na „Vožnja“ i „Galerija“ |
+| `hero/ridge.webp`, `hero/ridge-depth.webp`, `hero/rider.webp` | Početna: živa scena (`assets/js/scene.js`) iz `20250306_150036.jpg` — pozadina, mapa dubine i Zaim kao poseban sloj; pomjeren je udesno na istom grebenu da ga naslov ne pokriva, boje obrađene |
+| `../video/hero.mp4` (+ `-mobile`), `posters/hero*.webp` | Stara video pozadina početne (1280×720), više se ne koristi |
+| `hero/fog.webp`, `fog-depth.webp`, `fog-hari.webp` | Vožnja: živa scena iz `Re__Slike_Zaim_i_Hari.zip` → `1000157211.jpg` (Hari na KTM-u u magli). Hari je poseban sloj uz desnu ivicu, livada i drveće su produženi ulijevo, a far „pali“ `assets/js/scene.js` |
+| `hero/clouds.webp`, `clouds-depth.webp` | Galerija: živa scena iz `20251227_143145.jpg` (more oblaka) |
+| `hero/vranica.webp`, `vranica-depth.webp` | Vodič (`enduro-bosnia.html`, `de/enduro-bosnien.html`): živa scena iz `20240908_142427.jpg` (greben Vranice, ista fotka kao `gallery/rocky-high-ground.webp`) |
+| `hero/*-phone.webp`, `*-1600.webp`, `rider-360.webp`, `fog-hari-640.webp` i ostale slike s brojem u imenu (npr. `-720`, `-1160`) | Iste slike u manjoj veličini za telefone; broj je širina u pikselima. Kad mijenjaš sliku, zamijeni i njenu manju verziju |
+| `../video/card-riding.mp4`, `card-films.mp4` + `posters/card-*.webp` | Početna, kartice „Levels & trails“ i „Films & photos“: uspravni isječci 684×1080 iz originala GX010902 i GX010612, usporeni 2× |
+| `../video/riding-hero.mp4`, `gallery-hero.mp4` (+ `-mobile`), `posters/riding-hero*`, `gallery-hero*` | Stare video pozadine (1280×720), više se ne koriste |
 | `../video/<film>.mp4` + `<film>-preview.mp4` | Galerija: clouds, autumn, forest, valley, waterfall, crash-hill, crash-flip, crash-push |
 
 ## Jezera na „Vožnja“ (poslao korisnik 15. 12. 2026, autor nepoznat)

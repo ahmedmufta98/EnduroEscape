@@ -88,7 +88,7 @@ Na stranici sam svugdje izabrao najlogičnije rješenje, ali ovo treba potvrditi
 | 6 | Hari: „basic mechanical assistance / minor repairs“ ↔ FAQ: „**experienced mechanic**“ | Ujednačeno: „experienced enduro rider with solid mechanical knowledge … minor repairs“ | Da li je Hari školovani mehaničar? Ako jeste — to je jak argument, treba ga istaknuti |
 | 7 | Raspored: „17:00 – Return to the hotel and **wash your motorcycle**“ ↔ „Motorcycle washing after each riding day“ je *usluga* ↔ „self-service washing nearby“ | Neutralno: „wash the motorcycles“ | Ko pere motore — gost ili vi? |
 | 8 | Isto za opremu: „Evening – wash and dry riding gear“ ↔ usluga je uključena | „get your riding gear washed and dried“ | Potvrditi |
-| 9 | FAQ dokumenti: „Valid motorcycle registration, vehicle registration document…“ (dvaput isto) | Prometna dozvola + **osiguranje (Zelena karta)** + vozačka | Zelenu kartu sam dodao (potrebna za strano vozilo u BiH) — potvrditi |
+| 9 | FAQ dokumenti: „Valid motorcycle registration, vehicle registration document…“ (dvaput isto) | Prometna dozvola + osiguranje + vozačka. **Ispravljeno 21. 12. 2026:** Zelena karta nije obavezna za tablice iz EU, Švicarske, UK, Norveške, Srbije i Crne Gore (zvanična lista [Biroa zelene karte BiH](https://www.bzkbih.ba/en/informacije-za-vozace-stranih-vozila-koja-ulaze-u-bosnu-i-hercegovinu)) | — |
 | 10 | T&C 12: „Written complaints within 30 days“ — od čega? | „within 30 days **after the end of the tour**“ | Potvrditi |
 | 11 | T&C 10: fotografije za promociju | Dodano: gost može zatražiti da ne bude objavljen | GDPR — preporuka |
 | 12 | Naziv firme: „Enduro Escape“ vs „Enduro Escape Bosnia“ | „Enduro Escape Bosnia“ | Pravni naziv, adresa, ID/JIB kad se firma registruje (ide u footer i T&C) |
@@ -98,13 +98,13 @@ Na stranici sam svugdje izabrao najlogičnije rješenje, ali ovo treba potvrditi
 
 **Informacije koje nedostaju (konkurencija ih ima):**
 
-1. **Sezona** — od kad do kad vozite? (Endurogrip: april–novembar; Enduro Spirit: fiksni termini subota–subota)
+1. **Sezona** — od kad do kad vozite? Na stranici trenutno piše **april–oktobar** (tako stoji i u oglasu na Motourismu) — potvrditi
 2. **Veličina grupe** — min./max. broj vozača? Ista cijena za solo vozača? (Sekky naplaćuje +€50 za grupe ispod 4)
 3. **Jezici vodiča** — engleski? njemački? (Enduro Spirit to jako ističe — glavno tržište su Nijemci/Austrijanci)
 4. **Način plaćanja na licu mjesta** — keš, kartica, EUR/KM?
 5. **Kapacitet rent motora** — koliko KTM/GASGAS/Beta motora, koji modeli, 2T/4T?
 6. **Minimalna dob** i preporuka putnog/zdravstvenog osiguranja koje pokriva off-road vožnju
-7. **Opisi destinacija** — napisao sam kratke opise (npr. Nadkrstac = najviši vrh Vranice, Prokoško = glacijalno jezero). Klijent treba potvrditi i po mogućnosti dati svoje 1–2 rečenice po lokaciji
+7. **Opisi destinacija** — napisao sam kratke opise (npr. Nadkrstac = najviši vrh Vranice, 2.112 m, Prokoško jezero 1.670 m). Klijent treba potvrditi i po mogućnosti dati svoje 1–2 rečenice po lokaciji
 8. **Adresa hotela** i službeni zapis imena („ParkINN“ ili „Park Inn“?) — na Google-u se vodi kao *Park Inn Bugojno*
 9. **Udaljenosti aerodroma** su okvirne (javni izvori) — provjeriti stvarno vrijeme vožnje
 
@@ -154,8 +154,11 @@ riding.html    ← nivoi vožnje, destinacije, dan na stazi, vlastiti motor / re
 hotel.html     ← Hotel ParkINN (albumi hotel/hrana), usluge za vozače, dolazak
 gallery.html   ← filmovi, Crash corner (3 klipa + 5 fotki), 51 fotografija s filterima
 booking.html   ← booking u 5 koraka + živi kalkulator cijene → Google Sheet
+enduro-bosnia.html ← vodič „Enduro in Bosnia“: gdje se vozi, sezona (grafikon), pravila, troškovi, dolazak, pitanja
 terms.html     ← Terms & Conditions (ispravljeni) + Privacy notice (GDPR)
-de/            ← kompletna NJEMAČKA verzija (index, booking, terms) — ista struktura, isti assets
+de/            ← kompletna NJEMAČKA verzija svih stranica (vodič: `de/enduro-bosnien.html`) — ista struktura, isti assets
+bs/index.html  ← BOSANSKA stranica: cijela ponuda na jednoj stranici, cijene i u KM, upit na bosanskom
+tools/seo.py   ← naslovi i opisi za Google, jezične veze, strukturirani podaci, sitemap.xml, robots.txt — sve na jednom mjestu
 assets/js/i18n.js            ← tekstovi koje piše JavaScript (EN/DE): booking sažetak, poruke, greške
 assets/img/brand/            ← LOGO: logo-400/800/1400.webp (prozirni), mark-256.webp (krug s lancem),
                                favicon / iOS / Android ikone, og-image.jpg (dijeljenje linka), logo-email.jpg
@@ -224,6 +227,7 @@ Uvijek dostupno: plutajuće **WhatsApp** dugme (desktop), donja traka **Plan you
 * Čist HTML/CSS/JS — **bez buildanja**, radi na bilo kojem hostingu (i besplatno: Netlify, Cloudflare Pages, GitHub Pages)
 * GSAP + ScrollTrigger + Lenis (smooth scroll) — lokalno, bez CDN-a
 * Fontovi (Anton, Barlow, Barlow Condensed) **hostani lokalno** — GDPR (Google Fonts preko CDN-a je u Njemačkoj sudski problem)
+* Slova č ć đ š ž su u posebnim malim fajlovima `assets/fonts/*-bs.woff2` (1,5 KB umjesto 15–31 KB), pa bosanska stranica i imena mjesta ne usporavaju učitavanje
 * Slike u **WebP**, lazy loading, `width/height` (bez skakanja layouta)
 * Poštuje „reduced motion“, tastatura, fokus stilovi, aria atributi
 * Glatko skrolanje (dec. 2026): fiksne trake (header, donja traka na mobitelu) su pune boje, bez `backdrop-filter` blura, koji je pri svakom frejmu ponovo mutio stranicu ispod; animirane trake s natpisima i radar na Hotel stranici rade samo dok su na ekranu. Nove efekte s blurom ili beskonačnom animacijom raditi po istom pravilu.
@@ -238,8 +242,8 @@ Zamjena: nova slika **istog imena** u `assets/img/` (WebP ili promijeniti eksten
 
 | Fajl | Gdje je | Zamijeniti sa |
 |---|---|---|
-| ~~Hero~~ | ✔ Video montaža iz klijentovih snimaka (`assets/video/hero.mp4`) | — |
-| ~~`crew-golden-hour.webp`~~ | ✔ Welcome → `gallery/orange-ktm-group.webp` | — |
+| ~~Hero~~ | ✔ Živa scena iz klijentove fotografije (Zaim na grebenu): WebGL dubina, magla, zrake, vjetar (`assets/js/scene.js`) | — |
+| ~~`crew-golden-hour.webp`~~ | ✔ Welcome → `welcome-duo.webp` (Hari i Zaim) | — |
 | ~~`hill-group`, `mud-splash`, `rocky-climb`~~ | ✔ Riding levels → `level-beginner/intermediate/hard.webp` | — |
 | `turquoise-lake`, `mountain-lake-clear`, `golden-meadow`, `misty-lake` | Riding areas (Ramsko, Kukavičko, Stožer, Radovan) — **još Unsplash** | **Stvarne fotke tih lokacija** (Bugojno, Vranica, Prokoško i Nadkrstac ✔ zamijenjeni) |
 | ~~Tim~~ | ✔ Urađeno — prave slike Zaima i Harija + zajednička | Originalne (ne screenshot) Harijeve slike u punoj rezoluciji |
@@ -265,10 +269,10 @@ Plus: ~~logo~~ ✔ ubačen (vidi pitanje 16 — originalni fajl za štampu).
 4. Povezati Google Sheet (SETUP.md) i testirati pravu rezervaciju
 
 **SEO faza (poslije dizajna):**
-* ✔ Podstranice urađene (`about`, `riding`, `hotel`, `gallery` — svaka s vlastitim naslovom i opisom); u SEO fazi razmisliti o ljepšim URL-ovima (`/enduro-tours-bosnia/`, `/motorcycle-rental/`)
-* Meta naslovi/opisi, Open Graph slike, `sitemap.xml`, `robots.txt`, canonical
-* Strukturirani podaci (schema.org): `LocalBusiness` / `TravelAgency`, `TouristTrip` s cijenama, `FAQPage`, `Person` za vodiče
-* ✔ Njemačka verzija (`/de/`) je urađena → u SEO fazi dodati `hreflang` + `canonical` parove i njemačke ključne riječi („Enduro Reise Bosnien“, „Enduro Tour Bosnien“, „Endurourlaub“)
-* Google Business Profile (Bugojno) + prikupljanje recenzija
-* Responsive `srcset` slike, dodatna kompresija, Lighthouse 95+
-* Blog/vodiči (npr. „Enduro in Bosnia – what to know“, „Forest vignette Šume SBK explained“) — long-tail SEO
+* ✔ Podstranice urađene (`about`, `riding`, `hotel`, `gallery` — svaka s vlastitim naslovom i opisom)
+* ✔ Naslovi i opisi, Open Graph slike, `sitemap.xml`, `robots.txt`, canonical — mijenja se u `tools/seo.py`, pa se pokrene `python tools/seo.py`
+* ✔ Strukturirani podaci (schema.org): `TravelAgency`, `TouristTrip` s cijenama, `BreadcrumbList`, `Article` za vodič. `FAQPage` namjerno nije dodan (Google ga prikazuje samo za državne i zdravstvene stranice)
+* ✔ Njemačka verzija (`/de/`) i bosanska stranica (`/bs/`), međusobno povezane (`hreflang`)
+* ✔ Manje slike za telefone (`srcset`), lakši logo, slova bez skakanja, živa scena u pozadinskoj niti
+* ✔ Vodič „Enduro in Bosnia“ / „Enduro in Bosnien“
+* Još ostaje (vlasnik): vlastita domena, Google Search Console, Google Business Profile (Bugojno) i recenzije gostiju

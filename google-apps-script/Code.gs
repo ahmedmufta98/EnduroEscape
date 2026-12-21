@@ -12,10 +12,10 @@
  *   4. creates an all-day event in the "Enduro Escape – Rezervacije" Google Calendar
  * On every quick enquiry (contact form on the home page) it adds a row to
  * "Upiti", emails you, and sends the customer a short thank-you email
- * in the language of the page they used (German or English).
+ * in the language of the page they used (German, Bosnian or English).
  * Changing the Status dropdown (Novo → Potvrđeno …) updates the calendar event.
  * Everything the team sees (spreadsheet, notification emails, calendar) is in
- * Bosnian; customers only ever get German or English emails.
+ * Bosnian; customers get their emails in the language of the page they used.
  */
 
 var CONFIG = {
@@ -117,7 +117,7 @@ function handleBooking_(ss, d) {
   var arrival = toDate_(d.arrival);
   var departure = toDate_(d.departure);
   var de = isGerman_(d.lang);
-  var messageBs = translateBs_(d.message);
+  var messageBs = isBosnian_(d.lang) ? '' : translateBs_(d.message);
   var sheet = ss.getSheetByName(SHEET.BOOKINGS);
 
   sheet.appendRow([
@@ -158,7 +158,7 @@ function handleBooking_(ss, d) {
       to: CONFIG.NOTIFY_EMAIL,
       replyTo: lead.email,
       name: CONFIG.BRAND + ' – web stranica',
-      subject: (de ? '[DE] ' : '') + '🏍 Novi zahtjev za rezervaciju ' + d.ref + ' — ' + lead.name + ' ×' + riders.length + ', ' + bsText_(p.name) + ', ' + fmtDateBs_(arrival),
+      subject: tag_(d.lang) + '🏍 Novi zahtjev za rezervaciju ' + d.ref + ' — ' + lead.name + ' ×' + riders.length + ', ' + bsText_(p.name) + ', ' + fmtDateBs_(arrival),
       htmlBody: ownerEmail_(d, arrival, departure, ss.getUrl(), messageBs)
     });
   }
@@ -179,7 +179,7 @@ function handleBooking_(ss, d) {
    ========================================================================= */
 function handleEnquiry_(ss, d) {
   if (!d.name || !isEmail_(d.email)) throw new Error('Missing name or email');
-  var messageBs = translateBs_(d.message);
+  var messageBs = isBosnian_(d.lang) ? '' : translateBs_(d.message);
   var sheet = ss.getSheetByName(SHEET.ENQUIRIES);
   sheet.appendRow([
     new Date(), 'Novo', safe_(d.name), safe_(d.email), safe_(d.phone), bs_(d.package), safe_(d.dates),
@@ -191,23 +191,25 @@ function handleEnquiry_(ss, d) {
       to: CONFIG.NOTIFY_EMAIL,
       replyTo: d.email,
       name: CONFIG.BRAND + ' – web stranica',
-      subject: (isGerman_(d.lang) ? '[DE] ' : '') + '✉️ Novi upit — ' + d.name + (d.dates ? ' (' + d.dates + ')' : ''),
+      subject: tag_(d.lang) + '✉️ Novi upit — ' + d.name + (d.dates ? ' (' + d.dates + ')' : ''),
       htmlBody: wrap_('Novi upit', table_([
         ['Ime i prezime', d.name], ['Email', d.email], ['Telefon / WhatsApp', d.phone], ['Paket', bsText_(d.package)],
-        ['Datumi putovanja', d.dates], ['Broj vozača', d.riders], ['Nivo', bsText_(d.level)], ['Motor', bsText_(d.bike)],
-        ['Poruka (prijevod)', messageBs], ['Poruka (original)', d.message], ['Jezik', bsLang_(d.lang) + replyIn_(d.lang)]
-      ]) + '<p style="margin-top:18px">Klikni <b>Odgovori</b> (Reply) i poruka ide direktno na ' + esc_(d.email) + '.</p>', 'bs')
+        ['Datumi putovanja', d.dates], ['Broj vozača', d.riders], ['Nivo', bsText_(d.level)], ['Motor', bsText_(d.bike)]
+      ].concat(isBosnian_(d.lang) ? [['Poruka', d.message]] : [['Poruka (prijevod)', messageBs], ['Poruka (original)', d.message]], [
+        ['Jezik', bsLang_(d.lang) + replyIn_(d.lang)]
+      ])) + '<p style="margin-top:18px">Klikni <b>Odgovori</b> (Reply) i poruka ide direktno na ' + esc_(d.email) + '.</p>', 'team')
     });
   }
   if (CONFIG.SEND_ENQUIRY_AUTO_REPLY) {
-    var de = isGerman_(d.lang);
+    var lang = isGerman_(d.lang) ? 'de' : isBosnian_(d.lang) ? 'bs' : 'en';
+    var subject = { de: 'Danke für deine Anfrage – ', bs: 'Hvala na upitu – ', en: 'Thank you for your enquiry — ' };
     try {
       MailApp.sendEmail({
         to: d.email,
         replyTo: CONFIG.NOTIFY_EMAIL,
         name: CONFIG.BRAND,
-        subject: de ? 'Danke für deine Anfrage – ' + CONFIG.BRAND : 'Thank you for your enquiry — ' + CONFIG.BRAND,
-        htmlBody: enquiryReply_(d, de)
+        subject: subject[lang] + CONFIG.BRAND,
+        htmlBody: enquiryReply_(d, lang)
       });
     } catch (err) { console.warn('Enquiry auto-reply: ' + err); } // the enquiry itself is already saved and forwarded
   }
@@ -347,7 +349,7 @@ function ownerEmail_(d, arrival, departure, sheetUrl, messageBs) {
   html += '<p style="margin-top:22px">' +
     (phone ? '<a href="https://wa.me/' + phone + '" style="background:#25d366;color:#062b12;padding:10px 16px;text-decoration:none;font-weight:bold;margin-right:8px">WhatsApp ' + esc_(lead.name) + '</a>' : '') +
     '<a href="' + sheetUrl + '" style="background:#0a0a0b;color:#fff;padding:10px 16px;text-decoration:none;font-weight:bold">Otvori tabelu</a></p>';
-  return wrap_('Novi zahtjev za rezervaciju', html, 'bs');
+  return wrap_('Novi zahtjev za rezervaciju', html, 'team');
 }
 
 function customerEmail_(d, arrival, departure) {
@@ -363,7 +365,7 @@ function customerEmail_(d, arrival, departure) {
     '<p style="margin-top:18px"><b>Good to know:</b> this is a booking request — your booking becomes binding once we confirm it in writing. No deposit is required; payment is usually made on arrival at the hotel.</p>' +
     '<p>Questions? Just reply to this email or message us on <a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ').</p>' +
     '<p style="margin-top:22px">See you on the trails,<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>';
-  return wrap_('Request received', html);
+  return wrap_('Request received', html, 'en');
 }
 
 function customerEmailDe_(d, arrival, departure) {
@@ -379,7 +381,7 @@ function customerEmailDe_(d, arrival, departure) {
     '<p style="margin-top:18px"><b>Gut zu wissen:</b> Dies ist eine Buchungsanfrage – verbindlich wird deine Buchung erst mit unserer schriftlichen Bestätigung. Eine Anzahlung ist nicht nötig; bezahlt wird in der Regel bei Ankunft im Hotel.</p>' +
     '<p>Fragen? Antworte einfach auf diese E-Mail oder schreib uns auf <a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ').</p>' +
     '<p style="margin-top:22px">Wir sehen uns auf den Trails,<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>';
-  return wrap_('Anfrage erhalten', html, true);
+  return wrap_('Anfrage erhalten', html, 'de');
 }
 
 /* Thank-you email for a quick enquiry. Only the dropdown choices are repeated back:
@@ -390,17 +392,26 @@ var ENQ_DE = {
   'Beginner': 'Anfänger', 'Intermediate': 'Fortgeschritten', 'Hard Enduro': 'Hard Enduro', 'Mixed group': 'Gemischte Gruppe',
   'Own motorcycle': 'Eigenes Motorrad', 'Rental motorcycle': 'Mietmotorrad'
 };
+var ENQ_BS = {
+  'Not sure yet': 'Još ne znam', '3 Riding Days': '3 dana vožnje', '4 Riding Days': '4 dana vožnje', '5 Riding Days': '5 dana vožnje',
+  'Beginner': 'Početni', 'Intermediate': 'Srednji', 'Hard Enduro': 'Hard enduro', 'Mixed group': 'Mješovita grupa',
+  'Own motorcycle': 'Svoj motor', 'Rental motorcycle': 'Motor u najam'
+};
 var ENQ_ALLOWED = {
   package: ['Not sure yet', '3 Riding Days', '4 Riding Days', '5 Riding Days'],
   riders: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10+'],
   level: ['Beginner', 'Intermediate', 'Hard Enduro', 'Mixed group'],
   bike: ['Own motorcycle', 'Rental motorcycle', 'Mixed group', 'Not sure yet']
 };
-function enquiryReply_(d, de) {
-  var pick = function (k) { var v = String(d[k] == null ? '' : d[k]); return ENQ_ALLOWED[k].indexOf(v) >= 0 ? (de ? (ENQ_DE[v] || v) : v) : ''; };
+/* lang: 'de', 'bs' or 'en' */
+function enquiryReply_(d, lang) {
+  var de = lang === 'de', bs = lang === 'bs', words = de ? ENQ_DE : bs ? ENQ_BS : {};
+  var pick = function (k) { var v = String(d[k] == null ? '' : d[k]); return ENQ_ALLOWED[k].indexOf(v) >= 0 ? (words[v] || v) : ''; };
   var first = String(d.name || '').trim().split(/\s+/)[0].slice(0, 30);
   var rows = (de
     ? [['Paket', pick('package')], ['Fahrer', pick('riders')], ['Fahrniveau', pick('level')], ['Motorrad', pick('bike')]]
+    : bs
+    ? [['Paket', pick('package')], ['Broj vozača', pick('riders')], ['Nivo vožnje', pick('level')], ['Motor', pick('bike')]]
     : [['Package', pick('package')], ['Riders', pick('riders')], ['Riding level', pick('level')], ['Motorcycle', pick('bike')]]
   ).filter(function (r) { return r[1]; });
   var wa = '<a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ')';
@@ -412,6 +423,14 @@ function enquiryReply_(d, de) {
       '<p style="margin-top:18px">Möchtest du noch etwas ergänzen? Antworte einfach auf diese E-Mail. Wenn es eilt, erreichst du uns auch jederzeit auf ' + wa + '.</p>' +
       '<p style="margin-top:22px">Wir freuen uns darauf, mit dir zu fahren!<br><br>Viele Grüße<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>' +
       '<p style="margin-top:26px;font-size:12px;color:#888">Du erhältst diese E-Mail, weil über unsere Website eine Anfrage mit dieser Adresse gesendet wurde. Falls das nicht du warst, kannst du sie einfach ignorieren.</p>'
+    : bs
+    ? '<p>Zdravo ' + esc_(first) + ',</p>' +
+      '<p>hvala na interesovanju za enduro kod nas u Bosni i Hercegovini. Drago nam je da nam pišeš!</p>' +
+      '<p>Tvoj upit je stigao i javljamo ti se lično što prije. Svaku poruku čitamo i na nju odgovaramo sami, bez posrednika.</p>' +
+      (rows.length ? '<p style="margin-top:18px">Ukratko, ovo smo dobili:</p>' + table_(rows) : '') +
+      '<p style="margin-top:18px">Želiš nešto dodati? Samo odgovori na ovaj email. Ako je hitno, tu smo i na ' + wa + '.</p>' +
+      '<p style="margin-top:22px">Vidimo se na stazi!<br><br>Lijep pozdrav,<br><b>Zaim i Hari</b><br>' + CONFIG.BRAND + '</p>' +
+      '<p style="margin-top:26px;font-size:12px;color:#888">Ovaj email stiže jer je s naše stranice poslan upit s tvojom adresom. Ako upit nije tvoj, slobodno zanemari ovu poruku.</p>'
     : '<p>Hi ' + esc_(first) + ',</p>' +
       '<p>Thank you so much for your interest in an enduro holiday with us in Bosnia — we\'re really glad you got in touch!</p>' +
       '<p>We have received your enquiry and will get back to you personally as soon as possible. We read and answer every message ourselves, so you\'ll hear directly from one of us.</p>' +
@@ -419,20 +438,22 @@ function enquiryReply_(d, de) {
       '<p style="margin-top:18px">If there\'s anything you\'d like to add, simply reply to this email. If it\'s urgent, you can also reach us any time on ' + wa + '.</p>' +
       '<p style="margin-top:22px">We look forward to riding with you!<br><br>Kind regards,<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>' +
       '<p style="margin-top:26px;font-size:12px;color:#888">You are receiving this email because an enquiry was sent from our website using this address. If this wasn\'t you, you can simply ignore it.</p>';
-  return wrap_(de ? 'Vielen Dank!' : 'Thank you!', html, de);
+  return wrap_(de ? 'Vielen Dank!' : bs ? 'Hvala!' : 'Thank you!', html, lang);
 }
 
-/* lang: true = German, 'bs' = Bosnian (emails to the team), otherwise English */
+/* lang: 'de', 'bs' or 'en' for customers, 'team' for our own notifications (Bosnian) */
 function wrap_(title, inner, lang) {
-  var de = lang === true;
+  var home = lang === 'de' ? '/de/' : lang === 'bs' ? '/bs/' : '/';
+  var foot = { team: 'Automatska obavijest s web stranice.', de: 'Motorrad einpacken. Sorgen vergessen. Ab nach Bosnien.',
+               bs: 'Dovezi motor. Ostavi brige. Pobjegni na planinu.' }[lang] || 'Bring your bike. Leave your worries. Escape to Bosnia.';
   return '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;color:#111">' +
     '<div style="background:#0a0a0b;color:#fff;padding:22px 26px;border-bottom:4px solid #e1140a">' +
     (CONFIG.LOGO_URL
-      ? '<a href="' + CONFIG.WEBSITE + (de ? '/de/' : '/') + '" style="text-decoration:none"><img src="' + CONFIG.LOGO_URL + '" width="200" alt="ENDURO ESCAPE BOSNIA" style="display:block;width:200px;max-width:100%;height:auto;border:0;color:#e1140a;font-size:14px;font-weight:bold;letter-spacing:3px"></a>'
+      ? '<a href="' + CONFIG.WEBSITE + home + '" style="text-decoration:none"><img src="' + CONFIG.LOGO_URL + '" width="200" alt="ENDURO ESCAPE BOSNIA" style="display:block;width:200px;max-width:100%;height:auto;border:0;color:#e1140a;font-size:14px;font-weight:bold;letter-spacing:3px"></a>'
       : '<div style="font-size:12px;letter-spacing:3px;color:#e1140a;font-weight:bold">ENDURO ESCAPE BOSNIA</div>') +
     '<div style="font-size:24px;font-weight:bold;margin-top:12px;text-transform:uppercase">' + esc_(title) + '</div></div>' +
     '<div style="padding:24px 26px;background:#fff;font-size:15px;line-height:1.55">' + inner + '</div>' +
-    '<div style="padding:16px 26px;background:#f2f1ed;font-size:12px;color:#666">' + (lang === 'bs' ? 'Automatska obavijest s web stranice.' : de ? 'Motorrad einpacken. Sorgen vergessen. Ab nach Bosnien.' : 'Bring your bike. Leave your worries. Escape to Bosnia.') + '</div></div>';
+    '<div style="padding:16px 26px;background:#f2f1ed;font-size:12px;color:#666">' + foot + '</div></div>';
 }
 function table_(rows) {
   return '<table style="width:100%;border-collapse:collapse;font-size:14px">' + rows.map(function (r) {
@@ -485,7 +506,9 @@ function fmtDateBs_(d) { return d ? BS_DAYS[d.getDay()] + ', ' + d.getDate() + '
 function fmtDateDe_(d) { return d ? DE_DAYS[d.getDay()] + ', ' + d.getDate() + '. ' + DE_MONTHS[d.getMonth()] + ' ' + d.getFullYear() : '—'; }
 function euroDe_(n) { return n === '' || n == null ? '—' : String(Math.round(Number(n))).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' €'; }
 function isGerman_(lang) { return String(lang || '').toLowerCase().slice(0, 2) === 'de'; }
-function replyIn_(lang) { return isGerman_(lang) ? ' — odgovori na njemačkom' : ' — odgovori na engleskom'; }
+function isBosnian_(lang) { return String(lang || '').toLowerCase().slice(0, 2) === 'bs'; }
+function tag_(lang) { return isGerman_(lang) ? '[DE] ' : isBosnian_(lang) ? '[BS] ' : ''; }
+function replyIn_(lang) { return ' — odgovori na ' + (isGerman_(lang) ? 'njemačkom' : isBosnian_(lang) ? 'bosanskom' : 'engleskom'); }
 /** Fixed website answer in Bosnian; anything unknown stays as the customer sent it. */
 function bsText_(v) { v = String(v == null ? '' : v).trim(); return Object.prototype.hasOwnProperty.call(BS, v) ? BS[v] : v; }
 function bsCountryText_(v) {
@@ -497,7 +520,7 @@ function bsCountryText_(v) {
 /** The same two, cleaned for the spreadsheet. */
 function bs_(v) { return safe_(bsText_(v)); }
 function bsCountry_(v) { return safe_(bsCountryText_(v)); }
-function bsLang_(lang) { return isGerman_(lang) ? 'Njemački' : 'Engleski'; }
+function bsLang_(lang) { return isGerman_(lang) ? 'Njemački' : isBosnian_(lang) ? 'Bosanski' : 'Engleski'; }
 /** Automatic Bosnian translation of a free-text message. The original is always kept next to it. */
 function translateBs_(v) {
   var s = String(v == null ? '' : v).trim().slice(0, 2000);

@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Enduro Films &amp; Photos from Bosnia | Enduro Escape Bosnia</title>
+  <title>Enduro Bosnia: Films &amp; Photos | Enduro Escape</title>
   <meta name="description" content="Enduro films, the crash corner and 50+ photos from our rides in the mountains of central Bosnia.">
   <meta name="theme-color" content="#0a0a0b">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://ahmedmufta98.github.io/EnduroEscape/gallery.html">
   <link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/gallery.html">
   <link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/gallery.html">
@@ -15,7 +16,7 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="de_DE">
   <meta property="og:url" content="https://ahmedmufta98.github.io/EnduroEscape/gallery.html">
-  <meta property="og:title" content="Enduro Films &amp; Photos from Bosnia | Enduro Escape Bosnia">
+  <meta property="og:title" content="Enduro Bosnia: Films &amp; Photos | Enduro Escape">
   <meta property="og:description" content="Enduro films, the crash corner and 50+ photos from our rides in the mountains of central Bosnia.">
   <meta property="og:image" content="https://ahmedmufta98.github.io/EnduroEscape/assets/img/brand/og-image.jpg">
   <meta property="og:image:type" content="image/jpeg">
@@ -29,12 +30,38 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/posters/gallery-hero.webp" media="(min-width: 701px)">
-  <link rel="preload" as="image" href="assets/img/posters/gallery-hero-mobile.webp" media="(max-width: 700px)">
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero/clouds-phone.webp" media="(max-width: 479px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/clouds.webp" media="(min-width: 480px), (orientation: landscape)" imagesrcset="assets/img/hero/clouds-1600.webp 1600w, assets/img/hero/clouds.webp 2560w" imagesizes="(max-width: 699px) 100vw, 200vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>try{if(sessionStorage.getItem('ee_seen'))document.documentElement.classList.add('no-preloader');var b=sessionStorage.getItem('ee_bike');if(b==='rental')document.documentElement.setAttribute('data-bike','rental');}catch(e){}</script>
   <noscript><style>.preloader{display:none}</style></noscript>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "@id": "https://ahmedmufta98.github.io/EnduroEscape/gallery.html#breadcrumb",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://ahmedmufta98.github.io/EnduroEscape/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Gallery",
+            "item": "https://ahmedmufta98.github.io/EnduroEscape/gallery.html"
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 <script src="assets/js/icons.js"></script>
@@ -43,7 +70,7 @@
 <!-- Preloader -->
 <div class="preloader" aria-hidden="true">
   <div class="preloader__inner">
-    <div class="preloader__logo"><img src="assets/img/brand/logo-800.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 78vw, 460px" width="800" height="411" alt=""></div>
+    <div class="preloader__logo"><img src="assets/img/brand/logo-800.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-560.webp 560w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 76vw, 460px" width="800" height="411" alt=""></div>
     <div class="preloader__count"><span data-count>0</span><small>%</small></div>
     <div class="preloader__bar"><span></span></div>
     <div class="preloader__tag">Warming up the engines</div>
@@ -56,7 +83,7 @@
 <header class="header" id="header">
   <div class="container header__inner">
     <a href="index.html" class="logo" aria-label="Enduro Escape Bosnia — home">
-      <img class="logo__img" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 121px, 160px" width="400" height="205" alt="Enduro Escape Bosnia">
+      <img class="logo__img" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-560.webp 560w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 121px, 160px" width="400" height="205" alt="Enduro Escape Bosnia">
     </a>
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
@@ -74,6 +101,7 @@
       <nav class="lang" aria-label="Language">
         <a class="lang__opt" href="gallery.html" hreflang="en" lang="en" aria-current="page">EN</a>
         <a class="lang__opt" href="de/gallery.html" hreflang="de" lang="de" data-lang-switch>DE</a>
+        <a class="lang__opt" href="bs/index.html" hreflang="bs" lang="bs" data-lang-switch>BS</a>
       </nav>
       <a class="icon-btn" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
       <a class="btn btn--sm header__cta magnetic" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a>
@@ -97,6 +125,7 @@
     <nav class="lang lang--lg" aria-label="Language">
       <a class="lang__opt" href="gallery.html" hreflang="en" lang="en" aria-current="page">English</a>
       <a class="lang__opt" href="de/gallery.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a>
+      <a class="lang__opt" href="bs/index.html" hreflang="bs" lang="bs" data-lang-switch>Bosanski</a>
     </nav>
     <a class="btn" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a>
     <a data-tel href="tel:+38761243230">+387 61 243 230</a>
@@ -108,20 +137,24 @@
 <main id="main">
 
   <!-- ============ PAGE HERO ============ -->
-  <section class="hero hero--page" id="top">
+  <section class="hero hero--page hero--scene" id="top">
     <div class="hero__media" data-hero-media>
-      <picture>
-        <source media="(max-width: 700px)" srcset="assets/img/posters/gallery-hero-mobile.webp">
-        <img src="assets/img/posters/gallery-hero.webp" width="1600" height="900" alt="Rider on a mountain road high above the valley" fetchpriority="high">
-      </picture>
-      <video data-video-bg muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/gallery-hero.mp4" data-src-mobile="assets/video/gallery-hero-mobile.mp4"></video>
+      <!-- Live scene: assets/js/scene.js animates these layers (+ the -depth.webp file). Without WebGL they stay as a still photo. -->
+      <div class="scene" data-scene="clouds">
+        <div class="scene__plate" data-scene-plate>
+          <picture>
+            <source media="(max-width: 479px) and (orientation: portrait)" srcset="assets/img/hero/clouds-phone.webp" width="1600" height="900">
+            <img data-scene-bg src="assets/img/hero/clouds.webp" srcset="assets/img/hero/clouds-1600.webp 1600w, assets/img/hero/clouds.webp 2560w" sizes="(max-width: 699px) 100vw, 200vw" width="2560" height="1440" alt="Low winter sun over a sea of clouds, seen from an enduro bike on a mountain ridge" fetchpriority="high">
+          </picture>
+        </div>
+      </div>
     </div>
     <div class="hero__shade"></div>
 
     <div class="container hero__inner">
       <nav class="crumbs" aria-label="Breadcrumb" data-hero-eyebrow><a href="index.html">Home</a><span>/</span><span>Gallery</span></nav>
-      <p class="eyebrow hero__eyebrow" data-hero-eyebrow>Gallery · films &amp; photos</p>
       <h1 class="hero__title" data-hero-title>
+        <span class="eyebrow hero__eyebrow" data-hero-eyebrow>Enduro in Bosnia · films &amp; photos</span>
         <span class="line"><span>Mud. Mountains.</span></span>
         <span class="line line--accent"><span>Memories.</span></span>
       </h1>
@@ -149,22 +182,22 @@
       </header>
       <div class="films" data-reveal-group>
         <a class="film film--feature" href="assets/video/clouds.mp4" data-lb="films" data-video data-poster="assets/img/posters/clouds.webp">
-          <img src="assets/img/posters/clouds.webp" width="1280" height="720" loading="lazy" alt="Above the clouds – winter ride over a sea of fog">
+          <img src="assets/img/posters/clouds.webp" srcset="assets/img/posters/clouds-1000.webp 1000w, assets/img/posters/clouds.webp 1280w" sizes="(max-width: 699px) 77vw, 1280px" width="1280" height="720" loading="lazy" alt="Above the clouds – winter ride over a sea of fog">
           <video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/clouds-preview.mp4"></video>
           <span class="film__info"><span class="film__btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><span class="film__title">Above the clouds</span><span class="film__meta">Sound on · 0:24</span></span></span>
         </a>
         <a class="film" href="assets/video/autumn.mp4" data-lb="films" data-video data-poster="assets/img/posters/autumn.webp">
-          <img src="assets/img/posters/autumn.webp" width="1280" height="720" loading="lazy" alt="Autumn trails – gravel tracks through golden colours">
+          <img src="assets/img/posters/autumn.webp" srcset="assets/img/posters/autumn-480.webp 480w, assets/img/posters/autumn.webp 1280w" sizes="(max-width: 699px) 37vw, 1280px" width="1280" height="720" loading="lazy" alt="Autumn trails – gravel tracks through golden colours">
           <video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/autumn-preview.mp4"></video>
           <span class="film__info"><span class="film__btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><span class="film__title">Autumn trails</span><span class="film__meta">Sound on · 0:24</span></span></span>
         </a>
         <a class="film" href="assets/video/forest.mp4" data-lb="films" data-video data-poster="assets/img/posters/forest.webp">
-          <img src="assets/img/posters/forest.webp" width="1280" height="720" loading="lazy" alt="Into the forest – a steep climb through the trees">
+          <img src="assets/img/posters/forest.webp" srcset="assets/img/posters/forest-480.webp 480w, assets/img/posters/forest.webp 1280w" sizes="(max-width: 699px) 37vw, 1280px" width="1280" height="720" loading="lazy" alt="Into the forest – a steep climb through the trees">
           <video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/forest-preview.mp4"></video>
           <span class="film__info"><span class="film__btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><span class="film__title">Into the forest</span><span class="film__meta">Sound on · 0:24</span></span></span>
         </a>
         <a class="film" href="assets/video/valley.mp4" data-lb="films" data-video data-poster="assets/img/posters/valley.webp">
-          <img src="assets/img/posters/valley.webp" width="1280" height="720" loading="lazy" alt="Valley views – open meadows high above the town">
+          <img src="assets/img/posters/valley.webp" srcset="assets/img/posters/valley-480.webp 480w, assets/img/posters/valley.webp 1280w" sizes="(max-width: 699px) 37vw, 1280px" width="1280" height="720" loading="lazy" alt="Valley views – open meadows high above the town">
           <video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/valley-preview.mp4"></video>
           <span class="film__info"><span class="film__btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><span class="film__title">Valley views</span><span class="film__meta">Sound on · 0:24</span></span></span>
         </a>
@@ -190,7 +223,7 @@
       </header>
       <div class="crash__clips" data-reveal-group>
         <a class="film film--land" href="assets/video/crash-hill.mp4" data-lb="crashes" data-video data-poster="assets/img/posters/crash-hill.webp">
-          <img src="assets/img/posters/crash-hill.webp" width="1280" height="720" loading="lazy" alt="Uphill battle – the slope wins this round">
+          <img src="assets/img/posters/crash-hill.webp" srcset="assets/img/posters/crash-hill-720.webp 720w, assets/img/posters/crash-hill.webp 1280w" sizes="(max-width: 699px) 55vw, 1280px" width="1280" height="720" loading="lazy" alt="Uphill battle – the slope wins this round">
           <video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/crash-hill-preview.mp4"></video>
           <span class="film__info"><span class="film__btn"><svg aria-hidden="true"><use href="#i-play"/></svg></span><span><span class="film__title">Uphill battle</span><span class="film__meta">Sound on · 0:18</span></span></span>
         </a>
@@ -267,11 +300,11 @@
         <a class="pg__item pg__item--tall" href="assets/img/gallery/pine-forest-climb.webp" data-lb="photos" data-cat="riding"><img src="assets/img/gallery/thumb/pine-forest-climb.webp" width="540" height="720" loading="lazy" decoding="async" alt="Riders climbing through a pine forest"></a>
         <a class="pg__item" href="assets/img/gallery/roast-tray.webp" data-lb="photos" data-cat="breaks"><img src="assets/img/gallery/thumb/roast-tray.webp" width="720" height="540" loading="lazy" decoding="async" alt="Tray of roast meat and potatoes"></a>
         <a class="pg__item pg__item--tall" href="assets/img/gallery/ridge-trail-summit.webp" data-lb="photos" data-cat="trails"><img src="assets/img/gallery/thumb/ridge-trail-summit.webp" width="540" height="720" loading="lazy" decoding="async" alt="Rocky path leading up a mountain ridge"></a>
-        <a class="pg__item pg__item--tall" href="assets/img/gallery-fog-ride.webp" data-lb="photos" data-cat="riding"><img src="assets/img/gallery/thumb/gallery-fog-ride.webp" width="540" height="720" loading="lazy" decoding="async" alt="Rider giving a thumbs-up next to his enduro bike on a foggy mountain plateau"></a>
+        <a class="pg__item pg__item--tall" href="assets/img/gallery-fog-ride.webp" data-lb="photos" data-cat="riding"><img src="assets/img/gallery/thumb/gallery-fog-ride.webp" width="540" height="720" loading="lazy" decoding="async" alt="Hari giving a thumbs-up on his enduro bike on a foggy mountain plateau"></a>
         <a class="pg__item pg__item--tall" href="assets/img/gallery/summit-rider-kit.webp" data-lb="photos" data-cat="crew"><img src="assets/img/gallery/thumb/summit-rider-kit.webp" width="540" height="720" loading="lazy" decoding="async" alt="Rider in full kit on a summit, the valley far below"></a>
         <a class="pg__item" href="assets/img/gallery/valley-view.webp" data-lb="photos" data-cat="trails"><img src="assets/img/gallery/thumb/valley-view.webp" width="720" height="540" loading="lazy" decoding="async" alt="Wide view over the valley on a clear day"></a>
-        <a class="pg__item" href="assets/img/gallery/sunny-pine-slope.webp" data-lb="photos" data-cat="riding"><img src="assets/img/gallery/thumb/sunny-pine-slope.webp" width="720" height="540" loading="lazy" decoding="async" alt="Rider with his bike on a sunny slope among pines"></a>
-        <a class="pg__item" href="assets/img/gallery/forest-road-lineup.webp" data-lb="photos" data-cat="crew"><img src="assets/img/gallery/thumb/forest-road-lineup.webp" width="720" height="468" loading="lazy" decoding="async" alt="Riders lined up on a mountain road at the forest edge"></a>
+        <a class="pg__item" href="assets/img/gallery/sunny-pine-slope.webp" data-lb="photos" data-cat="riding"><img src="assets/img/gallery/thumb/sunny-pine-slope.webp" width="720" height="540" loading="lazy" decoding="async" alt="Hari with two enduro bikes on a sunny slope among pines"></a>
+        <a class="pg__item" href="assets/img/gallery/hari-zaim-plateau.webp" data-lb="photos" data-cat="crew"><img src="assets/img/gallery/thumb/hari-zaim-plateau.webp" width="720" height="468" loading="lazy" decoding="async" alt="Hari and Zaim arm in arm on a mountain plateau, with the crew and the bikes behind them"></a>
         <a class="pg__item" href="assets/img/gallery/hillside-trail.webp" data-lb="photos" data-cat="trails"><img src="assets/img/gallery/thumb/hillside-trail.webp" width="720" height="540" loading="lazy" decoding="async" alt="Trail along a hillside with forested mountains behind"></a>
         <a class="pg__item pg__item--tall" href="assets/img/gallery/hilltop-rider.webp" data-lb="photos" data-cat="riding"><img src="assets/img/gallery/thumb/hilltop-rider.webp" width="541" height="720" loading="lazy" decoding="async" alt="Rider on a hilltop, mountains all the way to the horizon"></a>
         <a class="pg__item pg__item--tall" href="assets/img/gallery/forest-group-selfie.webp" data-lb="photos" data-cat="crew"><img src="assets/img/gallery/thumb/forest-group-selfie.webp" width="540" height="720" loading="lazy" decoding="async" alt="Group selfie during a break in the forest"></a>
@@ -297,7 +330,7 @@
 
   <!-- ============ NEXT PAGE ============ -->
   <a class="next" href="index.html#packages">
-    <span class="next__media"><img src="assets/img/schedule-lineup.webp" width="1400" height="911" loading="lazy" alt=""></span>
+    <span class="next__media"><img src="assets/img/schedule-crew.webp" srcset="assets/img/schedule-crew-840.webp 840w, assets/img/schedule-crew.webp 1600w" sizes="(max-width: 699px) 65vw, 1600px" width="1600" height="1100" loading="lazy" alt=""></span>
     <span class="container next__inner">
       <span class="eyebrow next__label">Next up · 05</span>
       <span class="next__title">Packages<svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
@@ -313,7 +346,7 @@
     <div class="footer__grid">
       <div>
         <a href="#top" class="logo" aria-label="Enduro Escape Bosnia — back to top">
-          <img class="logo__img logo__img--lg" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 240px, 300px" width="400" height="205" alt="Enduro Escape Bosnia" loading="lazy" decoding="async">
+          <img class="logo__img logo__img--lg" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-560.webp 560w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 240px, 300px" width="400" height="205" alt="Enduro Escape Bosnia" loading="lazy" decoding="async">
         </a>
         <p class="footer__about">Complete enduro holidays in Bugojno, Bosnia and Herzegovina. Two local riders, one crew — and trails you won't forget.</p>
         <p class="tagline" style="margin-top:20px;font-size:.95rem">Bring your bike. Leave your worries. <span>Escape to Bosnia.</span></p>
@@ -327,6 +360,7 @@
           <li><a href="riding.html#rental">Motorcycle rental</a></li>
           <li><a href="hotel.html">Accommodation</a></li>
           <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="enduro-bosnia.html">Enduro in Bosnia: guide</a></li>
           <li><a href="index.html#faq">FAQ</a></li>
         </ul>
       </div>
@@ -347,7 +381,7 @@
     </div>
     <div class="footer__bottom">
       <p>© <span data-year>2026</span> Enduro Escape Bosnia. All rights reserved.</p>
-      <nav aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#privacy">Privacy</a><a href="de/gallery.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a></nav>
+      <nav aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#privacy">Privacy</a><a href="de/gallery.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a><a href="bs/index.html" hreflang="bs" lang="bs" data-lang-switch>Bosanski</a></nav>
     </div>
   </div>
   <p class="footer__wordmark" aria-hidden="true">Enduro Escape</p>
@@ -379,5 +413,6 @@
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/scene.js" defer></script>
 </body>
 </html>

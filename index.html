@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Guided Enduro Tours in Bosnia | Enduro Escape Bosnia</title>
+  <title>Enduro Bosnia &amp; Herzegovina: Guided Tours from €490</title>
   <meta name="description" content="Guided enduro holidays in Bugojno, Bosnia and Herzegovina: 3–5 riding days with hotel, breakfast and local guides. Own bike or rental. From €490.">
   <meta name="theme-color" content="#0a0a0b">
+  <meta name="robots" content="max-image-preview:large">
   <link rel="canonical" href="https://ahmedmufta98.github.io/EnduroEscape/">
   <link rel="alternate" hreflang="en" href="https://ahmedmufta98.github.io/EnduroEscape/">
   <link rel="alternate" hreflang="de" href="https://ahmedmufta98.github.io/EnduroEscape/de/">
+  <link rel="alternate" hreflang="bs" href="https://ahmedmufta98.github.io/EnduroEscape/bs/">
   <link rel="alternate" hreflang="x-default" href="https://ahmedmufta98.github.io/EnduroEscape/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Enduro Escape Bosnia">
   <meta property="og:locale" content="en_GB">
   <meta property="og:locale:alternate" content="de_DE">
+  <meta property="og:locale:alternate" content="bs_BA">
   <meta property="og:url" content="https://ahmedmufta98.github.io/EnduroEscape/">
   <meta property="og:title" content="Enduro Escape Bosnia | Discover Bosnia. Ride beyond limits.">
   <meta property="og:description" content="Complete enduro holidays in the heart of Bosnia and Herzegovina — guided by two local riders. Own bike or rental.">
@@ -29,8 +32,9 @@
   <link rel="manifest" href="site.webmanifest">
   <link rel="preload" href="assets/fonts/anton-400-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/barlow-condensed-600-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" href="assets/img/posters/hero.webp" media="(min-width: 701px)">
-  <link rel="preload" as="image" href="assets/img/posters/hero-mobile.webp" media="(max-width: 700px)">
+  <link rel="preload" href="assets/fonts/barlow-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/img/hero/ridge-phone.webp" media="(max-width: 479px) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero/ridge.webp" media="(min-width: 480px), (orientation: landscape)" imagesrcset="assets/img/hero/ridge-1600.webp 1600w, assets/img/hero/ridge.webp 2560w" imagesizes="(max-width: 699px) 100vw, 200vw" fetchpriority="high">
   <link rel="stylesheet" href="assets/fonts/fonts.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <script>try{if(sessionStorage.getItem('ee_seen'))document.documentElement.classList.add('no-preloader');var b=sessionStorage.getItem('ee_bike');if(b==='rental')document.documentElement.setAttribute('data-bike','rental');}catch(e){}</script>
@@ -53,8 +57,14 @@
         "currenciesAccepted": "EUR",
         "address": {
           "@type": "PostalAddress",
+          "postalCode": "70230",
           "addressLocality": "Bugojno",
           "addressCountry": "BA"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": 44.0572,
+          "longitude": 17.4508
         },
         "areaServed": {
           "@type": "Place",
@@ -85,9 +95,13 @@
         "@id": "https://ahmedmufta98.github.io/EnduroEscape/#website",
         "url": "https://ahmedmufta98.github.io/EnduroEscape/",
         "name": "Enduro Escape Bosnia",
+        "alternateName": [
+          "Enduro Escape"
+        ],
         "inLanguage": [
           "en",
-          "de"
+          "de",
+          "bs"
         ],
         "publisher": {
           "@id": "https://ahmedmufta98.github.io/EnduroEscape/#business"
@@ -179,7 +193,7 @@
 <!-- Preloader -->
 <div class="preloader" aria-hidden="true">
   <div class="preloader__inner">
-    <div class="preloader__logo"><img src="assets/img/brand/logo-800.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 78vw, 460px" width="800" height="411" alt=""></div>
+    <div class="preloader__logo"><img src="assets/img/brand/logo-800.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-560.webp 560w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 76vw, 460px" width="800" height="411" alt=""></div>
     <div class="preloader__count"><span data-count>0</span><small>%</small></div>
     <div class="preloader__bar"><span></span></div>
     <div class="preloader__tag">Warming up the engines</div>
@@ -192,7 +206,7 @@
 <header class="header" id="header">
   <div class="container header__inner">
     <a href="#top" class="logo" aria-label="Enduro Escape Bosnia — home">
-      <img class="logo__img" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 121px, 160px" width="400" height="205" alt="Enduro Escape Bosnia">
+      <img class="logo__img" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-560.webp 560w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 121px, 160px" width="400" height="205" alt="Enduro Escape Bosnia">
     </a>
     <nav class="nav" aria-label="Main">
       <ul class="nav__list">
@@ -210,6 +224,7 @@
       <nav class="lang" aria-label="Language">
         <a class="lang__opt" href="index.html" hreflang="en" lang="en" aria-current="page">EN</a>
         <a class="lang__opt" href="de/index.html" hreflang="de" lang="de" data-lang-switch>DE</a>
+        <a class="lang__opt" href="bs/index.html" hreflang="bs" lang="bs" data-lang-switch>BS</a>
       </nav>
       <a class="icon-btn" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-whatsapp"/></svg></a>
       <a class="btn btn--sm header__cta magnetic" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a>
@@ -233,6 +248,7 @@
     <nav class="lang lang--lg" aria-label="Language">
       <a class="lang__opt" href="index.html" hreflang="en" lang="en" aria-current="page">English</a>
       <a class="lang__opt" href="de/index.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a>
+      <a class="lang__opt" href="bs/index.html" hreflang="bs" lang="bs" data-lang-switch>Bosanski</a>
     </nav>
     <a class="btn" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a>
     <a data-tel href="tel:+38761243230">+387 61 243 230</a>
@@ -244,13 +260,18 @@
 <main id="main">
 
   <!-- ============ HERO ============ -->
-  <section class="hero" id="top">
+  <section class="hero hero--scene" id="top">
     <div class="hero__media" data-hero-media>
-      <picture>
-        <source media="(max-width: 700px)" srcset="assets/img/posters/hero-mobile.webp">
-        <img src="assets/img/posters/hero.webp" width="1600" height="900" alt="Frost-covered mountains above a sea of clouds in central Bosnia" fetchpriority="high">
-      </picture>
-      <video data-video-bg muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/hero.mp4" data-src-mobile="assets/video/hero-mobile.mp4"></video>
+      <!-- Live scene: assets/js/scene.js animates these two layers (+ the -depth.webp files). Without WebGL they stay as a still photo. -->
+      <div class="scene" data-scene="ridge">
+        <div class="scene__plate" data-scene-plate>
+          <picture>
+            <source media="(max-width: 479px) and (orientation: portrait)" srcset="assets/img/hero/ridge-phone.webp" width="1600" height="900">
+            <img data-scene-bg src="assets/img/hero/ridge.webp" srcset="assets/img/hero/ridge-1600.webp 1600w, assets/img/hero/ridge.webp 2560w" sizes="(max-width: 699px) 100vw, 200vw" width="2560" height="1440" alt="Zaim on his enduro bike on a mountain ridge, with the river valley and layers of Bosnian mountains behind him" fetchpriority="high">
+          </picture>
+          <img class="scene__rider" data-scene-rider fetchpriority="low" src="assets/img/hero/rider.webp" srcset="assets/img/hero/rider-360.webp 360w, assets/img/hero/rider.webp 678w" sizes="(max-width: 479px) and (orientation: portrait) 27vw, 678px" width="678" height="1148" alt="">
+        </div>
+      </div>
     </div>
     <div class="hero__shade"></div>
 
@@ -265,12 +286,12 @@
     </div>
 
     <div class="container hero__inner">
-      <p class="eyebrow hero__eyebrow" data-hero-eyebrow>Enduro holidays · Bugojno · Bosnia &amp; Herzegovina</p>
       <h1 class="hero__title" data-hero-title>
+        <span class="eyebrow hero__eyebrow" data-hero-eyebrow>Enduro tours in Bosnia &amp; Herzegovina</span>
         <span class="line"><span>Discover Bosnia.</span></span>
         <span class="line line--accent"><span>Ride beyond limits.</span></span>
       </h1>
-      <p class="hero__lead" data-hero-fade>Guided enduro holidays in the heart of Bosnia and Herzegovina — mountain trails, forest tracks and real Bosnian hospitality. Bring your own bike or ride one of ours.</p>
+      <p class="hero__lead" data-hero-fade>Guided enduro holidays from Bugojno, in the heart of Bosnia and Herzegovina — mountain trails, forest tracks and real Bosnian hospitality. Bring your own bike or ride one of ours.</p>
       <div class="hero__ctas" data-hero-fade>
         <a class="btn magnetic" href="booking.html">Plan your ride <svg><use href="#i-arrow"/></svg></a>
         <a class="btn btn--ghost magnetic" href="#packages">See packages</a>
@@ -312,7 +333,7 @@
         </div>
         <div class="intro__media">
           <div class="intro__img" data-clip-reveal data-parallax>
-            <img src="assets/img/gallery/orange-ktm-group.webp" width="739" height="983" loading="lazy" alt="Rider on an orange KTM enduro bike among pine trees, with the crew behind">
+            <img src="assets/img/welcome-duo.webp" srcset="assets/img/welcome-duo-720.webp 720w, assets/img/welcome-duo.webp 1100w" sizes="(max-width: 699px) 55vw, 1100px" width="1100" height="1622" loading="lazy" alt="Hari and Zaim standing arm in arm in full riding gear on a mountain plateau, their enduro bikes beside them">
           </div>
           <p class="intro__card" data-reveal>Two partners. One enduro team. One unforgettable adventure.</p>
         </div>
@@ -382,7 +403,7 @@
       </header>
       <div class="hub" data-reveal-group>
         <a class="hub__card" href="about.html">
-          <span class="hub__media"><img src="assets/img/team-duo-portrait.webp" width="1000" height="1250" loading="lazy" alt=""></span>
+          <span class="hub__media"><img src="assets/img/hub-duo.webp" srcset="assets/img/hub-duo-480.webp 480w, assets/img/hub-duo.webp 1000w" sizes="(max-width: 699px) 37vw, 1000px" width="1000" height="1095" loading="lazy" alt="" style="object-position:16% 50%"></span>
           <span class="hub__num">01</span>
           <span class="hub__body">
             <span class="hub__tag">About us</span>
@@ -392,7 +413,7 @@
           </span>
         </a>
         <a class="hub__card" href="riding.html">
-          <span class="hub__media"><img src="assets/img/posters/autumn.webp" width="1280" height="720" loading="lazy" alt=""><video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/autumn-preview.mp4"></video></span>
+          <span class="hub__media"><img src="assets/img/posters/card-riding.webp" width="684" height="1080" loading="lazy" alt=""><video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/card-riding.mp4"></video></span>
           <span class="hub__num">02</span>
           <span class="hub__body">
             <span class="hub__tag">Riding</span>
@@ -412,7 +433,7 @@
           </span>
         </a>
         <a class="hub__card" href="gallery.html">
-          <span class="hub__media"><img src="assets/img/posters/valley.webp" width="1280" height="720" loading="lazy" alt=""><video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/valley-preview.mp4"></video></span>
+          <span class="hub__media"><img src="assets/img/posters/card-films.webp" width="684" height="1080" loading="lazy" alt=""><video data-preview muted loop playsinline preload="none" aria-hidden="true" data-src="assets/video/card-films.mp4"></video></span>
           <span class="hub__num">04</span>
           <span class="hub__body">
             <span class="hub__tag">Gallery</span>
@@ -560,7 +581,7 @@
         </div>
         <div class="faq-help" data-reveal>
           <h3>Still have questions?</h3>
-          <p>Message us directly — we'll get back to you personally.</p>
+          <p>Message us directly — we'll get back to you personally. Season, rules and costs are in our <a class="txt-link" href="enduro-bosnia.html">guide to enduro in Bosnia</a>.</p>
           <a class="btn btn--wa btn--sm" data-wa href="https://wa.me/38761243230" target="_blank" rel="noopener"><svg><use href="#i-whatsapp"/></svg>Chat on WhatsApp</a>
         </div>
       </aside>
@@ -573,7 +594,7 @@
           <div class="faq-item" data-cat="booking"><button class="faq-q" type="button" aria-expanded="false">Can I join if I am travelling alone?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">Absolutely! Everyone is welcome — whether you're travelling alone, with friends or with your own riding crew.</div></div></div>
           <div class="faq-item" data-cat="tour"><button class="faq-q" type="button" aria-expanded="false">Do I need previous enduro experience?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">Not necessarily. We welcome Beginner, Intermediate and Hard Enduro riders and adapt routes, terrain and riding pace to the group's abilities.</div></div></div>
           <div class="faq-item" data-cat="bikes"><button class="faq-q" type="button" aria-expanded="false">What protective equipment do you provide?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">Essential protective equipment is provided to guests renting motorcycles: helmet, enduro boots, gloves, chest protector, and knee and elbow guards. Guests bringing their own motorcycles should bring their own protective equipment.</div></div></div>
-          <div class="faq-item" data-cat="bikes"><button class="faq-q" type="button" aria-expanded="false">What documents do I need if I bring my own motorcycle?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">A valid vehicle registration document, valid vehicle insurance (Green Card) and a valid driving licence for the appropriate motorcycle category.</div></div></div>
+          <div class="faq-item" data-cat="bikes"><button class="faq-q" type="button" aria-expanded="false">What documents do I need if I bring my own motorcycle?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">The vehicle registration document, valid insurance and a driving licence for the right motorcycle category. With plates from the EU, Switzerland, the UK or Norway, the number plate itself counts as proof of insurance. From some other countries you need a printed Green Card: <a class="txt-link" href="enduro-bosnia.html#rules">see the rules</a>.</div></div></div>
           <div class="faq-item" data-cat="bikes"><button class="faq-q" type="button" aria-expanded="false">Is fuel included in the package price?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">For guests renting motorcycles, fuel, engine oil and chain lubricant spray are included in the rental price. Guests bringing their own motorcycles are responsible for these costs.</div></div></div>
           <div class="faq-item" data-cat="bikes"><button class="faq-q" type="button" aria-expanded="false">What happens if my motorcycle breaks down during a ride?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">Our team provides basic mechanical support. Hari is an experienced enduro rider with solid mechanical knowledge who can help with minor repairs and technical issues whenever possible. Basic tools and selected spare parts are on hand; additional spare parts and repair costs are paid by the rider.</div></div></div>
           <div class="faq-item" data-cat="tour"><button class="faq-q" type="button" aria-expanded="false">Are breakfast, secure parking and bike washing included?<span class="faq-q__icon"></span></button><div class="faq-a"><div class="faq-a__inner">Yes. Daily breakfast at the hotel, secure parking for motorcycles, vans and trailers, motorcycle washing after each riding day and washing and drying of your riding gear are all included.</div></div></div>
@@ -590,7 +611,7 @@
 
   <!-- ============ CONTACT ============ -->
   <section class="section contact" id="contact">
-    <div class="contact__bg" data-parallax><img src="assets/img/dark-forest-bike.webp" width="1800" height="1198" loading="lazy" alt=""></div>
+    <div class="contact__bg" data-parallax><picture><source media="(max-width: 699px)" srcset="assets/img/dark-forest-bike-phone.webp" width="480" height="1198"><img src="assets/img/dark-forest-bike.webp" width="1800" height="1198" loading="lazy" alt=""></picture></div>
     <div class="container contact__grid">
       <div>
         <p class="eyebrow" data-reveal>Contact &amp; booking</p>
@@ -672,7 +693,7 @@
     <div class="footer__grid">
       <div>
         <a href="#top" class="logo" aria-label="Enduro Escape Bosnia — back to top">
-          <img class="logo__img logo__img--lg" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 240px, 300px" width="400" height="205" alt="Enduro Escape Bosnia" loading="lazy" decoding="async">
+          <img class="logo__img logo__img--lg" src="assets/img/brand/logo-400.webp" srcset="assets/img/brand/logo-400.webp 400w, assets/img/brand/logo-560.webp 560w, assets/img/brand/logo-800.webp 800w" sizes="(max-width: 699px) 240px, 300px" width="400" height="205" alt="Enduro Escape Bosnia" loading="lazy" decoding="async">
         </a>
         <p class="footer__about">Complete enduro holidays in Bugojno, Bosnia and Herzegovina. Two local riders, one crew — and trails you won't forget.</p>
         <p class="tagline" style="margin-top:20px;font-size:.95rem">Bring your bike. Leave your worries. <span>Escape to Bosnia.</span></p>
@@ -686,6 +707,7 @@
           <li><a href="riding.html#rental">Motorcycle rental</a></li>
           <li><a href="hotel.html">Accommodation</a></li>
           <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="enduro-bosnia.html">Enduro in Bosnia: guide</a></li>
           <li><a href="#faq">FAQ</a></li>
         </ul>
       </div>
@@ -706,7 +728,7 @@
     </div>
     <div class="footer__bottom">
       <p>© <span data-year>2026</span> Enduro Escape Bosnia. All rights reserved.</p>
-      <nav aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#privacy">Privacy</a><a href="de/index.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a></nav>
+      <nav aria-label="Legal"><a href="terms.html">Terms &amp; Conditions</a><a href="terms.html#privacy">Privacy</a><a href="de/index.html" hreflang="de" lang="de" data-lang-switch>Deutsch</a><a href="bs/index.html" hreflang="bs" lang="bs" data-lang-switch>Bosanski</a></nav>
     </div>
   </div>
   <p class="footer__wordmark" aria-hidden="true">Enduro Escape</p>
@@ -738,5 +760,6 @@
 <script src="assets/js/config.js" defer></script>
 <script src="assets/js/i18n.js" defer></script>
 <script src="assets/js/main.js" defer></script>
+<script src="assets/js/scene.js" defer></script>
 </body>
 </html>
