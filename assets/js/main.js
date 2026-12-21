@@ -205,7 +205,7 @@
   })();
 
   /* ------------------------------------------------------------------
-     Language switch (EN /  · DE /de/  · BS /bs/, one page)
+     Language switch (EN /  · DE /de/  · BS /bs/)
      ------------------------------------------------------------------ */
   function currentSectionId() {
     var mid = window.innerHeight * 0.4, id = '';
@@ -224,6 +224,23 @@
       a.setAttribute('href', base + keep + (id ? '#' + id : ''));
     });
   });
+  (function langMenu() {                                                  // phones: a tap on the current language opens the other two
+    var box = $('.header .lang'), cur = box && $('[aria-current]', box);
+    if (!cur) return;
+    var small = window.matchMedia('(max-width: 699px)');
+    function set(open) {
+      box.classList.toggle('is-open', open);
+      if (small.matches) cur.setAttribute('aria-expanded', String(open)); else cur.removeAttribute('aria-expanded');
+    }
+    function isOpen() { return box.classList.contains('is-open'); }
+    cur.addEventListener('click', function (e) { if (small.matches) { e.preventDefault(); set(!isOpen()); } });
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && !box.contains(e.target)) set(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { set(false); cur.focus(); } });
+    box.addEventListener('focusout', function (e) { if (isOpen() && e.relatedTarget && !box.contains(e.relatedTarget)) set(false); });
+    window.addEventListener('scroll', function () { if (isOpen()) set(false); }, { passive: true });
+    if (small.addEventListener) small.addEventListener('change', function () { set(false); });
+    set(false);
+  })();
   (function langHint() {
     var stored = null;
     var shown = null;
@@ -290,10 +307,6 @@
       var price = +$('[data-price]', el.closest('[data-pkg]')).getAttribute('data-' + mode);
       el.textContent = I.money(Math.round(price / +el.getAttribute('data-days')));
     });
-    $$('[data-km]').forEach(function (el) {                               // Bosnian page: the same price in marks (fixed rate)
-      var eur = +$('[data-price]', el.closest('[data-pkg]')).getAttribute('data-' + mode);
-      el.textContent = '≈ ' + I.num(Math.round(eur * 1.95583)) + ' KM';
-    });
     $$('[data-book-link]').forEach(function (a) {
       var pkg = a.closest('[data-pkg]').getAttribute('data-pkg');
       a.setAttribute('href', 'booking.html?package=' + pkg + '&bike=' + mode);
@@ -307,15 +320,6 @@
   }
   $$('[data-bike-switch] [data-bike]').forEach(function (b) {
     b.addEventListener('click', function () { setBike(b.getAttribute('data-bike'), true); });
-  });
-
-  /* Bosnian page: "ask for this tour" fills in the enquiry form below */
-  $$('[data-pick]').forEach(function (a) {
-    a.addEventListener('click', function () {
-      var pkg = $('#q-pkg'), bike = $('#q-bike');
-      if (pkg) pkg.value = a.getAttribute('data-pick');
-      if (bike) bike.value = root.getAttribute('data-bike') === 'rental' ? 'Rental motorcycle' : 'Own motorcycle';
-    });
   });
 
   /* ------------------------------------------------------------------
@@ -665,6 +669,7 @@
     if (!list) return;
     var items = $$('.faq-item', list);
     var cat = 'all', term = '', timer;
+    function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd'); }   // "cizme" also finds "čizme"
     function toggle(item) {
       var a = $('.faq-a', item);
       var open = !item.classList.contains('is-open');
@@ -678,7 +683,7 @@
     function filter() {
       var n = 0;
       items.forEach(function (item) {
-        var show = (cat === 'all' || item.getAttribute('data-cat') === cat) && (!term || item.textContent.toLowerCase().indexOf(term) > -1);
+        var show = (cat === 'all' || item.getAttribute('data-cat') === cat) && (!term || plain(item.textContent).indexOf(term) > -1);
         item.hidden = !show;
         if (show) n++;
       });
@@ -689,7 +694,7 @@
     var search = $('[data-faq-search]');
     if (search) search.addEventListener('input', function () {
       clearTimeout(timer);
-      timer = setTimeout(function () { term = search.value.trim().toLowerCase(); filter(); }, 180);
+      timer = setTimeout(function () { term = plain(search.value.trim()); filter(); }, 180);
     });
     $$('.faq-cat').forEach(function (b) {
       b.addEventListener('click', function () {
@@ -792,7 +797,7 @@
     // Split headings: words rise from a mask
     $$('[data-split]').forEach(function (el) {
       var words = splitWords(el, true).map(function (w) { return w.firstChild; });
-      gsap.from(words, { yPercent: 115, rotate: 3, duration: 1.15, ease: 'expo.out', stagger: 0.045, scrollTrigger: { trigger: el, start: 'top 86%' } });
+      gsap.from(words, { yPercent: 135, rotate: 3, duration: 1.15, ease: 'expo.out', stagger: 0.045, scrollTrigger: { trigger: el, start: 'top 86%' } });
     });
 
     // Intro statement: words light up while scrolling

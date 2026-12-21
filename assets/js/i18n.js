@@ -35,7 +35,7 @@
       'f.name': 'Full name', 'e.name': 'Please enter a name.',
       'f.country': 'Country',
       'f.email': 'Email', 'e.email': 'Please enter a valid email.',
-      'f.phone': 'Phone / WhatsApp', 'e.phone': 'Please enter a phone number.',
+      'f.phone': 'Phone / WhatsApp', 'e.phone': 'Please enter a phone number.', 'phone.ph': '+44 …',
       'f.dob': 'Date of birth',
       'f.level': 'Riding level',
       'f.moto': 'Motorcycle',
@@ -104,7 +104,7 @@
       'f.name': 'Vor- und Nachname', 'e.name': 'Bitte gib einen Namen ein.',
       'f.country': 'Land',
       'f.email': 'E-Mail', 'e.email': 'Bitte gib eine gültige E-Mail-Adresse ein.',
-      'f.phone': 'Telefon / WhatsApp', 'e.phone': 'Bitte gib eine Telefonnummer ein.',
+      'f.phone': 'Telefon / WhatsApp', 'e.phone': 'Bitte gib eine Telefonnummer ein.', 'phone.ph': '+49 …',
       'f.dob': 'Geburtsdatum',
       'f.level': 'Fahrkönnen',
       'f.moto': 'Motorrad',
@@ -156,7 +156,6 @@
       }
     },
 
-    /* Bosnian: one page (bs/index.html), so only the strings that page needs; the rest falls back to English */
     bs: {
       'read.more': 'Pročitaj više',
       'read.less': 'Prikaži manje',
@@ -164,19 +163,82 @@
       'enq.demo': 'Demo način: Google Sheet još nije povezan, pa ništa nije poslano. Javi nam se na WhatsApp ili emailom.',
       'enq.ok': 'Hvala! Tvoj upit je stigao, javljamo ti se lično vrlo brzo.',
       'enq.err': 'Nešto je pošlo po zlu pri slanju. Javi nam se na WhatsApp ili emailom.',
-      'lang.hint': 'Enduro Escape možeš čitati i na bosanskom.',
+      'lang.hint': 'Ova stranica postoji i na bosanskom.',
       'lang.hint.btn': 'Čitaj na bosanskom',
       'close': 'Zatvori',
       'map.title': 'Mapa: Hotel ParkINN, Bugojno',
       'perday': '{v} po danu vožnje',
-      'err.fields': 'Popuni označena polja.'
+
+      'pkg.3': '3 dana vožnje', 'pkg.4': '4 dana vožnje', 'pkg.5': '5 dana vožnje',
+      'nd': '{n} noćenja / {d} dana',
+      'nights': '{n} noćenja',
+      'restday': 's danom odmora',
+      'ownbike': 'Svoj motor',
+      'rental': 'Motor u najam',
+      'choose.arrival': 'Izaberi datum dolaska',
+
+      'rider': 'Vozač {n}',
+      'rider.lead': 'Glavni vozač · kontakt osoba',
+      'f.name': 'Ime i prezime', 'e.name': 'Upiši ime.',
+      'f.country': 'Država',
+      'f.email': 'Email', 'e.email': 'Upiši ispravnu email adresu.',
+      'f.phone': 'Telefon / WhatsApp', 'e.phone': 'Upiši broj telefona.', 'phone.ph': '+387 …',
+      'f.dob': 'Datum rođenja',
+      'f.level': 'Nivo vožnje',
+      'f.moto': 'Motor',
+      'own.moto': 'Svoj motor', 'rent.moto': 'Motor u najam',
+      'f.helmet': 'Veličina kacige', 'e.helmet': 'Izaberi veličinu kacige.',
+      'f.boots': 'Broj čizama (EU)', 'e.boots': 'Izaberi broj čizama.',
+      'choose.size': 'Izaberi veličinu',
+      'f.engine': 'Dvotaktni ili četverotaktni',
+      'engine.help': 'Zavisi od dostupnosti, tačan motor potvrđujemo s tobom.',
+      'f.model': 'Tvoj motor (marka i model)', 'model.ph': 'npr. KTM 300 EXC TPI',
+
+      'l.own': '{p} · svoj motor', 'l.rent': '{p} · motor u najam',
+      'l.transfer': 'Prevoz s aerodroma i nazad',
+      'l.single': 'Jednokrevetna soba · {n} noćenja',
+      'l.lunch': 'Ručak · {n} dana vožnje',
+      'l.vignette': 'Šumska vinjeta (svoj motor)',
+
+      's.package': 'Paket', 's.stay': 'Boravak', 's.dates': 'Termin', 's.flex': 'fleksibilno',
+      's.riders': 'Vozači', 's.mixed': '(svoj: {o} · najam: {r})', 's.allrent': '· najam', 's.allown': '· svoj motor',
+      's.total': 'Procijenjeni iznos',
+      'step.of': 'Korak {n} od 5', 'bar.rider1': '1 vozač', 'bar.riders': '{n} vozača',
+      'err.fields': 'Popuni označena polja.',
+
+      'r.edit': 'Izmijeni', 'r.pkgdates': 'Paket i termin', 'r.arrival': 'Dolazak', 'r.departure': 'Odlazak',
+      'r.flex': '(fleksibilno)', 'r.ridersMixed': '{n} (svoj motor: {o}, najam: {r})', 'r.ridersOwn': '{n} · svoj motor',
+      'r.group': 'Nivo grupe', 'r.name': 'Ime', 'r.level': 'Nivo',
+      'r.rentVal': 'Najam · kaciga {h} · čizme EU {b} · motor: {e}', 'r.ownVal': 'Svoj',
+      'r.lead': ' · glavni vozač', 'r.extras': 'Dodaci', 'r.transfer': 'Prevoz s aerodroma', 'r.persons': 'broj osoba: {n}',
+      'no': 'Ne', 'none': 'Ne', 'r.singles': 'Jednokrevetne sobe', 'r.lunch': 'Ručak',
+      'r.lunchYes': 'Da, u danima vožnje', 'r.lunchNo': 'Odlučujem na licu mjesta',
+      'r.vignette': 'Šumska vinjeta', 'r.vigUs': 'Sređuje Enduro Escape', 'r.vigSelf': 'Nabavljam je samostalno',
+      'r.vigIncl': 'U cijeni (motor iz najma)', 'r.activities': 'Aktivnosti', 'r.message': 'Poruka',
+      'r.note': 'Procjena na osnovu gornjih podataka. Konačnu cijenu potvrđujemo pismeno.',
+      'sending': 'Šaljem… ', 'send': 'Pošalji zahtjev ',
+      'send.err': 'Nažalost, zahtjev nije poslan. Provjeri internet vezu ili {link}.',
+      'send.errLink': 'ga pošalji preko WhatsAppa',
+
+      'wa.hi': 'Zdravo Enduro Escape! Zahtjev za rezervaciju {v}', 'wa.package': 'Paket: {v}', 'wa.arrival': 'Dolazak: {v}',
+      'wa.riders': 'Broj vozača: {n} (svoj motor: {o}, najam: {r}) · nivo: {l}', 'wa.lead': 'Glavni vozač: {v}',
+      'wa.transfer': 'Prevoz s aerodroma: {v}', 'wa.single': 'Jednokrevetne sobe: {v}', 'wa.total': 'Procijenjeni iznos: {v}',
+
+      _values: {
+        'Beginner': 'Početni', 'Intermediate': 'Srednji', 'Hard Enduro': 'Hard enduro', 'Mixed': 'Mješovita grupa',
+        'No preference': 'Svejedno', '2-stroke': 'Dvotaktni', '4-stroke': 'Četverotaktni',
+        'Hotel relaxation': 'Odmor u hotelu', 'Lake visits': 'Obilazak jezera', 'Quad riding': 'Vožnja quada',
+        'Rafting': 'Rafting', 'Shooting activities': 'Streljaštvo', 'Swimming': 'Kupanje',
+        'Other / not sure yet': 'Drugi / još ne znam'
+      }
     }
   };
 
   var lang = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase();
   if (!D[lang]) lang = 'en';
   var dict = D[lang];
-  var locale = { de: 'de-DE', bs: 'bs-BA' }[lang] || 'en-GB';
+  var BS_DAYS = ['ned', 'pon', 'uto', 'sri', 'čet', 'pet', 'sub'];
+  var BS_MONTHS = ['jan', 'feb', 'mar', 'apr', 'maj', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dec'];
 
   function T(key, vars) {
     var s = dict[key] != null ? dict[key] : (D.en[key] != null ? D.en[key] : key);
@@ -184,8 +246,13 @@
     return s;
   }
   function V(value) { return (dict._values && dict._values[value]) || value; }
+  function date(d) {   // Sat, 12 Jun 2027 · Sa., 12. Juni 2027 · sub, 12. jun 2027.
+    // Chrome says it knows Bosnian but writes "2027 M06 12, Sat", so the names come from here
+    if (lang === 'bs') return BS_DAYS[d.getDay()] + ', ' + d.getDate() + '. ' + BS_MONTHS[d.getMonth()] + ' ' + d.getFullYear() + '.';
+    return d.toLocaleDateString(lang === 'de' ? 'de-DE' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+  }
   function num(n) { return Number(n).toLocaleString(lang === 'en' ? 'en-US' : 'de-DE'); }   // 1,050 or 1.050
   function money(n) { return lang === 'en' ? '€' + num(n) : num(n) + ' €'; }   // no line break between amount and €
 
-  window.EE_I18N = { lang: lang, locale: locale, T: T, V: V, num: num, money: money, dict: D };
+  window.EE_I18N = { lang: lang, T: T, V: V, date: date, num: num, money: money, dict: D };
 })();

@@ -11,7 +11,7 @@ Moving to another address: change SITE below, run it once, commit, push.
 import datetime, html, json, os, re, subprocess, sys
 from urllib.parse import urlparse
 
-SITE = 'https://ahmedmufta98.github.io/EnduroEscape/'      # with the slash at the end
+SITE = 'https://enduro-escape.com/'      # with the slash at the end
 # Proof of ownership (Search Console / Bing Webmaster Tools, the "HTML tag" way): only the code between the quotes of content="..."
 VERIFY = {'google-site-verification': '', 'msvalidate.01': ''}
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -26,7 +26,8 @@ OG = {'': ('assets/img/brand/og-image.jpg', {
           'bs': 'Logo Enduro Escape Bosnia preko slike enduro vozača koji prelazi rijeku'}),
       'guide': ('assets/img/brand/og-guide.jpg', {
           'en': 'Mountain trail on the crest of Vranica in central Bosnia, with the Enduro Escape Bosnia logo',
-          'de': 'Bergpfad auf dem Kamm der Vranica in Zentralbosnien, mit dem Logo von Enduro Escape Bosnia'})}
+          'de': 'Bergpfad auf dem Kamm der Vranica in Zentralbosnien, mit dem Logo von Enduro Escape Bosnia',
+          'bs': 'Planinska staza na grebenu Vranice u srednjoj Bosni, s logom Enduro Escape Bosnia'})}
 
 # page -> language -> file name, title (max 60), description (max 160), breadcrumb, optional social title + description
 PAGES = {
@@ -49,42 +50,56 @@ PAGES = {
                desc='Where to ride enduro in Bosnia and Herzegovina, when to come, what it costs and which rules apply. A practical guide from two local riders in Bugojno.'),
     'de': dict(file='enduro-bosnien', title='Enduro in Bosnien: Trails, Saison, Kosten & Regeln', crumb='Enduro in Bosnien',
                desc='Wo du in Bosnien Enduro fahren kannst, wann die beste Zeit ist, welche Regeln gelten und was es kostet. Praktischer Guide von zwei einheimischen Fahrern.'),
+    'bs': dict(file='enduro-bosna', title='Enduro u Bosni: staze, sezona, troškovi i pravila | Vodič', crumb='Enduro u Bosni',
+               desc='Gdje voziti enduro u Bosni i Hercegovini, kad doći, koliko košta i koja pravila važe. Praktičan vodič dva domaća vozača iz Bugojna.'),
   },
   'riding': {
     'en': dict(file='riding', title='Enduro Trails & Bike Rental in Bosnia | Enduro Escape', crumb='Riding',
                desc='Beginner, intermediate or hard enduro: trails around Bugojno and Vranica, a typical riding day, and your own bike or a rented KTM, GASGAS or Beta.'),
     'de': dict(file='riding', title='Enduro-Trails & Motorradverleih in Bosnien | Enduro Escape', crumb='Touren',
                desc='Anfänger, Fortgeschrittene oder Hard Enduro: Trails rund um Bugojno und die Vranica, ein typischer Fahrtag – mit eigenem oder gemietetem Motorrad.'),
+    'bs': dict(file='riding', title='Enduro staze i motori u najam u Bosni | Enduro Escape', crumb='Vožnja',
+               desc='Početni, srednji ili hard enduro: staze oko Bugojna i Vranice, kako izgleda dan na stazi, svoj motor ili KTM, GASGAS i Beta u najam.'),
   },
   'about': {
     'en': dict(file='about', title='Enduro Guides in Bosnia: Hari & Zaim | Enduro Escape', crumb='About us',
                desc='Meet Hari and Zaim, the two local enduro riders behind Enduro Escape Bosnia — your hosts, guides and mechanics in Bugojno, Bosnia and Herzegovina.'),
     'de': dict(file='about', title='Enduro-Guides in Bosnien: Hari & Zaim | Enduro Escape', crumb='Über uns',
                desc='Lerne Hari und Zaim kennen – die zwei einheimischen Enduro-Fahrer hinter Enduro Escape Bosnia: deine Gastgeber, Guides und Mechaniker in Bugojno.'),
+    'bs': dict(file='about', title='Enduro vodiči u Bosni: Hari i Zaim | Enduro Escape', crumb='O nama',
+               desc='Upoznaj Harija i Zaima, dva domaća enduro vozača iz Bugojna: tvoje domaćine, vodiče i mehaničare u ekipi Enduro Escape Bosnia.'),
   },
   'hotel': {
     'en': dict(file='hotel', title='Enduro Hotel in Bugojno: Hotel ParkINN & Getting Here', crumb='Hotel',
                desc='Stay at Hotel ParkINN in Bugojno with daily breakfast, secure parking, bike washing and gear drying. Nearest airports: Sarajevo, Banja Luka and Split.'),
     'de': dict(file='hotel', title='Enduro-Hotel in Bugojno: Hotel ParkINN & Anreise', crumb='Hotel',
                desc='Hotel ParkINN in Bugojno: Frühstück, sichere Stellplätze, Motorradwäsche und Trocknung der Ausrüstung. Flughäfen: Sarajevo, Banja Luka und Split.'),
+    'bs': dict(file='hotel', title='Enduro hotel u Bugojnu: Hotel ParkINN i dolazak', crumb='Hotel',
+               desc='Hotel ParkINN u Bugojnu: doručak svaki dan, siguran parking, pranje motora i sušenje opreme. Najbliži aerodromi: Sarajevo, Banja Luka i Split.'),
   },
   'gallery': {
     'en': dict(file='gallery', title='Enduro Bosnia: Films & Photos | Enduro Escape', crumb='Gallery',
                desc='Enduro films, the crash corner and 50+ photos from our rides in the mountains of central Bosnia.'),
     'de': dict(file='gallery', title='Enduro Bosnien: Filme & Fotos | Enduro Escape', crumb='Galerie',
                desc='Enduro-Filme, die Crash-Ecke und über 50 Fotos von unseren Touren in den Bergen Zentralbosniens.'),
+    'bs': dict(file='gallery', title='Enduro Bosna: filmovi i fotografije | Enduro Escape', crumb='Galerija',
+               desc='Enduro filmovi, kutak za padove i više od 50 fotografija s naših vožnji po planinama srednje Bosne.'),
   },
   'booking': {
     'en': dict(file='booking', title='Book an Enduro Tour in Bosnia: Instant Price | Enduro Escape', crumb='Plan your ride',
                desc='Request your guided enduro holiday in Bugojno, Bosnia: choose 3, 4 or 5 riding days, own bike or rental, and see your price instantly.'),
     'de': dict(file='booking', title='Enduro-Tour in Bosnien buchen: Preis sofort | Enduro Escape', crumb='Tour planen',
                desc='Frage deinen Enduro-Urlaub in Bugojno an: 3, 4 oder 5 Fahrtage, eigenes Motorrad oder Mietmotorrad – mit sofortiger Preisberechnung.'),
+    'bs': dict(file='booking', title='Rezerviši enduro turu u Bosni: cijena odmah | Enduro Escape', crumb='Isplaniraj vožnju',
+               desc='Pošalji zahtjev za vođenu enduro turu u Bugojnu: izaberi 3, 4 ili 5 dana vožnje, svoj motor ili najam, i odmah vidi cijenu.'),
   },
   'terms': {
     'en': dict(file='terms', title='Terms & Conditions and Privacy | Enduro Escape Bosnia', crumb='Terms & Conditions',
                desc='Terms and conditions and privacy notice for guided enduro holidays with Enduro Escape Bosnia in Bugojno, Bosnia and Herzegovina.'),
     'de': dict(file='terms', title='AGB und Datenschutz | Enduro Escape Bosnia', crumb='AGB',
                desc='Allgemeine Geschäftsbedingungen und Datenschutzhinweise für geführte Enduro-Urlaube mit Enduro Escape Bosnia in Bugojno, Bosnien und Herzegowina.'),
+    'bs': dict(file='terms', title='Uslovi putovanja i privatnost | Enduro Escape Bosnia', crumb='Uslovi putovanja',
+               desc='Uslovi putovanja i obavijest o privatnosti za vođene enduro ture s ekipom Enduro Escape Bosnia u Bugojnu, Bosna i Hercegovina.'),
   },
 }
 GUIDE_DATE = '2026-12-21'                                    # first published
@@ -146,7 +161,7 @@ def graph_home(lang):
     }]
     for k in sorted(pk):
         p = pk[k]
-        book = url('bs', 'index') + '#contact' if lang == 'bs' else url(lang, 'booking') + '?package=' + k
+        book = url(lang, 'booking') + '?package=' + k
         g.append({
             '@type': 'TouristTrip', 'name': t['name'] % p['riding'], 'description': t['desc'] % (p['nights'], p['days'], p['riding']),
             'touristType': t['type'], 'provider': {'@id': biz},
@@ -308,5 +323,5 @@ if __name__ == '__main__':
         p404 = open(os.path.join(ROOT, '404.html'), encoding='utf-8').read()
         write('404.html', re.sub(r'<base href="[^"]*">', '<base href="%s">' % urlparse(SITE).path, p404))
         host = urlparse(SITE).netloc
-        if not host.endswith('github.io'): write('CNAME', host + '\n')
+        if not host.endswith('github.io'): write('CNAME', host)      # without a line break, exactly as GitHub writes it
     sys.exit(0 if check() else 1)

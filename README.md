@@ -6,13 +6,17 @@ Statički sajt, bez build koraka: HTML + CSS + JS (GSAP, ScrollTrigger, Lenis).
 ## Struktura
 
 ```
-index.html                             početna: video hero, uvod, „Explore“ (4 vrata), paketi, FAQ, kontakt
+index.html                             početna: živa scena, uvod, „Explore“ (4 vrata), paketi, FAQ, kontakt
 about.html                             O nama: Hari i Zaim + fotke ekipe
 riding.html                            nivoi vožnje, destinacije, dan na stazi, vlastiti motor / rent
 hotel.html                             Hotel ParkINN, hrana, usluge za vozače, dolazak u Bugojno
 gallery.html                           filmovi, Crash corner, 51 fotografija s filterima
 booking.html, terms.html               rezervacija, uslovi
-de/                                    njemačka verzija (ista struktura kao EN)
+enduro-bosnia.html                     vodič: staze, sezona, troškovi, pravila
+de/, bs/                               njemačka i bosanska verzija (iste stranice, ista struktura kao EN)
+404.html                               pogrešna adresa, na sva tri jezika
+CNAME                                  domena stranice (GitHub Pages)
+tools/seo.py                           naslovi, opisi i adrese svih stranica, `sitemap.xml`
 assets/video/                          hero i filmovi (H.264 mp4) — posteri u assets/img/posters/
 assets/img/gallery/                    fotografije galerije (1800 px) + thumb/ (720 px)
 assets/css/style.css                   svi stilovi
@@ -30,19 +34,18 @@ python -m http.server 8765
 
 Zatim otvori http://127.0.0.1:8765
 
-Svaka izmjena na EN stranici mora se ponoviti i u `de/`.
+Svaka izmjena na EN stranici mora se ponoviti i u `de/` i u `bs/`. Poslije toga pokreni `python tools/seo.py`.
 
 ## SEO
 
-- Svaka stranica (EN i DE) ima kratak naslov (do 60 znakova) i opis (do 160), `canonical`, `hreflang`
-  (en, de, x-default) i Open Graph / Twitter oznake s punom adresom slike `assets/img/brand/og-image.jpg`,
-  pa podijeljen link (WhatsApp, Facebook, Viber) pokazuje sliku.
-- `index.html` i `de/index.html` imaju JSON-LD: firmu (telefon, e-mail, Instagram, Facebook) i tri paketa
-  s cijenama za vlastiti i iznajmljeni motor. Cijene su prepisane iz `assets/js/config.js`: kad se tamo
-  promijene, promijeni ih i u JSON-LD.
-- `sitemap.xml` navodi svih 14 stranica s jezičkim parovima; `404.html` je dvojezična i nije za indeksiranje.
-- Puna adresa `https://ahmedmufta98.github.io/EnduroEscape/` je u `<head>` svake stranice, u `sitemap.xml` i
-  `robots.txt`, a putanja `/EnduroEscape/` u `<base>` u `404.html`. Kad sajt pređe na vlastitu domenu,
-  zamijeni je svuda i dodaj fajl `CNAME`.
-- `robots.txt` Google čita samo s korijena domene, pa na GitHub Pages adresi nema efekta; `sitemap.xml`
-  prijavi ručno u Google Search Console.
+Sve ispod upisuje `python tools/seo.py`. Ne mijenja se ručno po stranicama (`--check` samo javlja greške).
+
+- Svaka stranica (EN, DE i BS) ima kratak naslov (do 60 znakova) i opis (do 160), `canonical`, `hreflang`
+  (en, de, bs, x-default) i Open Graph / Twitter oznake s punom adresom slike, pa podijeljen link
+  (WhatsApp, Facebook, Viber) pokazuje sliku.
+- JSON-LD opisuje firmu i tri paketa s cijenama. Cijene čita iz `assets/js/config.js`: kad ih tamo
+  promijeniš, pokreni skriptu ponovo.
+- `sitemap.xml` navodi sve 24 stranice s jezičkim parovima; `404.html` nije za indeksiranje.
+- Adresa stranice je `https://enduro-escape.com/` i stoji na jednom mjestu, `SITE` u `tools/seo.py`. Skripta je
+  upisuje u sve stranice, `sitemap.xml`, `robots.txt`, `404.html` i `CNAME`. Istu adresu ima i
+  `google-apps-script/Code.gs` (link i logo u mailovima).

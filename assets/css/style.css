@@ -103,7 +103,7 @@ ul, ol { padding: 0; list-style: none; }
 .char { display: inline-block; will-change: transform; }
 .w { display: inline-block; }
 .w > .wi { display: inline-block; will-change: transform; }
-[data-split] .w { overflow: hidden; vertical-align: top; padding: .06em 0 .1em; margin: -.06em 0 -.1em; }
+[data-split] .w { overflow: hidden; vertical-align: top; padding: .22em 0 .1em; margin: -.22em 0 -.1em; }   /* .22em: room for the marks of Č, Š, Ž, Ä, Ö, Ü */
 
 /* ---------- 4. Layout ---------- */
 .container { width: 100%; max-width: 1360px; margin-inline: auto; padding-inline: var(--gutter); }
@@ -262,9 +262,18 @@ html.no-preloader .preloader { display: none; }
 .lang--lg { justify-self: start; }
 .lang--lg .lang__opt { height: 44px; padding: 0 20px; font-size: .92rem; letter-spacing: .1em; }
 @media (max-width: 699px) {
-  .header .lang { padding: 0; border: 0; }
-  .header .lang__opt[aria-current] { display: none; }
-  .header .lang__opt { width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, .2); }
+  /* one button with the current language; a tap opens the other two below it (main.js: langMenu) */
+  .header .lang { position: relative; padding: 0; border: 0; }
+  .header .lang__opt { width: 58px; min-width: 0; height: 44px; padding: 0; }
+  .header .lang__opt[aria-current] { grid-auto-flow: column; justify-content: center; gap: 7px; background: none; color: #fff; border: 1px solid rgba(255, 255, 255, .2); }
+  .header .lang__opt[aria-current]::after { content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform .4s var(--ease-out); }
+  .header .lang::before { content: ''; position: absolute; top: 50px; left: 0; width: 58px; height: 100px; background: var(--c-black); border: 1px solid rgba(255, 255, 255, .2); border-radius: 22px; box-shadow: 0 18px 40px rgba(0, 0, 0, .5); transform-origin: 50% 0; }
+  .header .lang__opt:not([aria-current]) { position: absolute; top: 56px; left: 0; color: #fff; }
+  .header .lang__opt:not([aria-current]) ~ .lang__opt:not([aria-current]) { top: 100px; }
+  .header .lang::before, .header .lang__opt:not([aria-current]) { opacity: 0; visibility: hidden; transform: translateY(-12px) scale(.94); transition: opacity .25s, transform .45s var(--ease-out), visibility 0s .25s; }
+  .header .lang.is-open::before, .header .lang.is-open .lang__opt:not([aria-current]) { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .header .lang.is-open .lang__opt[aria-current] { border-color: rgba(255, 255, 255, .55); }
+  .header .lang.is-open .lang__opt[aria-current]::after { transform: translateY(2px) rotate(225deg); }
   .header__actions { gap: 8px; }
 }
 @media (max-width: 374px) { .header .icon-btn { display: none; } }
@@ -418,7 +427,7 @@ html[lang="de"] h1, html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] .mob
 /* ---------- 11. Features ---------- */
 .features { display: grid; gap: 0; border-top: 1px solid var(--c-line); }
 .feature {
-  position: relative; padding: 34px 0 36px; display: grid; grid-template-columns: auto 1fr; gap: 6px 22px;
+  position: relative; padding: 34px 0 36px; display: grid; grid-template-columns: auto 1fr; gap: 6px 22px; align-content: start;
   border-bottom: 1px solid var(--c-line);
 }
 .feature::before { content: ''; position: absolute; left: 0; top: -1px; height: 2px; width: 100%; background: var(--c-red); transform: scaleX(0); transform-origin: left; transition: transform .7s var(--ease-out); }
@@ -1060,7 +1069,7 @@ html[data-bike="rental"] [data-when="own"] { display: none !important; }
 .socials a:hover { background: var(--c-red); border-color: var(--c-red); }
 .socials svg { width: 19px; height: 19px; flex-shrink: 0; }
 .footer__bottom { display: flex; flex-wrap: wrap; gap: 14px 30px; justify-content: space-between; padding-block: 26px; font-size: .88rem; color: var(--c-grey); }
-.footer__bottom nav { display: flex; gap: 22px; }
+.footer__bottom nav { display: flex; flex-wrap: wrap; gap: 10px 22px; }
 .footer__bottom a:hover { color: #fff; }
 .footer__wordmark {
   font: 400 clamp(4rem, 17.4vw, 22rem)/.78 var(--f-display); text-transform: uppercase; white-space: nowrap;
@@ -1522,12 +1531,17 @@ html.is-anim .pg__item.is-in { opacity: 1; transform: none; }
 .txt-link:hover { text-decoration-color: currentColor; }
 .loc-more { margin-top: 22px; color: var(--c-mist); }
 .footer .footer__h, .footer .tagline span { color: var(--c-red-text); }
-:is(:lang(de), :lang(bs)) :is(.h-xl, .h-lg, .bike-pane__title, .level__name) { line-height: 1.07; }   /* room for Ä, Ö, Ü, Č, Š, Ž on the second line of a title */
-:is(:lang(de), :lang(bs)) :is(.intro__statement, .about__quote, .areas__outro p.big) { line-height: 1.16; }
+/* Room for the marks of Ä, Ö, Ü (1.06em high) and Č, Š, Ž (1.11em) on the second line of a title */
+:lang(de) :is(.h-xl, .h-lg, .bike-pane__title, .level__name) { line-height: 1.12; }
+:lang(bs) :is(.h-xl, .h-lg, .bike-pane__title, .level__name) { line-height: 1.16; }
+:lang(de) :is(.intro__statement, .about__quote, .areas__outro p.big) { line-height: 1.16; }
+:lang(bs) :is(.intro__statement, .about__quote, .areas__outro p.big) { line-height: 1.2; }
+:lang(de) :is(.legal__body h2, .mobile-menu__link) { line-height: 1.12; }
+:lang(bs) :is(.legal__body h2, .mobile-menu__link, .faq-help h3, .hero__fact b, .cost tbody th, .choice__title, .bk-panel__title, .form-card__title) { line-height: 1.2; }   /* these break into two lines on narrow phones */
 html[lang="bs"] .pkg__cur { order: 1; margin-left: 4px; }   /* Bosnian page: 490 €, as in German */
 html[lang="bs"] .pkg__per { order: 2; }
-:lang(de) .next__label { margin-bottom: .12em; padding-bottom: 12px; }   /* room for the dots of a capital Ä, Ö or Ü */
-@media (max-width: 699px) { .header .lang__opt:not([aria-current]) ~ .lang__opt:not([aria-current]) { display: none; } } /* phones: one other language here, all of them in the menu */
+:is(:lang(de), :lang(bs)) .next__label { margin-bottom: .12em; padding-bottom: 14px; }   /* the same for the big title under a small line */
+:lang(bs) .next__label { padding-bottom: 20px; }
 
 /* ---------- 41. Guide (enduro-bosnia.html, de/enduro-bosnien.html) ---------- */
 .hero--vranica .hero__shade { background: linear-gradient(180deg, rgba(10,10,11,.55) 0%, rgba(10,10,11,.05) 22%, rgba(10,10,11,.05) 52%, rgba(10,10,11,.74) 88%, var(--c-black) 100%), linear-gradient(90deg, rgba(10,10,11,.7) 0%, rgba(10,10,11,.42) 34%, rgba(10,10,11,.08) 62%, transparent 74%); }

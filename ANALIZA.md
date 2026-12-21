@@ -157,9 +157,9 @@ booking.html   ← booking u 5 koraka + živi kalkulator cijene → Google Sheet
 enduro-bosnia.html ← vodič „Enduro in Bosnia“: gdje se vozi, sezona (grafikon), pravila, troškovi, dolazak, pitanja
 terms.html     ← Terms & Conditions (ispravljeni) + Privacy notice (GDPR)
 de/            ← kompletna NJEMAČKA verzija svih stranica (vodič: `de/enduro-bosnien.html`) — ista struktura, isti assets
-bs/index.html  ← BOSANSKA stranica: cijela ponuda na jednoj stranici, cijene i u KM, upit na bosanskom
+bs/            ← kompletna BOSANSKA verzija svih stranica (vodič: `bs/enduro-bosna.html`) — ista struktura, isti assets
 tools/seo.py   ← naslovi i opisi za Google, jezične veze, strukturirani podaci, sitemap.xml, robots.txt — sve na jednom mjestu
-assets/js/i18n.js            ← tekstovi koje piše JavaScript (EN/DE): booking sažetak, poruke, greške
+assets/js/i18n.js            ← tekstovi koje piše JavaScript (EN/DE/BS): booking sažetak, poruke, greške, datumi
 assets/img/brand/            ← LOGO: logo-400/800/1400.webp (prozirni), mark-256.webp (krug s lancem),
                                favicon / iOS / Android ikone, og-image.jpg (dijeljenje linka), logo-email.jpg
 assets/js/config.js          ← CIJENE, kontakt, Google Sheet URL, društvene mreže (jedno mjesto za sve)
@@ -167,7 +167,7 @@ google-apps-script/Code.gs   ← „baza podataka“ u Google Sheetu (+ email + 
 google-apps-script/SETUP.md  ← uputstvo za povezivanje (10 min)
 ```
 
-Navigacija: **Home · About us · Packages · Riding · Hotel · Gallery · FAQ · Contact** + crveno dugme **Plan your ride** (DE: Start · Über uns · Pakete · Touren · Hotel · Galerie · FAQ · Kontakt).
+Navigacija: **Home · About us · Packages · Riding · Hotel · Gallery · FAQ · Contact** + crveno dugme **Plan your ride** (DE: Start · Über uns · Pakete · Touren · Hotel · Galerie · FAQ · Kontakt; BS: Početna · O nama · Paketi · Vožnja · Hotel · Galerija · Pitanja · Kontakt).
 
 **Podjela na podstranice (dec. 2026, na zahtjev vlasnika):** početna je kratka, a svaka tema ima svoju stranicu.
 Svaka podstranica počinje filmskim hero dijelom (video ili slika) s linkovima „na ovoj stranici“ (skok na sekciju),
@@ -197,7 +197,7 @@ Video se učitava tek kad je blizu ekrana i pauzira se van ekrana; uz „smanjen
 
 Uvijek dostupno: plutajuće **WhatsApp** dugme (desktop), donja traka **Plan your ride + WhatsApp** (mobitel), traka napretka skrolanja, preloader (samo prva posjeta u sesiji).
 
-**Jezici (EN / DE):** prekidač `EN | DE` u headeru (na mobitelu okrugli „DE“/„EN“), u meniju i u footeru. Prebacivanje zadržava sekciju na kojoj si (npr. s „Paketi“ na „Pakete“) i izbor u bookingu; izbor jezika se pamti. Posjetilac čiji je browser na njemačkom dobije diskretnu ponudu „Diese Seite gibt es auch auf Deutsch“. Upiti s njemačke verzije u tabeli imaju `Language = DE`, a gost dobija automatsku potvrdu na njemačkom.
+**Jezici (EN / DE / BS):** sve tri verzije imaju iste stranice, isti sadržaj i isti meni. Prekidač `EN | DE | BS` je u headeru (na mobitelu dugme s trenutnim jezikom, dodir otvara ostala dva), u meniju i u footeru, i uvijek otvara istu stranicu na drugom jeziku. Prebacivanje zadržava sekciju na kojoj si (npr. s „Paketi“ na „Pakete“) i izbor u bookingu; izbor jezika se pamti. Posjetilac čiji je browser na njemačkom dobije diskretnu ponudu „Diese Seite gibt es auch auf Deutsch“ (bosanski, hrvatski i srpski browser: „Ova stranica postoji i na bosanskom“). U tabeli kolona **Jezik** kaže s koje verzije je stigao upit, a gost dobija automatsku potvrdu na svom jeziku.
 
 ### Booking (booking.html) — bolje od svih konkurenata
 
@@ -272,7 +272,8 @@ Plus: ~~logo~~ ✔ ubačen (vidi pitanje 16 — originalni fajl za štampu).
 * ✔ Podstranice urađene (`about`, `riding`, `hotel`, `gallery` — svaka s vlastitim naslovom i opisom)
 * ✔ Naslovi i opisi, Open Graph slike, `sitemap.xml`, `robots.txt`, canonical — mijenja se u `tools/seo.py`, pa se pokrene `python tools/seo.py`
 * ✔ Strukturirani podaci (schema.org): `TravelAgency`, `TouristTrip` s cijenama, `BreadcrumbList`, `Article` za vodič. `FAQPage` namjerno nije dodan (Google ga prikazuje samo za državne i zdravstvene stranice)
-* ✔ Njemačka verzija (`/de/`) i bosanska stranica (`/bs/`), međusobno povezane (`hreflang`)
+* ✔ Njemačka (`/de/`) i bosanska verzija (`/bs/`) svih stranica, međusobno povezane (`hreflang`)
 * ✔ Manje slike za telefone (`srcset`), lakši logo, slova bez skakanja, živa scena u pozadinskoj niti
 * ✔ Vodič „Enduro in Bosnia“ / „Enduro in Bosnien“
-* Još ostaje (vlasnik): vlastita domena, Google Search Console, Google Business Profile (Bugojno) i recenzije gostiju
+* ✔ Vlastita domena `enduro-escape.com` (fajl `CNAME`, adresa stranice je na jednom mjestu: `SITE` u `tools/seo.py`)
+* Još ostaje (vlasnik): Google Search Console, Google Business Profile (Bugojno) i recenzije gostiju

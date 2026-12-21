@@ -58,8 +58,8 @@ ispisuju u konzoli browsera) — zgodno za testiranje dizajna.
 3. Kontakt forma na početnoj → red u **Upiti** + email nama i zahvala kupcu.
 4. Ponovi isto na njemačkoj verziji (`de/booking.html`) → kupac dobija potvrdu **na njemačkom**,
    a u tabeli je kolona **Jezik** = `Njemački` (i u naslovu obavijesti piše `[DE]`, da znaš odgovoriti na njemačkom).
-5. Pošalji i upit s bosanske stranice (`bs/index.html`) → zahvala stiže **na bosanskom**, u tabeli piše `Bosanski`,
-   a u naslovu obavijesti `[BS]`.
+5. Ponovi i na bosanskoj verziji (`bs/booking.html` i upit na `bs/index.html`) → potvrda i zahvala stižu **na bosanskom**,
+   u tabeli piše `Bosanski`, a u naslovu obavijesti `[BS]`.
 
 ---
 

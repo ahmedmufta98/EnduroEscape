@@ -19,7 +19,7 @@
   var animate = !!window.gsap && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var started = Date.now();
   var PROFILE_KEY = 'ee_rider_profile';
-  var I = window.EE_I18N || { lang: 'en', locale: 'en-GB', T: function (k) { return k; }, V: function (v) { return v; }, money: function (n) { return CUR + n; } };
+  var I = window.EE_I18N || { lang: 'en', T: function (k) { return k; }, V: function (v) { return v; }, date: function (d) { return d.toDateString(); }, money: function (n) { return CUR + n; } };
   var T = I.T, V = I.V;
 
   function money(n) { return I.money(n); }
@@ -28,7 +28,7 @@
   function pad(n) { return (n < 10 ? '0' : '') + n; }
   function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
   function parseISO(s) { var p = (s || '').split('-'); return p.length === 3 ? new Date(+p[0], +p[1] - 1, +p[2]) : null; }
-  function nice(d) { return d ? d.toLocaleDateString(I.locale, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }) : '—'; }
+  function nice(d) { return d ? I.date(d) : '—'; }
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
 
   /* ---------------- State ---------------- */
@@ -152,7 +152,7 @@
       '<div class="field"><label for="' + id + 'country">' + T('f.country') + '</label><input class="input" id="' + id + 'country" data-f="country" value="' + esc(r.country) + '" list="countries" autocomplete="' + (lead ? 'country-name' : 'off') + '"></div>' +
       (lead ?
         '<div class="field"><label for="' + id + 'email">' + T('f.email') + ' <span class="req">*</span></label><input class="input" type="email" id="' + id + 'email" data-f="email" value="' + esc(r.email) + '" autocomplete="email" required><span class="field__error">' + T('e.email') + '</span></div>' +
-        '<div class="field"><label for="' + id + 'phone">' + T('f.phone') + ' <span class="req">*</span></label><input class="input" type="tel" id="' + id + 'phone" data-f="phone" value="' + esc(r.phone) + '" autocomplete="tel" placeholder="+49 …" required><span class="field__error">' + T('e.phone') + '</span></div>'
+        '<div class="field"><label for="' + id + 'phone">' + T('f.phone') + ' <span class="req">*</span></label><input class="input" type="tel" id="' + id + 'phone" data-f="phone" value="' + esc(r.phone) + '" autocomplete="tel" placeholder="' + esc(T('phone.ph')) + '" required><span class="field__error">' + T('e.phone') + '</span></div>'
         : '') +
       '<div class="field"><label for="' + id + 'dob">' + T('f.dob') + '</label><input class="input" type="date" id="' + id + 'dob" data-f="dob" value="' + esc(r.dob) + '"></div>' +
       '<div class="field"><label for="' + id + 'level">' + T('f.level') + '</label><select class="select" id="' + id + 'level" data-f="level">' + opts(levels, lvl) + '</select></div>' +
@@ -346,7 +346,7 @@
       html += block(T('rider', { n: i + 1 }) + (i === 0 ? T('r.lead') : ''), 3, rows);
     });
     html += block(T('r.extras'), 4, [
-      [T('r.transfer'), S.transfer ? S.airport + ' · ' + T('r.persons', { n: S.transferPersons }) : T('no')],
+      [T('r.transfer'), S.transfer ? V(S.airport) + ' · ' + T('r.persons', { n: S.transferPersons }) : T('no')],
       [T('r.singles'), S.singleRooms ? String(S.singleRooms) : T('none')],
       [T('r.lunch'), S.lunch ? T('r.lunchYes') : T('r.lunchNo')],
       [T('r.vignette'), c.own ? (S.vignette ? T('r.vigUs') : T('r.vigSelf')) : T('r.vigIncl')],
@@ -376,7 +376,7 @@
       T('wa.riders', { n: S.count, o: c.own, r: c.rent, l: V(S.level) }),
       T('wa.lead', { v: lead.name + ', ' + lead.email + ', ' + lead.phone })
     ];
-    if (S.transfer) lines.push(T('wa.transfer', { v: S.airport + ' × ' + S.transferPersons }));
+    if (S.transfer) lines.push(T('wa.transfer', { v: V(S.airport) + ' × ' + S.transferPersons }));
     if (S.singleRooms) lines.push(T('wa.single', { v: S.singleRooms }));
     lines.push(T('wa.total', { v: money(c.total) }));
     return lines.join('\n');

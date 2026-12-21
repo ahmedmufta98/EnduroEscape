@@ -8,7 +8,7 @@
  *   1. adds a row to "Rezervacije" (one per request) and "Vozači" (one per rider)
  *   2. emails you a notification (reply goes straight to the customer)
  *   3. sends the customer an automatic "we received your request" email
- *      (in German when the request came from the German site, otherwise English)
+ *      in the language of the page they used (German, Bosnian or English)
  *   4. creates an all-day event in the "Enduro Escape – Rezervacije" Google Calendar
  * On every quick enquiry (contact form on the home page) it adds a row to
  * "Upiti", emails you, and sends the customer a short thank-you email
@@ -29,9 +29,9 @@ var CONFIG = {
   BRAND: 'Enduro Escape Bosnia',
   PHONE: '+387 61 243 230',
   WHATSAPP_LINK: 'https://wa.me/38761243230',
-  // Both addresses: change to https://www.enduro-escape.com once the website is online there.
-  WEBSITE: 'https://ahmedmufta98.github.io/EnduroEscape',
-  LOGO_URL: 'https://ahmedmufta98.github.io/EnduroEscape/assets/img/brand/logo-email.jpg',
+  // Both addresses without "www": www.enduro-escape.com only forwards to this one.
+  WEBSITE: 'https://enduro-escape.com',
+  LOGO_URL: 'https://enduro-escape.com/assets/img/brand/logo-email.jpg',
   TIMEZONE: 'Europe/Sarajevo'
 };
 
@@ -116,7 +116,6 @@ function handleBooking_(ss, d) {
 
   var arrival = toDate_(d.arrival);
   var departure = toDate_(d.departure);
-  var de = isGerman_(d.lang);
   var messageBs = isBosnian_(d.lang) ? '' : translateBs_(d.message);
   var sheet = ss.getSheetByName(SHEET.BOOKINGS);
 
@@ -167,9 +166,10 @@ function handleBooking_(ss, d) {
       to: lead.email,
       replyTo: CONFIG.NOTIFY_EMAIL,
       name: CONFIG.BRAND,
-      subject: de ? 'Wir haben deine Buchungsanfrage ' + d.ref + ' erhalten – ' + CONFIG.BRAND
-                  : 'We received your booking request ' + d.ref + ' — ' + CONFIG.BRAND,
-      htmlBody: de ? customerEmailDe_(d, arrival, departure) : customerEmail_(d, arrival, departure)
+      subject: isGerman_(d.lang) ? 'Wir haben deine Buchungsanfrage ' + d.ref + ' erhalten – ' + CONFIG.BRAND
+        : isBosnian_(d.lang) ? 'Stigao je tvoj zahtjev za rezervaciju ' + d.ref + ' – ' + CONFIG.BRAND
+        : 'We received your booking request ' + d.ref + ' — ' + CONFIG.BRAND,
+      htmlBody: (isGerman_(d.lang) ? customerEmailDe_ : isBosnian_(d.lang) ? customerEmailBs_ : customerEmail_)(d, arrival, departure)
     });
   }
 }
@@ -382,6 +382,22 @@ function customerEmailDe_(d, arrival, departure) {
     '<p>Fragen? Antworte einfach auf diese E-Mail oder schreib uns auf <a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ').</p>' +
     '<p style="margin-top:22px">Wir sehen uns auf den Trails,<br><b>Zaim &amp; Hari</b><br>' + CONFIG.BRAND + '</p>';
   return wrap_('Anfrage erhalten', html, 'de');
+}
+
+function customerEmailBs_(d, arrival, departure) {
+  var p = d.package || {}, lead = (d.riders || [])[0] || {};
+  var first = String(lead.name || '').split(' ')[0];
+  var html = '<p>Zdravo ' + esc_(first) + ',</p>' +
+    '<p>hvala na zahtjevu za rezervaciju, tvoja enduro avantura je korak bliže! Provjeravamo ima li mjesta u tvom terminu i javljamo ti se lično što prije.</p>' +
+    table_([
+      ['Broj zahtjeva', d.ref], ['Paket', p.ridingDays + ' dana vožnje (' + p.nights + ' noćenja / ' + p.days + ' dana)'],
+      ['Dolazak', fmtDateBs_(arrival) + (d.flexible ? ' (fleksibilno)' : '')], ['Odlazak', fmtDateBs_(departure)],
+      ['Broj vozača', (d.riders || []).length], ['Procijenjeni iznos', euroDe_(d.estimate ? d.estimate.total : '')]
+    ]) +
+    '<p style="margin-top:18px"><b>Dobro je znati:</b> ovo je zahtjev za rezervaciju, a rezervacija postaje obavezujuća tek kad je potvrdimo pismeno. Akontacija nije potrebna, plaća se obično po dolasku u hotel.</p>' +
+    '<p>Imaš pitanje? Samo odgovori na ovaj email ili nam piši na <a href="' + CONFIG.WHATSAPP_LINK + '">WhatsApp</a> (' + CONFIG.PHONE + ').</p>' +
+    '<p style="margin-top:22px">Vidimo se na stazi,<br><b>Zaim i Hari</b><br>' + CONFIG.BRAND + '</p>';
+  return wrap_('Zahtjev je stigao', html, 'bs');
 }
 
 /* Thank-you email for a quick enquiry. Only the dropdown choices are repeated back:
