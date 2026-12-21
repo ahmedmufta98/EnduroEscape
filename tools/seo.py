@@ -32,15 +32,15 @@ OG = {'': ('assets/img/brand/og-image.jpg', {
 # page -> language -> file name, title (max 60), description (max 160), breadcrumb, optional social title + description
 PAGES = {
   'index': {
-    'en': dict(file='index', title='Enduro Bosnia & Herzegovina: Guided Tours from €490',
+    'en': dict(file='index', title='Enduro Bosnia & Herzegovina: Guided Tours | Enduro Escape',
                desc='Guided enduro holidays in Bugojno, Bosnia and Herzegovina: 3–5 riding days with hotel, breakfast and local guides. Own bike or rental. From €490.',
                og='Enduro Escape Bosnia | Discover Bosnia. Ride beyond limits.',
                ogd='Complete enduro holidays in the heart of Bosnia and Herzegovina — guided by two local riders. Own bike or rental.'),
-    'de': dict(file='index', title='Enduro Bosnien & Herzegowina: geführte Touren ab 490 €',
+    'de': dict(file='index', title='Enduro Bosnien-Herzegowina: geführte Touren | Enduro Escape',
                desc='Geführter Enduro-Urlaub in Bugojno, Bosnien und Herzegowina: 3–5 Fahrtage mit Hotel, Frühstück und einheimischen Guides. Eigenes Motorrad oder Miete. Ab 490 €.',
                og='Enduro Escape Bosnia | Entdecke Bosnien. Grenzenlos fahren.',
                ogd='Kompletter Enduro-Urlaub im Herzen von Bosnien und Herzegowina – geführt von zwei einheimischen Fahrern. Mit eigenem Motorrad oder Mietmotorrad.'),
-    'bs': dict(file='index', title='Enduro u Bosni i Hercegovini: vođene ture od 490 €',
+    'bs': dict(file='index', title='Enduro u Bosni i Hercegovini: vođene ture | Enduro Escape',
                desc='Vođene enduro ture iz Bugojna: 3, 4 ili 5 dana vožnje, hotel s doručkom i domaći vodiči. Svoj motor ili KTM, GASGAS i Beta u najam. Od 490 € po osobi.',
                og='Enduro Escape Bosnia | Enduro u Bosni i Hercegovini',
                ogd='Vođene enduro ture iz Bugojna, uz dva domaća vodiča. Svoj motor ili najam, hotel i doručak u cijeni.'),
