@@ -1,7 +1,7 @@
 /* ==========================================================================
    ENDURO ESCAPE BOSNIA — BOOKING WIZARD
-   5 steps · live price estimate · per-rider details · sends to Google Sheets
-   (via Apps Script, see google-apps-script/) · "remember me" on this device.
+   5 steps · live price estimate · per-rider details ·
+   "remember me" on this device.
    ========================================================================== */
 (function () {
   'use strict';
@@ -386,7 +386,7 @@
     e.preventDefault();
     if (S.step !== 5) { btnNext.click(); return; }
     if (!stepValid(5)) return;
-    if (form.website.value || Date.now() - started < 4000) return; // bots
+    if (form.website.value || Date.now() - started < 4000) return;
 
     var c = calc(), ref = makeRef(), lead = S.riders[0], p = PK[S.pkg], d = departure();
     var payload = {
@@ -416,7 +416,7 @@
     btnSubmit.disabled = true;
     btnSubmit.firstChild.textContent = T('sending');
 
-    window.EE.send(payload).then(function (res) {
+    window.EE.send(payload).then(function () {
       if (form.remember.checked) {
         try {
           localStorage.setItem(PROFILE_KEY, JSON.stringify({ name: lead.name, email: lead.email, phone: lead.phone, country: lead.country, dob: lead.dob, level: lead.level, helmet: lead.helmet, boots: lead.boots, engine: lead.engine, bikeModel: lead.bikeModel }));
@@ -426,7 +426,6 @@
       $('[data-success-name]').textContent = lead.name.split(' ')[0];
       $('[data-ref]').textContent = ref;
       $('[data-wa-copy]').href = 'https://wa.me/' + ((C.CONTACT && C.CONTACT.whatsapp) || '') + '?text=' + encodeURIComponent(waText(ref, c));
-      $('[data-demo]').hidden = !res.demo;
       form.hidden = true;
       $('[data-steps]').hidden = true;
       ok.hidden = false;

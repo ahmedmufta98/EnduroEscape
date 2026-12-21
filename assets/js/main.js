@@ -31,21 +31,13 @@
      ------------------------------------------------------------------ */
   function send(payload) {
     var url = (C.SHEETS_ENDPOINT || '').trim();
-    if (!url) {
-      // DEMO mode: nothing leaves the browser. Keeps the last 20 payloads for testing.
-      console.info('[Enduro Escape] DEMO mode — Google Sheet not connected. Payload:', payload);
-      var log = load('ee_demo_log', []);
-      log.push(payload);
-      store('ee_demo_log', log.slice(-20));
-      return new Promise(function (r) { setTimeout(function () { r({ ok: true, demo: true }); }, 900); });
-    }
-    // text/plain + no-cors = no CORS preflight; Apps Script still receives the body.
+    if (!url) return Promise.reject(new Error('no address'));   // the form then points to WhatsApp and email
     return fetch(url, {
       method: 'POST',
       mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(payload)
-    }).then(function () { return { ok: true, demo: false }; });
+    }).then(function () { return { ok: true }; });
   }
 
   function validate(scope) {
@@ -730,9 +722,9 @@
       data.submittedAt = new Date().toISOString();
       var btn = $('[type="submit"]', form);
       btn.disabled = true;
-      send(data).then(function (res) {
+      send(data).then(function () {
         status.className = 'form-status is-ok';
-        status.textContent = res.demo ? T('enq.demo') : T('enq.ok');
+        status.textContent = T('enq.ok');
         form.reset();
       }).catch(function () {
         status.className = 'form-status is-err';

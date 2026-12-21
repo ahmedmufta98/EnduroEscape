@@ -1,12 +1,11 @@
 /* ==========================================================================
    ENDURO ESCAPE BOSNIA — SITE CONFIGURATION
-   One place for prices, contact details and the Google Sheets connection.
+   One place for prices and contact details.
    Change values here and the whole site (packages, booking form, price
    calculator) updates automatically.
    ========================================================================== */
 window.EE_CONFIG = {
-  /* Google Apps Script Web App URL (see google-apps-script/SETUP.md).
-     Leave empty to run the booking form in DEMO mode (nothing is sent). */
+  /* Where the forms are sent. */
   SHEETS_ENDPOINT: 'https://script.google.com/macros/s/AKfycbwhxo45jgEOqJxLqoueuKO84AktxobrlO5lsDKkPn2ZQEQqKhPf7ybcmfaPI5e5wC95/exec',
 
   CONTACT: {
@@ -42,7 +41,7 @@ window.EE_CONFIG = {
     forestVignette: 25         // per own motorcycle, valid 1 month (included for rentals)
   },
 
-  /* Approximate road distances — please confirm before publishing. */
+  /* Approximate road distances. */
   AIRPORTS: [
     { code: 'SJJ', name: 'Sarajevo', km: 120, time: '≈ 2 h' },
     { code: 'BNX', name: 'Banja Luka', km: 140, time: '≈ 2 h 30 min' },

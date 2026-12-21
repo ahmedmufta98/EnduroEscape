@@ -1,13 +1,28 @@
-# Originalni materijali od klijenta (veliki fajlovi; sajt koristi optimizovane kopije iz assets/img)
-assets/img/hotel ParkInn/
-assets/img/zaim_i_hari/
-assets/img/Logo_u_prilogu.zip
-assets/wetransfer_*.zip
-assets/**/wetransfer_*.zip
+# Only the website itself belongs here
+*.md
+*.gs
+*.py
 *.docx
+*.xlsx
+*.pdf
+*.zip
+*.rar
+*.7z
+.env*
 
-# OS / editor
+# Original photos and videos stay out, the site uses the smaller copies
+assets/**/*.jpg
+assets/**/*.jpeg
+assets/**/*.png
+assets/**/*.heic
+assets/**/*.mov
+!assets/img/brand/*
+
+# Computer and editor
 Thumbs.db
 desktop.ini
 .DS_Store
 .vscode/
+.idea/
+.claude/
+__pycache__/
