@@ -37,11 +37,13 @@
     'vec2 view(vec2 p,float d){float k=d-D0;return uFocus+(p-uFocus)/(uZoom*(1.+uDolly*k))+uCam*k;}',
     // one layer of dust: a jittered grid, one soft dot per cell
     'float dust(vec2 p,float size,float seed){',
-    '  vec2 c=floor(p),f=fract(p);vec4 r=texture(uNoise,(c+seed+.5)/256.);r=fract(r*vec4(13.7,17.3,11.1,19.9));',
+    '  vec2 c=floor(p),f=fract(p);vec4 r=textureLod(uNoise,(c+seed+.5)/256.,0.);r=fract(r*vec4(13.7,17.3,11.1,19.9));',
     '  vec2 m=vec2(.3)+.4*r.xy;float tw=.45+.55*sin(uT*(.5+r.z*1.4)+r.w*40.);',
     '  return smoothstep(size*(.5+r.z),0.,length(f-m))*tw*step(.42,r.w);}',
     'void main(){',
-    '  vec2 p=v*uMap.xy+uMap.zw;',
+    // detail level from the smooth screen position (x0.66 = 0.6 sharper): edges in depth and the edge of the rider's own layer
+    // never pick a blurred level, which phone graphics chips drew as thin lines around the rider
+    '  vec2 p=v*uMap.xy+uMap.zw,gx=dFdx(p)*.66,gy=dFdy(p)*.66;',
     '  vec2 q=view(p,dep(p));q=view(p,dep(q));q=view(p,dep(q));q=view(p,dep(q));',
     '  vec3 g=texture(uDepth,q).rgb;float d=g.r,sky=g.g;',
     // wind: gusts run over the grass and bend it by a pixel or two
@@ -54,8 +56,8 @@
     '  if(g.b>.004&&uFlow.z>0.){',
     '    vec2 fd=uFlow.xy*g.b*(1.+.5*(texture(uNoise,q*vec2(1.6,2.4)).r-.5));float a1=fract(uT*uFlow.z),a2=fract(uT*uFlow.z+.5);',
     '    vec2 bob=vec2(0.,(texture(uNoise,q*vec2(2.2,4.)+vec2(uT*.006,0.)).g-.5)*.010*g.b);',
-    '    c=mix(texture(uBg,q-fd*(a1-.5)+bob,-.6).rgb,texture(uBg,q-fd*(a2-.5)+bob,-.6).rgb,abs(a1*2.-1.));',
-    '  }else c=texture(uBg,q,-.6).rgb;',
+    '    c=mix(textureGrad(uBg,q-fd*(a1-.5)+bob,gx,gy).rgb,textureGrad(uBg,q-fd*(a2-.5)+bob,gx,gy).rgb,abs(a1*2.-1.));',
+    '  }else c=textureGrad(uBg,q,gx,gy).rgb;',
     '  c*=1.+grass*(gust-.5)*.22;',
     // thin moving cloud in the sky
     '  vec2 sp=vec2(q.x*uAsp,q.y*3.2);',
@@ -94,8 +96,8 @@
     '    float lx2=(ld.x+.34)/.36,ly2=(ld.y-.20)/.13;c*=1.+uLamp.z*grass*1.5*exp(-lx2*lx2-ly2*ly2);',   // the headlight on the grass
     '  }',
     // rider: his own layer, standing at the depth of the ground under him
-    '  vec2 rq=(rv-uBox.xy)/uBox.zw;',
-    '  if(uFxB.w>.5&&rq.x>0.&&rq.x<1.&&rq.y>0.&&rq.y<1.){vec4 r=texture(uRider,rq,-.6);c=c*(1.-r.a)+r.rgb*(uGain.y+.16*uFxA.z*exp(-sl*1.4))*mix(1.,lit,.55);}',
+    '  vec2 rq=(rv-uBox.xy)/uBox.zw,rgx=dFdx(rq)*.66,rgy=dFdy(rq)*.66;',
+    '  if(uFxB.w>.5&&rq.x>0.&&rq.x<1.&&rq.y>0.&&rq.y<1.){vec4 r=textureGrad(uRider,rq,rgx,rgy);c=c*(1.-r.a)+r.rgb*(uGain.y+.16*uFxA.z*exp(-sl*1.4))*mix(1.,lit,.55);}',
     // headlight: the lens, its halo and a beam that the fog makes visible
     '  if(uLamp.z>0.){',
     '    vec2 e=mat2(.966,.259,-.259,.966)*ld/vec2(.034,.050);float r=length(ld),al=dot(ld,vec2(-.930,.368)),pe=dot(ld,vec2(.368,.930));',
@@ -241,7 +243,7 @@
         gl.uniform3f(U.uLamp, cfg.lamp[0], cfg.lamp[1], lit * cfg.lamp[2] * (0.96 + 0.04 * Math.sin(T * 1.7)));
       }
       gl.uniform2f(U.uCam, grow * (cx * ax + Math.sin(T * 0.21) * ax * 0.45), grow * (cy * 0.010 + Math.sin(T * 0.16 + 1) * 0.004));
-      gl.uniform1f(U.uZoom, 1.035 + push * 0.030);
+      gl.uniform1f(U.uZoom, 1 + 0.035 * grow + push * 0.030);              // starts exactly like the still photo: no double outline while it fades in
       gl.uniform1f(U.uDolly, push * 0.085);
       gl.uniform1f(U.uT, T + 40);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

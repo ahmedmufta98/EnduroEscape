@@ -21,7 +21,7 @@ window.EE_CONFIG = {
     instagram: 'https://www.instagram.com/enduro_escape_bosnia/',
     facebook: 'https://www.facebook.com/people/Enduro-Escape-Bosnia/61597438324634/',
     tiktok: '',
-    youtube: ''
+    youtube: 'https://www.youtube.com/@enduro_escape_bosnia'
   },
 
   CURRENCY: '€',
