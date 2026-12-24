@@ -16,6 +16,10 @@ window.EE_CONFIG = {
     town: 'Bugojno, Bosnia and Herzegovina'
   },
 
+  /* Google review link, once the business profile exists: the thank-you after a review on the home page
+     then also offers "Post it on Google". Empty: no such button. */
+  REVIEWS_LINK: '',
+
   /* Social profiles — icons appear automatically once a URL is filled in. */
   SOCIAL: {
     instagram: 'https://www.instagram.com/enduro_escape_bosnia/',

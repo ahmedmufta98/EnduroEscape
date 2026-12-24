@@ -59,7 +59,12 @@
     return !first;
   }
 
-  window.EE = { send: send, validate: validate, fmt: fmt, refresh: refresh, store: store, load: load, scrollTo: function (el, off) { scrollToEl(el, off); } };
+  window.EE = {
+    send: send, validate: validate, fmt: fmt, refresh: refresh, store: store, load: load, scrollTo: function (el, off) { scrollToEl(el, off); },
+    // the page stands still behind a dialog (reviews.js)
+    lock: function () { if (lenis) lenis.stop(); document.body.style.overflow = 'hidden'; },
+    unlock: function () { if (lenis) lenis.start(); document.body.style.overflow = ''; }
+  };
 
   /* ------------------------------------------------------------------
      Contact details & socials from config
@@ -141,6 +146,28 @@
   /* ------------------------------------------------------------------
      Header: solid on scroll, hide on scroll down, progress bar, mobile bar
      ------------------------------------------------------------------ */
+  /* Back to top: a wheel whose tread turns as the page scrolls; its red ring fills up to the end of the page.
+     It sits above the WhatsApp button (or in its place on pages without one). */
+  var toTop = (function () {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'to-top' + ($('.wa-float') ? ' to-top--stack' : '');
+    b.setAttribute('aria-label', T('top'));
+    b.innerHTML = '<svg class="to-top__wheel" viewBox="0 0 64 64" aria-hidden="true">' +
+      '<circle class="to-top__tread" cx="32" cy="32" r="29" pathLength="56"/><circle class="to-top__track" cx="32" cy="32" r="23"/>' +
+      '<circle class="to-top__fill" cx="32" cy="32" r="23" pathLength="100"/></svg>' +
+      '<span class="to-top__in"><svg aria-hidden="true"><use href="#i-arrow"/></svg></span><span class="to-top__tip" aria-hidden="true">' + T('top') + '</span>';
+    document.body.appendChild(b);
+    b.addEventListener('click', function () {
+      b.classList.remove('is-launch'); void b.offsetWidth; b.classList.add('is-launch');
+      scrollToHash('#top');
+      var logo = $('#header .logo');   // keyboard users continue from the top of the page
+      if (logo) logo.focus({ preventScroll: true });
+    });
+    b.addEventListener('animationend', function (e) { if (e.animationName === 'to-top-wave') b.classList.remove('is-launch'); });
+    return { el: b, fill: $('.to-top__fill', b) };
+  })();
+
   var header = $('#header');
   var bar = $('.scroll-progress span');
   var mobileBar = $('[data-mobile-bar]');
@@ -153,6 +180,14 @@
     var max = document.documentElement.scrollHeight - window.innerHeight;
     if (bar && max > 0) bar.style.transform = 'scaleX(' + Math.min(1, y / max) + ')';
     if (mobileBar) mobileBar.classList.toggle('is-visible', y > window.innerHeight * 0.75);
+    if (toTop) {
+      var p = max > 0 ? Math.min(1, y / max) : 0;
+      toTop.fill.style.strokeDashoffset = (100 - p * 100).toFixed(2);
+      if (!reduced) toTop.el.style.setProperty('--rot', (y * 0.35).toFixed(1) + 'deg');
+      toTop.el.classList.toggle('is-visible', y > window.innerHeight * 0.9);
+      toTop.el.classList.toggle('is-end', p > 0.985);
+      toTop.el.classList.toggle('is-raised', !!mobileBar && y > window.innerHeight * 0.75);   // phones: above the bottom bar
+    }
     lastY = y;
   }
   if (lenis) lenis.on('scroll', function (l) { onScroll(l.scroll); });
